@@ -1,0 +1,7 @@
+{
+  "candidate_id":"EXAMPLE-ONLY","pair":"EURUSD","strategy_adapter":"opening_range_breakout_v1",
+  "frozen_spec":"C:\\absolute\\path\\to\\frozen-spec.json","frozen_spec_sha256":"required exact SHA-256",
+  "bid_ask_csv":"C:\\absolute\\path\\to\\canonical_bid_ask.csv","provenance_gate":"C:\\absolute\\path\\to\\provenance-result.json",
+  "cost_model":{"commission_pips":0.8,"slippage_pips":0.5,"swap_model":"explicit daily financing model"},
+  "is_start":"2020-01-01T00:00:00Z","is_end":"2022-12-31T23:59:59Z","oos_start":"2023-01-01T00:00:00Z","oos_end":"2023-12-31T23:59:59Z"
+}

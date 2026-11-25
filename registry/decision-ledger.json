@@ -1,0 +1,18 @@
+{
+  "decisions": [
+    {
+      "candidate_id": "NYPB-M15-001",
+      "task_id": "DISC-FX-0102",
+      "timestamp": "2026-11-25T17:55:11.940527+00:00",
+      "review_verdict": "BLOCKED",
+      "review_path": "evidence\\controller\\review\\DISC-FX-0102-review.json",
+      "review_sha256": "9d0584aaacdf05bd863333c0b7cf3158bf6985f694f70c8a865b942b654f6ffc",
+      "candidate_path": "evidence\\discovery\\DISC-FX-0102-result-v1.json",
+      "candidate_sha256": "3eef51fd8d45e923a10851fc55cfcaeaa9efdb5cf42a2a01bdd7e62f3a1064f8",
+      "decision": "NO-GO \u2014 evidence incomplete",
+      "live_trading": false,
+      "demo_orders": false,
+      "broker_access": false
+    }
+  ]
+}

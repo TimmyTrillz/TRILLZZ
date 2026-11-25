@@ -78,3 +78,19 @@ that request a broker action, a purchase, or any live trade.
 - enough observations and genuinely untouched validation exist;
 - drawdown and opportunity frequency remain meaningful under the funded-account policy;
 - an independent worker reproduces the result.
+# TRILLZZ Autonomy Kit
+
+## Evidence gates
+
+`workers/provenance_gate.py` verifies the declared SHA-256 hashes, canonical
+BID/ASK schema, UTC monotonicity, timestamped-news declaration, and explicit
+commission/slippage/swap assumptions. It returns `NO_GO` on any gap.
+
+`workers/backtest_runner.py` accepts a job only after that provenance result,
+the exact frozen-spec SHA-256, a named reviewed adapter, explicit friction, and
+pre-registered IS/OOS windows are present. Its current output is an immutable
+preflight record; it does not place orders, open MT5, or claim profitability.
+
+`workers/decision_ledger.py` records reviewer outcomes with hashes of the
+candidate and review evidence. A review saying `BLOCKED` remains a preserved
+NO-GO entry, not a prompt to tune a strategy into approval.

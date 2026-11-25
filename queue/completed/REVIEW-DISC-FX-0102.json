@@ -4,7 +4,7 @@
   "worker": "reviewer",
   "review_source": "evidence/discovery/DISC-FX-0102-result-v1.json",
   "objective": "Independent evidence review only.",
-  "status": "pending",
+  "status": "submitted_for_review",
   "autorun": true,
   "requires_spend": false,
   "requires_live_action": false

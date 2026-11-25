@@ -1,0 +1,7 @@
+{
+  "candidate_id":"EXAMPLE-ONLY",
+  "timezone":"UTC",
+  "news_source":"Versioned historical calendar with publication timestamps",
+  "cost_assumptions":{"commission_pips":0.8,"slippage_pips":0.5,"swap_model":"explicit daily financing model"},
+  "files":[{"path":"C:\\absolute\\path\\to\\canonical_bid_ask.csv","sha256":"sha256 from data inventory"}]
+}
