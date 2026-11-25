@@ -1,0 +1,78 @@
+#!/usr/bin/env python3
+"""Bounded background scheduler for safe TRILLZZ research tasks only."""
+from __future__ import annotations
+
+import argparse
+import json
+import subprocess
+import sys
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+CONFIG = ROOT / "config" / "autopilot.json"
+PENDING = ROOT / "queue" / "pending"
+RUNTIME = ROOT / "evidence" / "runtime"
+
+
+def load(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def write(path: Path, value: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
+
+
+def utc_now() -> str:
+    return datetime.now(timezone.utc).isoformat()
+
+
+def today() -> str:
+    return datetime.now(timezone.utc).date().isoformat()
+
+
+def state_path() -> Path:
+    return RUNTIME / "autopilot-state.json"
+
+
+def run_once() -> int:
+    config = load(CONFIG)
+    state = load(state_path()) if state_path().exists() else {"day": today(), "calls": 0, "failures": 0}
+    if state.get("day") != today():
+        state = {"day": today(), "calls": 0, "failures": 0}
+    heartbeat = {"timestamp": utc_now(), "enabled": config["enabled"], "live_trading": False, "broker_access": False,
+                 "demo_orders": False, "calls_today": state["calls"], "status": "idle"}
+    if not config["enabled"] or state["calls"] >= config["max_model_calls_per_day"] or state["failures"] >= config["max_consecutive_failures"]:
+        heartbeat["status"] = "circuit_breaker"
+        write(RUNTIME / "heartbeat.json", heartbeat); write(state_path(), state); return 0
+    for path in sorted(PENDING.glob("*.json")):
+        if path.name == "README.md": continue
+        task = load(path)
+        if task.get("status") != "pending" or not task.get("autorun", False): continue
+        if task.get("worker") not in config["allowed_workers"] or task.get("requires_live_action") or task.get("requires_spend"):
+            continue
+        heartbeat.update({"status": "dispatching", "task_id": task.get("task_id")})
+        write(RUNTIME / "heartbeat.json", heartbeat)
+        completed = ROOT / "queue" / "completed" / path.name
+        completed.parent.mkdir(parents=True, exist_ok=True)
+        result = subprocess.run([sys.executable, str(ROOT / "controller.py"), "dispatch", str(path), "--allow-api"], cwd=ROOT, text=True, capture_output=True, timeout=180)
+        state["calls"] += 1
+        if result.returncode == 0:
+            task["status"] = "submitted_for_review"
+            write(completed, task)
+            path.unlink()
+            state["failures"] = 0
+            heartbeat.update({"status": "completed", "task_id": task.get("task_id"), "calls_today": state["calls"]})
+        else:
+            state["failures"] += 1
+            heartbeat.update({"status": "blocked", "task_id": task.get("task_id"), "calls_today": state["calls"]})
+        write(RUNTIME / "last-run.json", {"timestamp": utc_now(), "task_id": task.get("task_id"), "exit_code": result.returncode, "stdout": result.stdout[-12000:], "stderr": result.stderr[-4000:]})
+        break
+    write(RUNTIME / "heartbeat.json", heartbeat); write(state_path(), state)
+    return 0
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(); parser.add_argument("--once", action="store_true")
+    args = parser.parse_args(); raise SystemExit(run_once())

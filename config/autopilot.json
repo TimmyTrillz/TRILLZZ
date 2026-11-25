@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "poll_seconds": 600,
+  "max_model_calls_per_day": 8,
+  "max_consecutive_failures": 2,
+  "allowed_workers": ["claude_code"],
+  "requires_autorun_flag": true,
+  "live_trading": false,
+  "broker_access": false,
+  "demo_orders": false,
+  "paid_data": false
+}
