@@ -1,0 +1,24 @@
+{
+  "timestamp": "2026-11-25T19:14:47.312388+00:00",
+  "task_id": "DISC-AUTO-FX-0003",
+  "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
+  "candidate_sha256": "adf3b36be7238dd538cd4db4caa213068300c83801de138c22f74ef4cfba1c75",
+  "decision": "READY_FOR_CODE_REVIEW",
+  "missing_rules": [],
+  "required_outputs": [
+    "versioned source",
+    "unit test vectors",
+    "bid/ask-aware ledger",
+    "separate IS/OOS reports",
+    "independent replay package"
+  ],
+  "prohibitions": [
+    "No broker connection",
+    "No MT5 compile",
+    "No Strategy Tester run",
+    "No performance claim"
+  ],
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

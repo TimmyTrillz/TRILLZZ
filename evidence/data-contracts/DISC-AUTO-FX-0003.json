@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-25T19:14:44.815668+00:00",
+  "task_id": "DISC-AUTO-FX-0003",
+  "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
+  "decision": "DATA_CONTRACT_READY",
+  "missing_requirements": [],
+  "note": "This does not certify provider authenticity, full-history availability, or execution parity.",
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}
