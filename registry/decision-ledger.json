@@ -13,6 +13,20 @@
       "live_trading": false,
       "demo_orders": false,
       "broker_access": false
+    },
+    {
+      "candidate_id": "LOR-CONT-M15-001",
+      "task_id": "DISC-FX-0101",
+      "timestamp": "2026-11-25T18:11:35.434144+00:00",
+      "review_verdict": "CONTINUE",
+      "review_path": "evidence\\controller\\review\\DISC-FX-0101-review.json",
+      "review_sha256": "4fd1f4acccde8965b133932213018214bfeb3650c903c05c67d96db218414584",
+      "candidate_path": "evidence\\discovery\\DISC-FX-0101-result-v2.json",
+      "candidate_sha256": "b37a8dc1ceb5cbea28b21432ec86201649a8dae75d2bfe65fe6df7e023471dc1",
+      "decision": "RESEARCH-ONLY \u2014 further gate required",
+      "live_trading": false,
+      "demo_orders": false,
+      "broker_access": false
     }
   ]
 }

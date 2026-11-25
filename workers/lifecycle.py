@@ -1,0 +1,76 @@
+#!/usr/bin/env python3
+"""Generic bounded research lifecycle: task -> artifact -> review -> next route.
+
+It never promotes a result, spends money, accesses a broker, or alters legacy
+queue entries. Only lifecycle-tagged routes (and explicitly adopted IDs) flow.
+"""
+from __future__ import annotations
+import json,re
+from datetime import datetime,timezone
+from pathlib import Path
+
+ROOT=Path(__file__).resolve().parents[1]; PENDING=ROOT/'queue'/'pending'; COMPLETED=ROOT/'queue'/'completed'
+CONFIG=json.loads((ROOT/'config'/'lifecycle.json').read_text(encoding='utf-8'))
+def load(p:Path)->dict:return json.loads(p.read_text(encoding='utf-8'))
+def write(p:Path,v:dict)->None:p.parent.mkdir(parents=True,exist_ok=True);p.write_text(json.dumps(v,indent=2)+'\n',encoding='utf-8')
+def exists(task_id:str)->bool:return any(task_id==load(p).get('task_id') for p in list(PENDING.glob('*.json'))+list(COMPLETED.glob('*.json')))
+def audit_exists_for(task_id:str)->bool:
+ return any(task_id in str(load(p).get('task_id','')) and load(p).get('local_action')=='logic_audit' for p in list(PENDING.glob('*.json'))+list(COMPLETED.glob('*.json')))
+def model_text(record:dict)->str:return ''.join(x.get('text','') for x in record.get('response',{}).get('content',[]) if x.get('type')=='text').strip()
+def candidate(record:dict)->dict|None:
+ raw=re.sub(r'^```json\s*|\s*```$','',model_text(record),flags=re.I).strip()
+ try:return json.loads(raw)
+ except json.JSONDecodeError:return None
+def adopted(task:dict)->bool:return task.get('lifecycle') is True or task.get('task_id') in CONFIG['adopt_task_ids']
+def pending_model_routes()->int:
+ return sum(1 for p in PENDING.glob('*.json') if p.name!='README.md' and (lambda t:t.get('lifecycle') is True and t.get('worker')=='claude_code' and t.get('autorun') is True)(load(p)))
+def main()->int:
+ made=[]; evidence=ROOT/'evidence'/'controller'
+ # Materialise structured candidate evidence for any completed lifecycle research task.
+ for task_file in COMPLETED.glob('*.json'):
+  task=load(task_file)
+  if not adopted(task) or task.get('worker')!='claude_code':continue
+  task_id=task.get('task_id'); dispatch=evidence/f'{task_id}-dispatch.json'; result=ROOT/'evidence'/'discovery'/f'{task_id}-result-v1.json'
+  if dispatch.exists() and not result.exists():
+   record=load(dispatch); spec=candidate(record)
+   if record.get('decision')=='MODEL_RESPONSE_CAPTURED' and spec:
+    write(result,{'task_id':task_id,'project':task.get('project'),'summary':'Frozen hypothesis only; no performance claim or promotion.','candidate':spec,'claims':[],'evidence_paths':[str(dispatch.relative_to(ROOT))],'tests_run':['structured response validation'],'blockers':['Independent review and data provenance are required before any backtest.'],'requires_spend':False,'requires_live_action':False});made.append(f'{task_id}:result')
+  if result.exists() and not exists(f'REVIEW-{task_id}'):
+   review={'task_id':f'REVIEW-{task_id}','project':'Trading Audit Summary','worker':'reviewer','review_source':str(result.relative_to(ROOT)),'objective':'Independent evidence review only; never approve a strategy solely from a specification.','status':'pending','autorun':True,'lifecycle':True,'requires_spend':False,'requires_live_action':False}
+   write(PENDING/f'REVIEW-{task_id}.json',review);made.append(f'{task_id}:review')
+ # Every captured review receives an append-only decision record through a local task.
+ for review in (evidence/'review').glob('*-review.json') if (evidence/'review').exists() else []:
+  rec=load(review); source=rec.get('source_result',''); task_id=Path(source).name.split('-result')[0]
+  result=ROOT/source
+  if (task_id in CONFIG['adopt_task_ids'] or task_id.startswith('DISC-AUTO-')) and rec.get('decision')=='REVIEW_CAPTURED' and result.exists() and not exists(f'DECISION-{task_id}'):
+   task={'task_id':f'DECISION-{task_id}','project':'Trading Audit Summary','worker':'windows_local','local_action':'decision_ledger','review_source':str(review.relative_to(ROOT)),'candidate_source':source,'objective':'Persist the reviewer outcome with hashes; no strategy promotion.','status':'pending','autorun':True,'lifecycle':True,'requires_spend':False,'requires_live_action':False}
+   write(PENDING/f'DECISION-{task_id}.json',task);made.append(f'{task_id}:decision-ledger')
+ # A captured BLOCKED/NO-GO review seeds exactly one distinct next research route.
+ reviews=sorted((evidence/'review').glob('*-review.json')) if (evidence/'review').exists() else []
+ has_terminal=False
+ for review in reviews:
+  rec=load(review); source=rec.get('source_result',''); task_id=Path(source).name.split('-result')[0]
+  if task_id not in CONFIG['adopt_task_ids'] and not task_id.startswith('DISC-AUTO-'):continue
+  text=model_text(rec).lower()
+  if rec.get('decision')=='REVIEW_CAPTURED' and re.search(r'decision:\s*`?(blocked|no-go|rejected)',text):has_terminal=True
+  if rec.get('decision')=='REVIEW_CAPTURED' and re.search(r'decision:\s*`?continue',text) and not audit_exists_for(task_id):
+   source=rec.get('source_result')
+   audit={'task_id':f'AUDIT-{task_id}','project':'Trading Audit Summary','worker':'windows_local','local_action':'logic_audit','review_source':source,'objective':'Deterministic bid/ask, cost-model and look-ahead audit before data onboarding or backtest.','status':'pending','autorun':True,'lifecycle':True,'requires_spend':False,'requires_live_action':False}
+   write(PENDING/f'AUDIT-{task_id}.json',audit);made.append(f'{task_id}:logic-audit')
+ # A passed logic audit creates a local data-contract validation, not a backtest.
+ for audit in (ROOT/'evidence'/'audits').glob('AUDIT-DISC-*.json'):
+  task_id=audit.stem.removeprefix('AUDIT-'); result=ROOT/'evidence'/'discovery'/f'{task_id}-result-v1.json'
+  if load(audit).get('gate')=='PASS' and result.exists() and not exists(f'DATA-{task_id}'):
+   task={'task_id':f'DATA-{task_id}','project':'Project Status Audit','worker':'windows_local','local_action':'data_contract','candidate_source':str(result.relative_to(ROOT)),'objective':'Validate bid/ask, UTC and OOS requirements. This is not data acquisition or a backtest.','status':'pending','autorun':True,'lifecycle':True,'requires_spend':False,'requires_live_action':False}
+   write(PENDING/f'DATA-{task_id}.json',task);made.append(f'{task_id}:data-contract')
+ if has_terminal and pending_model_routes()<CONFIG['max_active_model_research']:
+  prior=[load(p).get('family') for p in list(PENDING.glob('*.json'))+list(COMPLETED.glob('*.json')) if load(p).get('lifecycle')]
+  family=next((x for x in CONFIG['families'] if x not in prior),CONFIG['families'][len(prior)%len(CONFIG['families'])])
+  num=1
+  while exists(f'DISC-AUTO-FX-{num:04d}'):num+=1
+  task_id=f'DISC-AUTO-FX-{num:04d}'
+  task={'task_id':task_id,'project':'Trading Strategy Discovery','worker':'claude_code','lifecycle':True,'family':family,'objective':f'Return ONLY valid JSON for one FX M15 {family} hypothesis mechanically distinct from every prior rejected route. Freeze UTC rules, correct bid/ask long/short fills, explicit commission/slippage/swap assumptions, timestamped historical news exclusion, pre-registered IS/OOS split, and independent reproduction. No profitability claim, broker, order, purchase, or invented evidence.','response_contract':'json','required_fields':['candidate_id','mechanism','eligible_pairs','session_clock','entry_execution','exit_rules','cost_model','news_policy','data_provenance','sample_split','disqualifiers','independent_reproduction'],'required_literals':['m15','utc','bid','ask','commission','slippage','swap'],'prohibited_literals':[x.lower() for x in CONFIG['forbidden_indicators']],'max_output_tokens':1800,'status':'pending','autorun':True,'requires_spend':False,'requires_live_action':False}
+  write(PENDING/f'{task_id}.json',task);made.append(f'{task_id}:research')
+ write(ROOT/'evidence'/'runtime'/'lifecycle.json',{'timestamp':datetime.now(timezone.utc).isoformat(),'created':made,'active_model_routes':pending_model_routes(),'legacy_tasks_untouched':True})
+ print(json.dumps({'created':made}));return 0
+if __name__=='__main__':raise SystemExit(main())

@@ -1,0 +1,12 @@
+{
+  "enabled": true,
+  "max_active_model_research": 3,
+  "adopt_task_ids": ["DISC-FX-0101", "DISC-FX-0102"],
+  "families": [
+    "New York session pullback continuation",
+    "Asia-to-London liquidity sweep reversal",
+    "post-news mean-reversion with timestamped exclusions",
+    "daily-range compression expansion"
+  ],
+  "forbidden_indicators": ["Bollinger", "RSI", "EMA", "ATR", "oscillator"]
+}

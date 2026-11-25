@@ -1,0 +1,14 @@
+{
+  "task_id": "AUDIT-DISC-FX-0101",
+  "project": "Trading Audit Summary",
+  "worker": "windows_local",
+  "local_action": "logic_audit",
+  "review_source": "evidence\\discovery\\DISC-FX-0101-result-v2.json",
+  "objective": "Deterministic bid/ask, cost-model and look-ahead audit before data onboarding or backtest.",
+  "status": "superseded",
+  "autorun": false,
+  "superseded_by": "DISC-FX-0101-AUDIT-001",
+  "lifecycle": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

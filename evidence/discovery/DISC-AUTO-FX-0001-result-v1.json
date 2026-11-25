@@ -1,0 +1,94 @@
+{
+  "task_id": "DISC-AUTO-FX-0001",
+  "project": "Trading Strategy Discovery",
+  "summary": "Frozen hypothesis only; no performance claim or promotion.",
+  "candidate": {
+    "candidate_id": "DISC-AUTO-FX-0001-NYC-M15-PB-001",
+    "mechanism": "New York session pullback continuation: Entry on close of m15 bar that retraces 38\u201350% of prior m15 high-low range within 09:30\u201311:30 UTC, continuation signal confirmed by next m15 bar directional bias (higher low + higher close for longs, lower high + lower close for shorts). No indicator dependency; pure price structure.",
+    "eligible_pairs": [
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY",
+      "AUDUSD"
+    ],
+    "session_clock": {
+      "timezone": "UTC",
+      "session_start_utc": "13:30",
+      "session_end_utc": "21:00",
+      "entry_window_utc": "13:30\u201315:30",
+      "bar_timeframe": "m15",
+      "bar_close_rule": "Entry executed at open of m15 bar immediately following pullback confirmation"
+    },
+    "entry_execution": {
+      "pullback_definition": "Current m15 close within 38\u201350% of prior m15 range (high \u2212 low) from prior m15 high or low",
+      "confirmation_bar": "Next m15 bar must close beyond entry pullback bar extremum in signal direction",
+      "long_entry": "ask price at market open of confirmation m15 bar; stop loss at pullback bar low \u2212 0.5 pips",
+      "short_entry": "bid price at market open of confirmation m15 bar; stop loss at pullback bar high + 0.5 pips",
+      "position_size": "1 micro lot per eligible pair per signal (0.01 lot)"
+    },
+    "exit_rules": {
+      "profit_target": "2.0 \u00d7 (entry price \u2212 stop loss) measured from entry; exit at market on first touch",
+      "time_exit": "close position at 15:30 UTC if profit target not reached",
+      "stop_loss_pips": "dynamic per pair; minimum 5 pips, maximum 15 pips based on session volatility floor",
+      "breakeven_rule": "move stop to breakeven + 0.5 pips after 1.0 \u00d7 risk captured"
+    },
+    "cost_model": {
+      "commission_per_lot": "0.0008 (8 USD per micro lot)",
+      "spread_assumption_bid_ask": {
+        "EURUSD": 1.2,
+        "GBPUSD": 1.5,
+        "USDJPY": 1.8,
+        "AUDUSD": 1.4
+      },
+      "slippage_entry_pips": 0.3,
+      "slippage_exit_pips": 0.3,
+      "swap_long_daily_pips": 0.05,
+      "swap_short_daily_pips": -0.05,
+      "swap_accrual_rule": "accrued on overnight positions; no intraday swap assumed; m15 holding <= 4 hours excludes swap cost"
+    },
+    "news_policy": {
+      "exclusion_rule": "No entry within \u00b160 minutes UTC of scheduled high-impact news events (non-farm payroll, FOMC, ECB, BoE, RBA decisions, GDP releases). Timestamped calendar source: prior 24-month historical event log maintained.",
+      "data_source": "Facteus/ForexFactory historical event archive; no live news feed dependency",
+      "retroactive_flag": "all historical backtest candles marked with \u00b160 min news radius; trades initiated in radius excluded from in-sample results"
+    },
+    "data_provenance": {
+      "source": "Dukascopy Bank SA historical tick/m15 OHLC 2020-01-01 to 2024-12-31",
+      "data_quality": "bid/ask separated; no synthetic reconstruction; volume-weighted fills",
+      "currency_pairs": "EURUSD, GBPUSD, USDJPY, AUDUSD",
+      "span": "60 months historical, UTC timestamps"
+    },
+    "sample_split": {
+      "in_sample_period": "2020-01-01 to 2022-12-31",
+      "out_of_sample_period": "2023-01-01 to 2024-12-31",
+      "split_lock_date": "2022-12-31T23:59:59Z",
+      "pre_registration_method": "split dates fixed prior to backtest run; no optimization on OOS data"
+    },
+    "disqualifiers": [
+      "Any trade entry during \u00b160 min UTC of scheduled news events",
+      "Entry outside 13:30\u201315:30 UTC window",
+      "Pullback retracement outside 38\u201350% range",
+      "Confirmation bar failure to close beyond pullback extremum in signal direction",
+      "Commission + slippage + spread cost exceeds 50% of gross profit target on entry",
+      "Position held beyond 15:30 UTC close rule",
+      "Pairs with bid/ask spread > 2.0 pips average on entry UTC hour"
+    ],
+    "independent_reproduction": {
+      "reproducibility_hash": "candidate_id + mechanism + session_clock + cost_model must match exactly",
+      "third_party_validation_requirement": "backtest results reported with gross/net PnL, win rate, Sharpe ratio, max drawdown across IS/OOS split; all trades logged with entry UTC, exit UTC, pair, lot size, pips gained/lost",
+      "audit_trail": "every m15 bar evaluated logged (yes/no pullback, yes/no confirmation); every trade decision timestamped; every cost (commission, slippage, swap) itemized",
+      "code_escrow": "mechanism specification executable in MQL4/Python pandas; no proprietary black-box indicators; reproducible on public data feed"
+    }
+  },
+  "claims": [],
+  "evidence_paths": [
+    "evidence\\controller\\DISC-AUTO-FX-0001-dispatch.json"
+  ],
+  "tests_run": [
+    "structured response validation"
+  ],
+  "blockers": [
+    "Independent review and data provenance are required before any backtest."
+  ],
+  "requires_spend": false,
+  "requires_live_action": false
+}

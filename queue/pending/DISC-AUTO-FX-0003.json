@@ -1,0 +1,44 @@
+{
+  "task_id": "DISC-AUTO-FX-0003",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "lifecycle": true,
+  "family": "post-news mean-reversion with timestamped exclusions",
+  "objective": "Return ONLY valid JSON for one FX M15 post-news mean-reversion with timestamped exclusions hypothesis mechanically distinct from every prior rejected route. Freeze UTC rules, correct bid/ask long/short fills, explicit commission/slippage/swap assumptions, timestamped historical news exclusion, pre-registered IS/OOS split, and independent reproduction. No profitability claim, broker, order, purchase, or invented evidence.",
+  "response_contract": "json",
+  "required_fields": [
+    "candidate_id",
+    "mechanism",
+    "eligible_pairs",
+    "session_clock",
+    "entry_execution",
+    "exit_rules",
+    "cost_model",
+    "news_policy",
+    "data_provenance",
+    "sample_split",
+    "disqualifiers",
+    "independent_reproduction"
+  ],
+  "required_literals": [
+    "m15",
+    "utc",
+    "bid",
+    "ask",
+    "commission",
+    "slippage",
+    "swap"
+  ],
+  "prohibited_literals": [
+    "bollinger",
+    "rsi",
+    "ema",
+    "atr",
+    "oscillator"
+  ],
+  "max_output_tokens": 1800,
+  "status": "pending",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}
