@@ -1,0 +1,11 @@
+{
+  "task_id": "DATA-FREE-PILOT-001",
+  "project": "Free Market Data Acquisition",
+  "worker": "windows_local",
+  "local_action": "free_data_pilot",
+  "objective": "Acquire one January 2024 EURUSD M15 separate BID/ASK pilot through the free public route; retain source logs, hashes and coverage audit. On any source failure, record it and rotate; do not buy data, use credentials, log into a broker, or create orders.",
+  "status": "pending",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}
