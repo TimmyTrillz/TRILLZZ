@@ -1,0 +1,46 @@
+{
+  "timestamp": "2026-11-25T16:29:39.808386+00:00",
+  "task_id": "DISC-FX-0003",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\DISC-FX-0003-frozen-spec-json.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "BLOCKED",
+  "reason": "Worker failed the structured-deliverable contract.",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChPxqXuWRH1DG9RQMEKAP",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"candidate_id\": \"ALS-01-FX-M15-FROZEN-v1.0\",\n  \"mechanism\": \"Mean-reversion on 15-minute candlesticks using adaptive Bollinger Band width contraction detection combined with RSI(14) confirmation in overbought/oversold zones. Entry triggered when price closes beyond 2.0\u03c3 band after width compression below historical median; exit on mean-touch or opposite band contact.\",\n  \"eligible_pairs\": [\"EURUSD\", \"GBPUSD\", \"USDJPY\", \"AUDUSD\", \"NZDUSD\"],\n  \"session_clock\": \"UTC 00:00\u201323:45 continuous; no session-specific filters applied; all 24 hours tradeable\",\n  \"asia_range\": \"UTC 20:00\u201304:00 (Tokyo/Sydney overlap); volatility floor 15 pips; maximum 3 concurrent positions during APAC hours\",\n  \"sweep_rule\": \"On each M15 close: recalculate 20-period SMA of Bollinger Band width; trigger sweep if current width < 0.6\u00d7 median width over last 100 candles AND RSI not in neutral zone (40\u201360)\",\n  \"confirmation_rule\": \"RSI(14) must be outside [40,60] range AND close must remain beyond outer band for minimum 2 consecutive M15 candles before entry signal is valid; volume profile must show no >5\u00d7 median bar within entry candle\",\n  \"entry_execution\": \"Market order on third confirmation candle close; position size 1 standard micro-lot per pair; entry documented with UTC timestamp, pair, RSI value, band deviation %, and spread at execution\",\n  \"exit_rules\": \"Take-profit at SMA(20) of price; stop-loss at opposite Bollinger Band (2.0\u03c3); hard exit at +45 pips profit or \u221230 pips loss; time-based exit at 240 candles (10 hours elapsed) if neither TP/SL hit; trailing stop activated after +20 pips with 15-pip trail\",\n  \"cost_model\": \"Assumed fixed spread: EURUSD 1.5 pips, GBPUSD 2.0 pips, USDJPY 1.8 pips, AUDUSD 2.2 pips, NZDUSD 2.5 pips; no commission, no slippage assumption; cost deducted from gross P&L\",\n  \"news_policy\": \"No trades within 60 minutes before or 30 minutes after high-impact economic events (NFP, ECB rate decision, BOJ announcement, RBA decision, RBNZ decision); calendar cross-checked daily against official central bank schedules\",\n  \"data_provenance\": \"OHLCV M15 bars from regulated FX data provider with \u226599.5% historical tick completeness; no synthetic or interpolated candles; bid-ask midpoint used for OHLC reconstruction; data frozen as of 2025-01-15 for reproducibility\",\n  \"sample_split\": \"In-sample: 2023-01-01 to 2024-06-30 (18 months); out-of-sample: 2024-07-01 to 2024-12-31 (6 months); no future-leak engineering; walk-forward window size 60 days with 10-day step\",\n  \"disqualifiers\": \"Discard any candle where: (1) spread exceeds 3\u00d7 normal pair average, (2) gap open > 10 pips from prior close, (3) volume < 10% of 100-candle median, (4) RSI calculation undefined due to identical closes over 14 periods, (5) news event flag active, (6) pair in liquidity crisis per venue health check\",\n  \"independent_reproduction\": \"Specification reproducible by third party given: frozen OHLCV dataset 2023\u20132024 for five pairs, UTC datetime reference, explicit parameter values (Bollinger period=20, RSI=14, \u03c3=2.0, width median lookback=100, confirmation candles=2, TP/SL pips as stated), entry/exit rules as written without discretion, cost model as defined. No proprietary black-box; all calculations deterministic and stateless per bar.\"\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 533,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1031,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  "artifact_validation": {
+    "valid": false,
+    "reason": "Invalid JSON: Expecting value"
+  }
+}

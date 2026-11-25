@@ -13,6 +13,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import urllib.error
 import urllib.request
@@ -101,11 +102,11 @@ def status() -> int:
     return 0
 
 
-def call_anthropic(instruction: str) -> dict:
+def call_anthropic(instruction: str, max_tokens: int = 1800) -> dict:
     key = secret("ANTHROPIC_API_KEY")
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY is not available to this process.")
-    body = json.dumps({"model": os.environ.get("TRILLZZ_ANTHROPIC_MODEL", "claude-haiku-4-5-20251001"), "max_tokens": min(int(os.environ.get("TRILLZZ_MAX_OUTPUT_TOKENS", "1800")), 2400),
+    body = json.dumps({"model": os.environ.get("TRILLZZ_ANTHROPIC_MODEL", "claude-haiku-4-5-20251001"), "max_tokens": min(max_tokens, 2400),
                        "messages": [{"role": "user", "content": instruction}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST",
         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -136,11 +137,36 @@ def dispatch(task_path: Path, allow_api: bool) -> int:
     elif not allow_api:
         record.update({"decision": "READY_FOR_MODEL_CALL", "reason": "Dry run: no model call was made.", "mode": "dry_run"})
     else:
-        instruction = ("You are a bounded TRILLZZ research worker. Return a factual plan and evidence checklist only. "
+        contract = task.get("response_contract")
+        contract_text = ""
+        if contract == "json":
+            required = task.get("required_fields", [])
+            contract_text = (" Return ONLY one valid JSON object: no Markdown, no commentary, no code fence. "
+                             f"It must include these non-empty top-level fields: {required}. ")
+        instruction = ("You are a bounded TRILLZZ research worker." + contract_text + "Return factual deliverables, not a plan for future work. "
                        "Do not claim profitable trading, place orders, use broker credentials, spend money, or invent data.\n\nTASK:\n" + json.dumps(task, indent=2))
         try:
-            result = call_anthropic(instruction) if task.get("worker") == "claude_code" else call_openai(instruction)
-            record.update({"decision": "MODEL_RESPONSE_CAPTURED", "mode": "api", "response": result})
+            result = call_anthropic(instruction, int(task.get("max_output_tokens", 1800))) if task.get("worker") == "claude_code" else call_openai(instruction)
+            validation = {"valid": True}
+            if contract == "json":
+                text = "".join(block.get("text", "") for block in result.get("content", []) if block.get("type") == "text")
+                if text.strip().startswith("```json") and text.strip().endswith("```"):
+                    text = text.strip()[7:-3].strip()
+                try:
+                    artifact = json.loads(text)
+                    missing = [field for field in task.get("required_fields", []) if not artifact.get(field)]
+                    rendered = json.dumps(artifact).lower()
+                    missing_literals = [literal for literal in task.get("required_literals", []) if not re.search(rf"\b{re.escape(literal.lower())}\b", rendered)]
+                    prohibited_literals = [literal for literal in task.get("prohibited_literals", []) if re.search(rf"\b{re.escape(literal.lower())}\b", rendered)]
+                    validation = {"valid": not missing and not missing_literals and not prohibited_literals,
+                                  "missing_fields": missing, "missing_literals": missing_literals,
+                                  "prohibited_literals": prohibited_literals}
+                except json.JSONDecodeError as exc:
+                    validation = {"valid": False, "reason": f"Invalid JSON: {exc.msg}"}
+            if validation["valid"]:
+                record.update({"decision": "MODEL_RESPONSE_CAPTURED", "mode": "api", "response": result, "artifact_validation": validation})
+            else:
+                record.update({"decision": "BLOCKED", "reason": "Worker failed the structured-deliverable contract.", "mode": "api", "response": result, "artifact_validation": validation})
         except (RuntimeError, urllib.error.URLError, urllib.error.HTTPError) as exc:
             record.update({"decision": "BLOCKED", "reason": error_text(exc)})
     output = EVIDENCE / f"{task.get('task_id', 'unknown')}-dispatch.json"

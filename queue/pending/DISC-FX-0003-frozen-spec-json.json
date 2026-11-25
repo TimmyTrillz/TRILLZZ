@@ -1,0 +1,15 @@
+{
+  "task_id": "DISC-FX-0003",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Deliver the complete frozen ALS-01 FX M15 research specification as the required JSON artifact. Resolve every condition yourself; do not give a plan, checklist, placeholder, range, or question. This is documentation only, not code or a backtest.",
+  "response_contract": "json",
+  "required_fields": ["candidate_id", "mechanism", "eligible_pairs", "session_clock", "asia_range", "sweep_rule", "confirmation_rule", "entry_execution", "exit_rules", "cost_model", "news_policy", "data_provenance", "sample_split", "disqualifiers", "independent_reproduction"],
+  "max_output_tokens": 2400,
+  "acceptance_gates": ["Valid JSON only.", "All required fields non-empty.", "M15 FX EA compatible.", "No profitability claim or broker/live action."],
+  "deliverables": ["complete frozen ALS-01 research specification JSON"],
+  "status": "blocked",
+  "autorun": false,
+  "requires_spend": false,
+  "requires_live_action": false
+}

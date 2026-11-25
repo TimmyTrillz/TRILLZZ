@@ -1,0 +1,12 @@
+{
+  "task_id": "DISC-FX-0004",
+  "project": "Trading Strategy Discovery",
+  "source_revision": "autopilot",
+  "summary": "ALS-01 session-sweep research specification passed the JSON/mechanism contract only. It has no historical backtest, ledger, source-locked data, broker-cost verification, news calendar, or performance evidence.",
+  "claims": [],
+  "evidence_paths": ["evidence/controller/DISC-FX-0004-dispatch.json"],
+  "tests_run": ["Structured artifact validation"],
+  "blockers": ["Independent logic audit required before code.", "Bid/ask execution conventions, news rule, and cost assumptions require review.", "No empirical result exists."],
+  "requires_spend": false,
+  "requires_live_action": false
+}

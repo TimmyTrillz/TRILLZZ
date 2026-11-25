@@ -1,0 +1,53 @@
+{
+  "task_id": "DISC-FX-0004",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Return ONLY valid JSON for ALS-01. The mechanism is fixed: Asia/London session liquidity sweep and reversal. It MUST NOT use Bollinger Bands, RSI, EMA, ATR, volume profile, or any oscillator. Fill the required fields with one coherent M15 FX research specification. No plans, no placeholders, no questions, no claims of profit, no code, no broker or demo action.",
+  "response_contract": "json",
+  "required_fields": [
+    "candidate_id",
+    "mechanism",
+    "eligible_pairs",
+    "session_clock",
+    "asia_range",
+    "sweep_rule",
+    "confirmation_rule",
+    "entry_execution",
+    "exit_rules",
+    "cost_model",
+    "news_policy",
+    "data_provenance",
+    "sample_split",
+    "disqualifiers",
+    "independent_reproduction"
+  ],
+  "required_literals": [
+    "asia",
+    "london",
+    "sweep",
+    "m15",
+    "bid",
+    "ask"
+  ],
+  "prohibited_literals": [
+    "bollinger",
+    "rsi",
+    "ema",
+    "atr",
+    "volume profile"
+  ],
+  "max_output_tokens": 1800,
+  "acceptance_gates": [
+    "Valid JSON only.",
+    "Asia/London session sweep mechanism only.",
+    "No indicator-based mechanism.",
+    "No profitability claim or broker/live action."
+  ],
+  "deliverables": [
+    "complete frozen ALS-01 research specification JSON"
+  ],
+  "status": "submitted_for_review",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}
