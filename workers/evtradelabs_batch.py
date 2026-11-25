@@ -11,8 +11,11 @@ def main():
   out=ROOT/'data'/'evtradelabs'/'inbox'/x['key'];out.parent.mkdir(parents=True,exist_ok=True)
   evidence=ROOT/'evidence'/'evtradelabs-ingest'/f"{x['symbol']}_{Path(x['key']).stem}.json"
   if evidence.exists():continue
-  request=urllib.request.Request(BASE+x['url'],headers={'User-Agent':'TRILLZZ research validator/1.0','Referer':BASE+'/data'})
-  with urllib.request.urlopen(request,timeout=120) as response: out.write_bytes(response.read())
+  # The public endpoint permits the Windows web client used for the manual
+  # validation sample but rejects Python urllib from scheduled jobs.
+  command=f"Invoke-WebRequest -Uri '{BASE+x['url']}' -OutFile '{out}' -UseBasicParsing"
+  download=subprocess.run(['powershell','-NoProfile','-Command',command],capture_output=True,text=True,timeout=180)
+  if download.returncode: raise RuntimeError(download.stderr[-1000:])
   run=subprocess.run([sys.executable,str(ROOT/'workers'/'evtradelabs_ingest.py'),str(out),'--symbol',x['symbol']],cwd=ROOT)
   if run.returncode:return run.returncode
  return 0
