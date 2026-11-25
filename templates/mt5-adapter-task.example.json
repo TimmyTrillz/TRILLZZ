@@ -1,0 +1,3 @@
+{
+  "task_id":"MT5-EXAMPLE-ONLY","candidate_id":"EXAMPLE-ONLY","replay_evidence":"C:\\absolute\\replay.json","evidence_gate":"C:\\absolute\\gate.json","frozen_spec":"C:\\absolute\\frozen-spec.json","mt5_algorithm":"Reviewed, unambiguous MQL5 algorithm required; placeholders are refused."
+}
