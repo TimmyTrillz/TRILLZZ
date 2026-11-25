@@ -5,3 +5,4 @@ evidence/runtime/
 # Provider archives and derived market data remain local: their licences can
 # forbid redistribution.  The repository keeps source hashes and audit reports.
 data/truefx/
+data/histdata/
