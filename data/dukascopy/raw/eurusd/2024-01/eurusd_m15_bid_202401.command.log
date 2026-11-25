@@ -1,0 +1,18 @@
+----------------------------------------------------
+Downloading historical price data for:
+----------------------------------------------------
+Instrument:     Euro vs US Dollar
+Timeframe:      m15
+From date:      Jan 1, 2024, 12:00 AM
+To date:        Feb 1, 2024, 12:00 AM
+Price type:     bid
+Volumes:        false
+UTC Offset:     0
+Include flats:  false
+Format:         csv
+----------------------------------------------------
+
+Something went wrong:
+ > Dukascopy refused access (HTTP 403) for https://jetta.dukascopy.com/v1/candles/minute/EUR-USD/BID/2024/1/3; WAF token recovery does not apply to a plain 403. Download stopped. Check that Dukascopy's historical data export page (https://www.dukascopy.com/swiss/english/marketwatch/historical/) works in a regular browser, and update dukascopy-node if a newer version is available.
+
+Assertion failed: !(handle->flags & UV_HANDLE_CLOSING), file src\win\async.c, line 94
