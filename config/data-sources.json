@@ -6,6 +6,7 @@
       {"id": "dukascopy_pilot_canonical_bid_ask", "kind": "local_watch", "path": "data/dukascopy/canonical", "cost": "free", "requires_bid_ask": true},
       {"id": "dukascopy_public_archive", "kind": "public_archive", "base_url": "https://datafeed.dukascopy.com/datafeed", "cost": "free", "requires_bid_ask": true},
       {"id": "histdata_generic_ascii_tick", "kind": "public_tick_archive", "cost": "free", "requires_bid_ask": true},
+      {"id": "truefx_downloaded_tick_archive", "kind": "local_watch", "path": "data/truefx/canonical", "cost": "free_registration_download", "requires_bid_ask": true},
       {"id": "mt5_existing_history_export", "kind": "local_watch", "path": "data/mt5-export", "cost": "free", "requires_bid_ask": true}
     ],
     "research_routes": [
@@ -23,7 +24,7 @@
     ]
   },
   "failover_policy": {
-    "automatic_download": "public routes only; no account creation, payment, terms acceptance or credentials",
+    "automatic_download": "public routes only; no account creation, payment, terms acceptance or credentials. Existing user-downloaded TrueFX archives are ingested automatically.",
     "retry_hours": [1, 6, 24],
     "quarantine_incomplete_candidate": true,
     "continue_independent_research": true,

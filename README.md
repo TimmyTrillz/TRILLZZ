@@ -21,6 +21,13 @@ The controller never calls an unverified result a winning strategy. It also neve
 
 Free-source mode rotates across separate local canonical BID/ASK packages, the public Dukascopy archive route, existing MT5 history exports, and timestamped official-calendar collectors. OHLC-only sources may support hypothesis research but can never validate executable BID/ASK performance. A missing source quarantines only the affected candidate; the queue continues with other independent strategy families and retries the next free route on a 1/6/24-hour cadence. Missing records are never synthesized.
 
+The free TrueFX fallback is also wired in: if a user has already downloaded an
+archive from their own TrueFX account, placing it in `data/truefx/inbox` makes
+the scheduled worker validate and canonicalise it automatically. The worker
+never creates an account, signs in, accepts provider terms, or downloads on
+the user's behalf. This keeps the system autonomous after a lawful source file
+exists without pretending a login-only archive is an unauthenticated API.
+
 ## Connection model
 
 The existing browser chats are **project context**, not automated endpoints. Their roles are preserved by exact name in `registry/projects.json`. The live system uses API-driven workers instead:
