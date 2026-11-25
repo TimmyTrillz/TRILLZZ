@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Download/validate all free closed-year M15 files required by TRILLZZ."""
+"""Compatibility launcher for the durable one-file acquisition queue."""
 from __future__ import annotations
 import json,subprocess,sys,urllib.request
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];BASE='https://evtradelabs.com'
-def main():
+def legacy_main():
  catalog=json.load(urllib.request.urlopen(BASE+'/api/data/catalog',timeout=60))['files']; pairs={'EURUSD','GBPUSD','AUDUSD','USDJPY'}
  files=[x for x in catalog if x['symbol'] in pairs and x['tf']=='M15' and int(x['year'])<=2025]
  for x in files:
@@ -19,4 +19,6 @@ def main():
   run=subprocess.run([sys.executable,str(ROOT/'workers'/'evtradelabs_ingest.py'),str(out),'--symbol',x['symbol']],cwd=ROOT)
   if run.returncode:return run.returncode
  return 0
-if __name__=='__main__':raise SystemExit(main())
+if __name__=='__main__':
+ import runpy
+ runpy.run_path(str(ROOT/'workers'/'evtradelabs_queue.py'),run_name='__main__')
