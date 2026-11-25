@@ -15,15 +15,19 @@ def digest(p):
 def main():
  p=argparse.ArgumentParser();p.add_argument('--input',type=Path,required=True);p.add_argument('--manifest',type=Path,required=True);p.add_argument('--symbol',required=True);a=p.parse_args()
  manifest=json.loads(a.manifest.read_text(encoding='utf-8'));offset=manifest.get('server_utc_offset_minutes')
- if not isinstance(offset,int):raise SystemExit('manifest requires integer server_utc_offset_minutes; refusing ambiguous MT5 time')
  bars={};bad=[]
  with a.input.open(encoding='utf-8',newline='') as f:
   reader=csv.DictReader(f)
-  if not REQUIRED.issubset(reader.fieldnames or set()):raise SystemExit('tick export requires timestamp,bid,ask headers')
+  fields=set(reader.fieldnames or [])
+  if not {'bid','ask'}.issubset(fields) or not ({'timestamp'}<=fields or {'timestamp_utc'}<=fields):raise SystemExit('tick export requires timestamp or timestamp_utc plus bid,ask headers')
   for number,row in enumerate(reader,2):
    try:
-    local=datetime.fromisoformat(row['timestamp'].replace('Z','+00:00')).replace(tzinfo=None)
-    stamp=(local-timedelta(minutes=offset)).replace(tzinfo=timezone.utc)
+    if row.get('timestamp_utc'):
+     stamp=datetime.fromisoformat(row['timestamp_utc'].replace('Z','+00:00')).astimezone(timezone.utc)
+    else:
+     if not isinstance(offset,int):raise ValueError('manifest requires integer server_utc_offset_minutes for server timestamps')
+     local=datetime.fromisoformat(row['timestamp'].replace('Z','+00:00')).replace(tzinfo=None)
+     stamp=(local-timedelta(minutes=offset)).replace(tzinfo=timezone.utc)
     bid=float(row['bid']);ask=float(row['ask'])
     if bid<=0 or ask<=0 or ask<bid:raise ValueError('invalid quote')
    except Exception as exc:
@@ -33,7 +37,7 @@ def main():
    b['high_bid']=max(b['high_bid'],bid);b['low_bid']=min(b['low_bid'],bid);b['close_bid']=bid
    b['high_ask']=max(b['high_ask'],ask);b['low_ask']=min(b['low_ask'],ask);b['close_ask']=ask
  if bad or not bars:raise SystemExit(json.dumps({'decision':'NO_GO','bad_rows':bad[:10],'bar_count':len(bars)}))
- out=ROOT/'data'/'mt5-export'/'canonical'/f'{a.symbol.upper()}_MT5_BID_ASK_M15.csv';out.parent.mkdir(parents=True,exist_ok=True)
+ out=ROOT/'data'/'mt5-export'/'canonical'/f'{a.symbol.upper()}_{a.input.stem}_M15.csv';out.parent.mkdir(parents=True,exist_ok=True)
  if out.exists():raise SystemExit('refusing overwrite of canonical MT5 data')
  cols=['timestamp_utc','open_bid','high_bid','low_bid','close_bid','open_ask','high_ask','low_ask','close_ask']
  with out.open('w',newline='',encoding='utf-8') as f:
