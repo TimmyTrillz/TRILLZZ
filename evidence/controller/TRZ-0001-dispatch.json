@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-25T15:57:48.621169+00:00",
+  "task_id": "TRZ-0001",
+  "project": "Trading Strategy Rejections",
+  "worker": "codex",
+  "source_task": "schemas\\task.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "READY_FOR_MODEL_CALL",
+  "reason": "Dry run: no model call was made.",
+  "mode": "dry_run"
+}

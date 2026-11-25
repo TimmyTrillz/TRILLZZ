@@ -32,6 +32,22 @@ GitHub task + evidence  ->  Final reviewer  ->  queued next task
 
 API keys belong in encrypted GitHub Actions secrets or another secret manager—never in this repository or a chat.
 
+## Controller commands
+
+`controller.py` is the actual hand-off controller. It uses the locally stored
+API keys only when `--allow-api` is passed; that flag consumes API credits but
+does **not** enable any live-trading capability.
+
+```powershell
+python controller.py status
+python controller.py dispatch queue/pending/TRZ-0001.json       # no API cost
+python controller.py dispatch queue/pending/TRZ-0001.json --allow-api
+python controller.py review path/to/result.json --allow-api
+```
+
+Every invocation saves a dated evidence record. The controller blocks tasks
+that request a broker action, a purchase, or any live trade.
+
 ## First deployment steps
 
 1. Put this folder in the private TRILLZZ GitHub repository.
