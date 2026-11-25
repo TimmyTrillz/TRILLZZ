@@ -1,0 +1,6 @@
+{
+  "source": "MT5 History Center or audited local export",
+  "symbol": "EURUSD",
+  "server_utc_offset_minutes": 0,
+  "note": "Set the offset from documented broker server time for the exported historical interval. Do not guess or reuse it across DST changes without a segmented export."
+}
