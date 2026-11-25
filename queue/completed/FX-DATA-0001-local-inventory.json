@@ -1,0 +1,12 @@
+{
+  "task_id": "FX-DATA-0001",
+  "project": "Project Status Audit",
+  "worker": "windows_local",
+  "local_action": "data_inventory",
+  "working_directory": "C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124",
+  "objective": "Read-only inventory of existing QS10 canonical BID/ASK files and locally retained source archives. Produce hashes and presence evidence only.",
+  "status": "submitted_for_review",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

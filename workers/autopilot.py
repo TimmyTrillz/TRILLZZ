@@ -56,8 +56,11 @@ def run_once() -> int:
         write(RUNTIME / "heartbeat.json", heartbeat)
         completed = ROOT / "queue" / "completed" / path.name
         completed.parent.mkdir(parents=True, exist_ok=True)
-        result = subprocess.run([sys.executable, str(ROOT / "controller.py"), "dispatch", str(path), "--allow-api"], cwd=ROOT, text=True, capture_output=True, timeout=180)
-        state["calls"] += 1
+        if task.get("worker") == "windows_local" and task.get("local_action") == "data_inventory":
+            result = subprocess.run([sys.executable, str(ROOT / "workers" / "data_inventory.py"), "--workspace", task["working_directory"], "--task-id", task["task_id"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
+        else:
+            result = subprocess.run([sys.executable, str(ROOT / "controller.py"), "dispatch", str(path), "--allow-api"], cwd=ROOT, text=True, capture_output=True, timeout=180)
+            state["calls"] += 1
         if result.returncode == 0:
             task["status"] = "submitted_for_review"
             write(completed, task)

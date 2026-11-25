@@ -1,0 +1,69 @@
+{
+  "timestamp": "2026-11-25T16:36:20.850884+00:00",
+  "task_id": "FX-DATA-0001",
+  "workspace": "C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124",
+  "mode": "read_only",
+  "canonical_bid_ask_files": [
+    {
+      "relative_path": "QS10_MARKET_DATA_HISTDATA\\canonical\\audusd\\AUDUSD_202402_M15_BID_ASK.csv",
+      "bytes": 169875,
+      "sha256": "2005a0c85bfd1f077ce3363a20d6463e844f229ee42e56deed31282abb8f9c94",
+      "audit_sidecar_present": true
+    },
+    {
+      "relative_path": "QS10_MARKET_DATA_HISTDATA\\canonical\\audusd\\AUDUSD_202403_M15_BID_ASK.csv",
+      "bytes": 171584,
+      "sha256": "96fb1c72fe8c8a3a763e0194bee13de67b8a359888fb64c6f905080d4d782f66",
+      "audit_sidecar_present": true
+    },
+    {
+      "relative_path": "QS10_MARKET_DATA_HISTDATA\\canonical\\eurusd\\EURUSD_202402_M15_BID_ASK.csv",
+      "bytes": 169881,
+      "sha256": "ce77c93465bdb64123df32954072a254df4cdffe6b4b61d072bd00ad13b00360",
+      "audit_sidecar_present": true
+    },
+    {
+      "relative_path": "QS10_MARKET_DATA_HISTDATA\\canonical\\eurusd\\EURUSD_202403_M15_BID_ASK.csv",
+      "bytes": 171614,
+      "sha256": "d0bf15d0f65a816076e920ea7c069c9b9ceacafe8c3e5b5df2bb845ede3771f1",
+      "audit_sidecar_present": true
+    },
+    {
+      "relative_path": "QS10_MARKET_DATA_HISTDATA\\canonical\\gbpusd\\GBPUSD_202402_M15_BID_ASK.csv",
+      "bytes": 169828,
+      "sha256": "7b473465d1088aad4b0be38afc28c5c66e4c90d024478b0963bb6a0ea55db0a5",
+      "audit_sidecar_present": true
+    },
+    {
+      "relative_path": "QS10_MARKET_DATA_HISTDATA\\canonical\\gbpusd\\GBPUSD_202403_M15_BID_ASK.csv",
+      "bytes": 171607,
+      "sha256": "c2525dc188af2206532384585857f18ead243e57bffab19bc38e59f56c00474c",
+      "audit_sidecar_present": true
+    },
+    {
+      "relative_path": "QS10_MARKET_DATA_HISTDATA\\canonical\\usdjpy\\USDJPY_202402_M15_BID_ASK.csv",
+      "bytes": 169960,
+      "sha256": "de0adebfb7e0823812ed0715eada047f067c4536df47ff87c9c21974fa0efdc7",
+      "audit_sidecar_present": true
+    },
+    {
+      "relative_path": "QS10_MARKET_DATA_HISTDATA\\canonical\\usdjpy\\USDJPY_202403_M15_BID_ASK.csv",
+      "bytes": 171709,
+      "sha256": "a24a7642465ff2839e5d068b7a5b50a93b66291d61eefaaed13deb9c98ecb6c1",
+      "audit_sidecar_present": true
+    }
+  ],
+  "source_archives_present": [
+    {
+      "relative_path": "QS10_RUN02_INDEPENDENT_REVIEW_EVIDENCE.zip",
+      "bytes": 358116
+    }
+  ],
+  "findings": [
+    "Inventory does not certify market-data completeness, provider authenticity, or broker execution parity.",
+    "No file in the workspace was modified."
+  ],
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

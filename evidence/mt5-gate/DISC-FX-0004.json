@@ -1,0 +1,13 @@
+{
+  "timestamp": "2026-11-25T16:37:10.255209+00:00",
+  "task_id": "DISC-FX-0004",
+  "mode": "inspection_only",
+  "metaeditor_found": true,
+  "mt5_terminal_found": true,
+  "audit_gate_passed": false,
+  "broker_access": false,
+  "demo_orders": false,
+  "live_trading": false,
+  "decision": "BLOCKED",
+  "reason": "No compile/test command executed. A candidate must pass independent replay before MetaEditor or Strategy Tester automation is enabled."
+}
