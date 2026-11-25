@@ -4,10 +4,12 @@
   "max_unvalidated_hypotheses": 4,
   "adopt_task_ids": ["DISC-FX-0101", "DISC-FX-0102"],
   "families": [
-    "New York session pullback continuation",
-    "Asia-to-London liquidity sweep reversal",
-    "post-news mean-reversion with timestamped exclusions",
-    "daily-range compression expansion"
+    "previous-day high-low failed-break reversal",
+    "Asian-range breakout continuation",
+    "London-New-York overlap range expansion",
+    "weekly opening-range momentum",
+    "cross-pair relative-strength breakout",
+    "Friday close-to-Monday open gap continuation"
   ],
   "forbidden_indicators": ["Bollinger", "RSI", "EMA", "ATR", "oscillator"]
 }

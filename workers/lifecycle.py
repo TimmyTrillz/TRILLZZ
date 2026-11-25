@@ -33,6 +33,16 @@ def active_slots()->int:
   task_id=p.name.split('-result')[0]; review=ROOT/'evidence'/'controller'/'review'/f'{task_id}-review.json'
   if not review.exists() or load(review).get('decision')!='REVIEW_CAPTURED':waiting+=1
  return pending+waiting
+def unresolved_candidates()->int:
+ """Rejected routes are preserved, but no longer consume future research capacity."""
+ total=0
+ for result in (ROOT/'evidence'/'discovery').glob('DISC-AUTO-*-result-v*.json'):
+  task_id=result.name.split('-result')[0]
+  review=ROOT/'evidence'/'controller'/'review'/f'{task_id}-review.json'
+  if review.exists() and verdict(model_text(load(review))) in {'blocked','no-go','rejected'}:
+   continue
+  total+=1
+ return total
 def main()->int:
  made=[]; evidence=ROOT/'evidence'/'controller'
  # Materialise structured candidate evidence for any completed lifecycle research task.
@@ -78,15 +88,33 @@ def main()->int:
   if load(contract).get('decision')=='DATA_CONTRACT_READY' and result.exists() and not exists(f'ADAPTER-{task_id}'):
    task={'task_id':f'ADAPTER-{task_id}','project':'Backtest Engineering','worker':'windows_local','local_action':'adapter_contract','candidate_source':str(result.relative_to(ROOT)),'objective':'Create a versioned implementation contract; do not execute a strategy or MT5.','status':'pending','autorun':True,'lifecycle':True,'requires_spend':False,'requires_live_action':False}
    write(PENDING/f'ADAPTER-{task_id}.json',task);made.append(f'{task_id}:adapter-contract')
- unvalidated_count=len(list((ROOT/'evidence'/'discovery').glob('DISC-AUTO-*-result-v*.json')))
+ unvalidated_count=unresolved_candidates()
+ # Release existing, mechanically distinct deferred work as soon as capacity opens.
+ # Data rotation for one candidate must never freeze unrelated discovery.
+ released=[]; scheduled_families=set()
+ completed_families={load(p).get('family') for p in COMPLETED.glob('*.json') if load(p).get('lifecycle')}
+ if has_terminal and unvalidated_count<CONFIG['max_unvalidated_hypotheses']:
+  capacity=min(CONFIG['max_active_model_research']-active_slots(),CONFIG['max_unvalidated_hypotheses']-unvalidated_count)
+  for task_file in sorted(PENDING.glob('DISC-AUTO-FX-*.json')):
+   task=load(task_file)
+   if capacity<=0: break
+   if task.get('status')!='deferred' or task.get('worker')!='claude_code' or not task.get('lifecycle'): continue
+   family=task.get('family','')
+   if family in scheduled_families or family in completed_families: continue
+   task.update({'status':'pending','autorun':True})
+   task.pop('deferred_reason',None)
+   write(task_file,task); scheduled_families.add(family); released.append(task.get('task_id')); capacity-=1
+   unvalidated_count+=1
  if has_terminal and active_slots()<CONFIG['max_active_model_research'] and unvalidated_count<CONFIG['max_unvalidated_hypotheses']:
-  prior=[load(p).get('family') for p in list(PENDING.glob('*.json'))+list(COMPLETED.glob('*.json')) if load(p).get('lifecycle')]
-  family=next((x for x in CONFIG['families'] if x not in prior),CONFIG['families'][len(prior)%len(CONFIG['families'])])
-  num=1
-  while exists(f'DISC-AUTO-FX-{num:04d}'):num+=1
-  task_id=f'DISC-AUTO-FX-{num:04d}'
-  task={'task_id':task_id,'project':'Trading Strategy Discovery','worker':'claude_code','lifecycle':True,'family':family,'objective':f'Return ONLY valid JSON for one FX M15 {family} hypothesis mechanically distinct from every prior rejected route. Freeze UTC rules, correct bid/ask long/short fills, explicit commission/slippage/swap assumptions, timestamped historical news exclusion, pre-registered IS/OOS split, and independent reproduction. No profitability claim, broker, order, purchase, or invented evidence.','response_contract':'json','required_fields':['candidate_id','mechanism','eligible_pairs','session_clock','entry_execution','exit_rules','cost_model','news_policy','data_provenance','sample_split','disqualifiers','independent_reproduction'],'required_literals':['m15','utc','bid','ask','commission','slippage','swap'],'prohibited_literals':[x.lower() for x in CONFIG['forbidden_indicators']],'max_output_tokens':1800,'status':'pending','autorun':True,'requires_spend':False,'requires_live_action':False}
-  write(PENDING/f'{task_id}.json',task);made.append(f'{task_id}:research')
- write(ROOT/'evidence'/'runtime'/'lifecycle.json',{'timestamp':datetime.now(timezone.utc).isoformat(),'created':made,'active_model_routes':pending_model_routes(),'active_slots':active_slots(),'legacy_tasks_untouched':True})
- print(json.dumps({'created':made}));return 0
+  prior={load(p).get('family') for p in list(PENDING.glob('*.json'))+list(COMPLETED.glob('*.json')) if load(p).get('lifecycle')}
+  capacity=min(CONFIG['max_active_model_research']-active_slots(),CONFIG['max_unvalidated_hypotheses']-unvalidated_count)
+  for family in (x for x in CONFIG['families'] if x not in prior):
+   if capacity<=0: break
+   num=1
+   while exists(f'DISC-AUTO-FX-{num:04d}'):num+=1
+   task_id=f'DISC-AUTO-FX-{num:04d}'
+   task={'task_id':task_id,'project':'Trading Strategy Discovery','worker':'claude_code','lifecycle':True,'family':family,'objective':f'Return ONLY valid JSON for one FX M15 {family} hypothesis mechanically distinct from every prior rejected route. Freeze UTC rules, correct bid/ask long/short fills, explicit commission/slippage/swap assumptions, timestamped historical news exclusion, pre-registered IS/OOS split, and independent reproduction. No profitability claim, broker, order, purchase, or invented evidence.','response_contract':'json','required_fields':['candidate_id','mechanism','eligible_pairs','session_clock','entry_execution','exit_rules','cost_model','news_policy','data_provenance','sample_split','disqualifiers','independent_reproduction'],'required_literals':['m15','utc','bid','ask','commission','slippage','swap'],'prohibited_literals':[x.lower() for x in CONFIG['forbidden_indicators']],'max_output_tokens':1800,'status':'pending','autorun':True,'requires_spend':False,'requires_live_action':False}
+   write(PENDING/f'{task_id}.json',task);made.append(f'{task_id}:research');prior.add(family);capacity-=1
+ write(ROOT/'evidence'/'runtime'/'lifecycle.json',{'timestamp':datetime.now(timezone.utc).isoformat(),'created':made,'released':released,'active_model_routes':pending_model_routes(),'active_slots':active_slots(),'unresolved_candidates':unresolved_candidates(),'legacy_tasks_untouched':True})
+ print(json.dumps({'created':made,'released':released}));return 0
 if __name__=='__main__':raise SystemExit(main())
