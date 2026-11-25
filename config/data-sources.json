@@ -3,6 +3,7 @@
     "minimum_years": 5,
     "approved_pairs": ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD"],
     "validation_routes": [
+      {"id":"evtradelabs_m15_bid_ask","kind":"public_bid_ask_ohlc","catalog":"https://evtradelabs.com/data","cost":"free_with_attribution","requires_bid_ask":true,"schema":["ts","o","h","l","c","ao","ah","al","ac","v"],"timezone":"UTC","minimum_timeframe":"M15"},
       {"id": "dukascopy_pilot_canonical_bid_ask", "kind": "local_watch", "path": "data/dukascopy/canonical", "cost": "free", "requires_bid_ask": true},
       {"id": "dukascopy_public_archive", "kind": "public_archive", "base_url": "https://datafeed.dukascopy.com/datafeed", "cost": "free", "requires_bid_ask": true},
       {"id": "histdata_generic_ascii_tick", "kind": "local_watch", "path": "data/histdata/canonical", "cost": "free", "requires_bid_ask": true},
