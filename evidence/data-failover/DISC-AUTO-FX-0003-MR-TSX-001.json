@@ -1,19 +1,52 @@
 {
-  "timestamp": "2026-11-25T19:47:17.126468+00:00",
+  "timestamp": "2026-11-25T21:03:11.408662+00:00",
   "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
   "state": "SOURCE_ROTATION_ACTIVE",
   "validated_price_routes_found": [],
   "validated_calendar_routes_found": [],
+  "price_coverage": {
+    "dukascopy_pilot_canonical_bid_ask": {
+      "ready": false,
+      "reason": "folder missing",
+      "pairs": {}
+    },
+    "dukascopy_public_archive": {
+      "ready": false,
+      "reason": "not a local canonical package",
+      "pairs": {}
+    },
+    "histdata_generic_ascii_tick": {
+      "ready": false,
+      "reason": "not a local canonical package",
+      "pairs": {}
+    },
+    "truefx_downloaded_tick_archive": {
+      "ready": false,
+      "reason": "coverage below required multi-year span",
+      "pairs": {
+        "EURUSD": {
+          "first_utc": "2026-01-01T18:00:00+00:00",
+          "last_utc": "2026-01-30T21:45:00+00:00",
+          "years": 0.079
+        }
+      }
+    },
+    "mt5_existing_history_export": {
+      "ready": false,
+      "reason": "folder missing",
+      "pairs": {}
+    }
+  },
   "acquisition_route_states": {
     "dukascopy_public_archive": "SOURCE_ROUTE_FAILED",
     "dukascopy_pilot_canonical_bid_ask": "SOURCE_ROUTE_FAILED",
     "histdata_generic_ascii_tick": "SOURCE_ROUTE_FAILED"
   },
   "next_free_price_route": {
-    "id": "mt5_existing_history_export",
+    "id": "truefx_downloaded_tick_archive",
     "kind": "local_watch",
-    "path": "data/mt5-export",
-    "cost": "free",
+    "path": "data/truefx/canonical",
+    "cost": "free_registration_download",
     "requires_bid_ask": true
   },
   "next_free_calendar_route": {

@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-11-25T20:59:35.997598+00:00",
+  "decision": "CANONICALIZED_FOR_PROVENANCE_REVIEW",
+  "source": "TrueFX user-downloaded archive",
+  "source_sha256": "ffa2fea8bca6d2e77c365ef0a737373d3db5c00697bede2e29ea4a6370b4d50e",
+  "symbol": "EURUSD",
+  "ticks": 755175,
+  "bars": 2032,
+  "timezone": "GMT/UTC declared by source",
+  "output": "data\\truefx\\canonical\\EURUSD_EURUSD-2026-01_M15.csv",
+  "limitations": [
+    "The ingestion worker did not log in or download; it only read the local archive",
+    "Indicative source; broker-parity and full-coverage audits remain required"
+  ],
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}
