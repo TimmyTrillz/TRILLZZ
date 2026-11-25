@@ -1,0 +1,306 @@
+{
+  "timestamp": "2026-11-25T17:01:40.436989+00:00",
+  "task_id": "FX-DATA-0002",
+  "mode": "read_only",
+  "files": [
+    {
+      "file": "QS10_MARKET_DATA_HISTDATA\\canonical\\audusd\\AUDUSD_202402_M15_BID_ASK.csv",
+      "header": [
+        "timestamp_utc",
+        "open_bid",
+        "high_bid",
+        "low_bid",
+        "close_bid",
+        "open_ask",
+        "high_ask",
+        "low_ask",
+        "close_ask"
+      ],
+      "rows": 1996,
+      "first_row": [
+        "2024-02-01T05:00:00Z",
+        "0.65523",
+        "0.65524",
+        "0.65448",
+        "0.65471",
+        "0.65535",
+        "0.65535",
+        "0.65457",
+        "0.65483"
+      ],
+      "last_row": [
+        "2024-02-29T23:45:00Z",
+        "0.64946",
+        "0.64998",
+        "0.64943",
+        "0.64997",
+        "0.64954",
+        "0.6501",
+        "0.64952",
+        "0.6501"
+      ]
+    },
+    {
+      "file": "QS10_MARKET_DATA_HISTDATA\\canonical\\audusd\\AUDUSD_202403_M15_BID_ASK.csv",
+      "header": [
+        "timestamp_utc",
+        "open_bid",
+        "high_bid",
+        "low_bid",
+        "close_bid",
+        "open_ask",
+        "high_ask",
+        "low_ask",
+        "close_ask"
+      ],
+      "rows": 2016,
+      "first_row": [
+        "2024-03-01T00:00:00Z",
+        "0.64998",
+        "0.65037",
+        "0.64998",
+        "0.65032",
+        "0.6501",
+        "0.65045",
+        "0.6501",
+        "0.6504"
+      ],
+      "last_row": [
+        "2024-03-31T22:45:00Z",
+        "0.65275",
+        "0.65275",
+        "0.65257",
+        "0.65261",
+        "0.65287",
+        "0.65287",
+        "0.65269",
+        "0.65276"
+      ]
+    },
+    {
+      "file": "QS10_MARKET_DATA_HISTDATA\\canonical\\eurusd\\EURUSD_202402_M15_BID_ASK.csv",
+      "header": [
+        "timestamp_utc",
+        "open_bid",
+        "high_bid",
+        "low_bid",
+        "close_bid",
+        "open_ask",
+        "high_ask",
+        "low_ask",
+        "close_ask"
+      ],
+      "rows": 1996,
+      "first_row": [
+        "2024-02-01T05:00:00Z",
+        "1.08076",
+        "1.08076",
+        "1.08035",
+        "1.08056",
+        "1.08078",
+        "1.08078",
+        "1.08038",
+        "1.08059"
+      ],
+      "last_row": [
+        "2024-02-29T23:45:00Z",
+        "1.08024",
+        "1.08056",
+        "1.08024",
+        "1.08055",
+        "1.08026",
+        "1.08059",
+        "1.08026",
+        "1.08058"
+      ]
+    },
+    {
+      "file": "QS10_MARKET_DATA_HISTDATA\\canonical\\eurusd\\EURUSD_202403_M15_BID_ASK.csv",
+      "header": [
+        "timestamp_utc",
+        "open_bid",
+        "high_bid",
+        "low_bid",
+        "close_bid",
+        "open_ask",
+        "high_ask",
+        "low_ask",
+        "close_ask"
+      ],
+      "rows": 2016,
+      "first_row": [
+        "2024-03-01T00:00:00Z",
+        "1.08055",
+        "1.08087",
+        "1.08052",
+        "1.08086",
+        "1.08057",
+        "1.08089",
+        "1.08053",
+        "1.08089"
+      ],
+      "last_row": [
+        "2024-03-31T22:45:00Z",
+        "1.07886",
+        "1.07886",
+        "1.07855",
+        "1.07865",
+        "1.07889",
+        "1.07889",
+        "1.07859",
+        "1.0787"
+      ]
+    },
+    {
+      "file": "QS10_MARKET_DATA_HISTDATA\\canonical\\gbpusd\\GBPUSD_202402_M15_BID_ASK.csv",
+      "header": [
+        "timestamp_utc",
+        "open_bid",
+        "high_bid",
+        "low_bid",
+        "close_bid",
+        "open_ask",
+        "high_ask",
+        "low_ask",
+        "close_ask"
+      ],
+      "rows": 1996,
+      "first_row": [
+        "2024-02-01T05:00:00Z",
+        "1.268",
+        "1.26802",
+        "1.26732",
+        "1.26759",
+        "1.26811",
+        "1.26811",
+        "1.26743",
+        "1.2677"
+      ],
+      "last_row": [
+        "2024-02-29T23:45:00Z",
+        "1.26212",
+        "1.26266",
+        "1.26208",
+        "1.26266",
+        "1.2622",
+        "1.26271",
+        "1.26217",
+        "1.2627"
+      ]
+    },
+    {
+      "file": "QS10_MARKET_DATA_HISTDATA\\canonical\\gbpusd\\GBPUSD_202403_M15_BID_ASK.csv",
+      "header": [
+        "timestamp_utc",
+        "open_bid",
+        "high_bid",
+        "low_bid",
+        "close_bid",
+        "open_ask",
+        "high_ask",
+        "low_ask",
+        "close_ask"
+      ],
+      "rows": 2016,
+      "first_row": [
+        "2024-03-01T00:00:00Z",
+        "1.26266",
+        "1.26273",
+        "1.26242",
+        "1.2627",
+        "1.26271",
+        "1.2628",
+        "1.26247",
+        "1.26278"
+      ],
+      "last_row": [
+        "2024-03-31T22:45:00Z",
+        "1.26275",
+        "1.26277",
+        "1.26248",
+        "1.26249",
+        "1.26285",
+        "1.26286",
+        "1.26259",
+        "1.26267"
+      ]
+    },
+    {
+      "file": "QS10_MARKET_DATA_HISTDATA\\canonical\\usdjpy\\USDJPY_202402_M15_BID_ASK.csv",
+      "header": [
+        "timestamp_utc",
+        "open_bid",
+        "high_bid",
+        "low_bid",
+        "close_bid",
+        "open_ask",
+        "high_ask",
+        "low_ask",
+        "close_ask"
+      ],
+      "rows": 1996,
+      "first_row": [
+        "2024-02-01T05:00:00Z",
+        "146.791",
+        "146.863",
+        "146.785",
+        "146.851",
+        "146.798",
+        "146.871",
+        "146.793",
+        "146.859"
+      ],
+      "last_row": [
+        "2024-02-29T23:45:00Z",
+        "150.117",
+        "150.127",
+        "150.041",
+        "150.068",
+        "150.122",
+        "150.134",
+        "150.047",
+        "150.073"
+      ]
+    },
+    {
+      "file": "QS10_MARKET_DATA_HISTDATA\\canonical\\usdjpy\\USDJPY_202403_M15_BID_ASK.csv",
+      "header": [
+        "timestamp_utc",
+        "open_bid",
+        "high_bid",
+        "low_bid",
+        "close_bid",
+        "open_ask",
+        "high_ask",
+        "low_ask",
+        "close_ask"
+      ],
+      "rows": 2016,
+      "first_row": [
+        "2024-03-01T00:00:00Z",
+        "150.07",
+        "150.188",
+        "150.058",
+        "150.169",
+        "150.074",
+        "150.193",
+        "150.064",
+        "150.176"
+      ],
+      "last_row": [
+        "2024-03-31T22:45:00Z",
+        "151.31",
+        "151.361",
+        "151.31",
+        "151.352",
+        "151.319",
+        "151.367",
+        "151.316",
+        "151.359"
+      ]
+    }
+  ],
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

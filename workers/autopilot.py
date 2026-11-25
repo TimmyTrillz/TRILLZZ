@@ -75,6 +75,7 @@ def run_once() -> int:
         write(RUNTIME / "last-run.json", {"timestamp": utc_now(), "task_id": task.get("task_id"), "exit_code": result.returncode, "stdout": result.stdout[-12000:], "stderr": result.stderr[-4000:]})
         break
     write(RUNTIME / "heartbeat.json", heartbeat); write(state_path(), state)
+    subprocess.run([sys.executable, str(ROOT / "workers" / "control_room_sync.py")], cwd=ROOT, capture_output=True, text=True, timeout=30)
     return 0
 
 
