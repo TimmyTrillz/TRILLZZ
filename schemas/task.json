@@ -1,0 +1,15 @@
+{
+  "task_id": "TRZ-0001",
+  "project": "Trading Strategy Rejections",
+  "worker": "codex",
+  "objective": "One bounded evidence-producing objective.",
+  "acceptance_gates": [
+    "Frozen rules and source-data provenance are documented.",
+    "Realistic execution costs are included.",
+    "No live orders, broker actions, purchases, or fabricated results."
+  ],
+  "inputs": ["repository paths or evidence IDs"],
+  "deliverables": ["code", "test output", "result.json"],
+  "on_completion": "submit_for_final_review",
+  "status": "pending"
+}

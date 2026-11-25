@@ -1,0 +1,19 @@
+{
+  "dry_run": true,
+  "human_escalations_only": [
+    "new recurring cost or paid market data",
+    "missing or contradictory evidence",
+    "security or access-control decision",
+    "any live trading, broker, funded-account, or financial action"
+  ],
+  "worker_commands": {
+    "claude_code": "SET_THIS_TO_YOUR_APPROVED_CLAUDE_CODE_RUNNER",
+    "codex": "SET_THIS_TO_YOUR_APPROVED_CODEX_RUNNER"
+  },
+  "safety": {
+    "broker_access": false,
+    "live_trading": false,
+    "paid_data_without_approval": false,
+    "funded_account_purchase": false
+  }
+}

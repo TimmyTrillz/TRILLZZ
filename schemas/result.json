@@ -1,0 +1,12 @@
+{
+  "task_id": "TRZ-0001",
+  "project": "Trading Strategy Rejections",
+  "source_revision": "git commit SHA",
+  "summary": "Plain factual outcome with no performance inflation.",
+  "claims": [],
+  "evidence_paths": [],
+  "tests_run": [],
+  "blockers": [],
+  "requires_spend": false,
+  "requires_live_action": false
+}

@@ -1,0 +1,59 @@
+# TRILLZZ Autonomy Kit
+
+This is the controller layer for the TRILLZZ research machine. It replaces the manual loop of copying a ChatGPT prompt into Claude, copying the response back, and guessing what to say next.
+
+## What it does
+
+1. A named project receives one well-defined research task.
+2. The worker saves its code, test evidence and result summary.
+3. The final reviewer evaluates the evidence against fixed gates.
+4. The reviewer either rejects the route, requests independent validation, or creates the next exact task.
+5. The dispatcher sends that task to the correct worker.
+
+The controller never calls an unverified result a winning strategy. It also never authorizes live trading, broker activity, funded-account purchases, or paid data.
+
+## Connection model
+
+The existing browser chats are **project context**, not automated endpoints. Their roles are preserved by exact name in `registry/projects.json`. The live system uses API-driven workers instead:
+
+```text
+GitHub task + evidence  ->  Final reviewer  ->  queued next task
+       ^                                             |
+       |                                             v
+  Claude/Codex worker  <-  dispatcher selects worker
+```
+
+## What must be connected before it runs unattended
+
+- A private GitHub repository (the evidence store and event source)
+- An OpenAI API project for the reviewer/Codex route
+- An Anthropic API project for the Claude Code route
+- A controlled runner for each worker; it must have repository access but no broker credentials
+
+API keys belong in encrypted GitHub Actions secrets or another secret manager—never in this repository or a chat.
+
+## First deployment steps
+
+1. Put this folder in the private TRILLZZ GitHub repository.
+2. Set the repository secrets listed in `.env.example`.
+3. Choose an approved non-interactive runner command for each coding agent in `config/runtime.json`.
+4. Add the GitHub Actions workflow after the repository is connected. The workflow intentionally starts in **dry-run** mode.
+5. Send a test task. Verify it creates only a task record and produces no external trading activity.
+6. Change `dry_run` to `false` only after the health-check board shows all three connections as healthy.
+
+## Files that become the machine's memory
+
+- `registry/projects.json` — exact project names, roles, and worker assignments
+- `registry/strategy-register.json` — every route and its factual current verdict
+- `registry/rejection-register.json` — failed routes that may not be silently recycled
+- `queue/` — current, completed, blocked and rejected tasks
+- `evidence/` — immutable results, ledgers, source hashes and reports
+
+## A result is not a win until
+
+- rules are frozen and reproducible;
+- market data and costs are documented;
+- results are positive after spread, commission, slippage and swaps;
+- enough observations and genuinely untouched validation exist;
+- drawdown and opportunity frequency remain meaningful under the funded-account policy;
+- an independent worker reproduces the result.

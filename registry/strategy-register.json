@@ -1,0 +1,4 @@
+{
+  "strategies": [],
+  "policy": "An empty strategy register is honest. Add a route only after its mechanism, version and evidence location are known. A positive preliminary result is a candidate, never a winner."
+}

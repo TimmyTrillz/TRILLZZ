@@ -1,0 +1,10 @@
+{
+  "rejections": [
+    {
+      "name": "X3 Asia-Pacific replication",
+      "verdict": "rejected",
+      "reason": "Independently checked after-cost result did not meet profitability criteria.",
+      "reopen_only_if": "Material new evidence changes the mechanism, source data or execution assumptions."
+    }
+  ]
+}

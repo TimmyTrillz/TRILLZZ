@@ -1,0 +1,60 @@
+{
+  "projects": [
+    {
+      "name": "Trading Audit Summary",
+      "role": "final_reviewer",
+      "chatgpt_context": true,
+      "worker": "openai_reviewer",
+      "status": "awaiting_connection"
+    },
+    {
+      "name": "Project Status Audit",
+      "role": "main_backtest_pipeline",
+      "chatgpt_context": true,
+      "worker": "claude_code",
+      "status": "awaiting_connection"
+    },
+    {
+      "name": "Trading Strategy Rejections",
+      "role": "new_mechanism_research",
+      "chatgpt_context": true,
+      "worker": "codex",
+      "status": "awaiting_connection"
+    },
+    {
+      "name": "Backtest Results",
+      "role": "independent_profitability_verification",
+      "chatgpt_context": true,
+      "worker": "claude_code",
+      "status": "awaiting_connection"
+    },
+    {
+      "name": "Build Funded Trading Robots",
+      "role": "execution_engineering_only",
+      "chatgpt_context": true,
+      "worker": "codex",
+      "status": "awaiting_connection"
+    },
+    {
+      "name": "Trading Strategy Discovery",
+      "role": "independent_alpha_discovery",
+      "chatgpt_context": true,
+      "worker": "claude_code",
+      "status": "awaiting_connection"
+    },
+    {
+      "name": "Convert Files For Arena",
+      "role": "verification_and_source_integrity",
+      "chatgpt_context": true,
+      "worker": "codex",
+      "status": "awaiting_connection"
+    },
+    {
+      "name": "Independent Trading Bot Plan",
+      "role": "independent_quant_lab",
+      "chatgpt_context": true,
+      "worker": "claude_code",
+      "status": "awaiting_connection"
+    }
+  ]
+}
