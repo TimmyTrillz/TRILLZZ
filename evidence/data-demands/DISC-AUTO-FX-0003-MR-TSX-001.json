@@ -1,20 +1,67 @@
 {
-  "timestamp": "2026-11-25T19:20:03.161576+00:00",
+  "timestamp": "2026-11-25T19:30:29.746593+00:00",
   "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
-  "decision": "WAITING_FOR_DATA_PROVIDER",
-  "price_source": "dukascopy_historical_export",
+  "decision": "SOURCE_ROTATION_ACTIVE",
   "price_requirement": "5 years of separate bid/ask history for EURUSD, GBPUSD, USDJPY, AUDUSD",
-  "secondary_validation": "mt5_demo_history",
-  "calendar_source": "official_release_collectors",
-  "calendar_api_configured": false,
-  "next_automatic_action": "Run provenance gate immediately after approved raw price and calendar files arrive.",
+  "next_automatic_action": "Run the free-source failover router; provenance starts only when canonical data arrives.",
   "blocked_actions": [
     "No provider sign-up",
     "No paid purchase",
     "No credential creation",
-    "No broker login"
+    "No broker login",
+    "No synthetic gap filling"
   ],
   "live_trading": false,
   "demo_orders": false,
-  "broker_access": false
+  "broker_access": false,
+  "price_routes": [
+    {
+      "id": "local_canonical_bid_ask",
+      "kind": "local_watch",
+      "path": "data/canonical",
+      "cost": "free",
+      "requires_bid_ask": true
+    },
+    {
+      "id": "dukascopy_public_archive",
+      "kind": "public_archive",
+      "base_url": "https://datafeed.dukascopy.com/datafeed",
+      "cost": "free",
+      "requires_bid_ask": true
+    },
+    {
+      "id": "mt5_existing_history_export",
+      "kind": "local_watch",
+      "path": "data/mt5-export",
+      "cost": "free",
+      "requires_bid_ask": true
+    }
+  ],
+  "research_only_price_routes": [
+    {
+      "id": "stooq_ohlc_research",
+      "kind": "public_ohlc",
+      "cost": "free",
+      "validation_eligible": false
+    },
+    {
+      "id": "histdata_ohlc_research",
+      "kind": "public_ohlc",
+      "cost": "free",
+      "validation_eligible": false
+    }
+  ],
+  "calendar_routes": [
+    {
+      "id": "local_timestamped_calendar",
+      "kind": "local_watch",
+      "path": "data/calendar",
+      "cost": "free"
+    },
+    {
+      "id": "official_release_collectors",
+      "kind": "official_public_sources",
+      "cost": "free"
+    }
+  ]
 }

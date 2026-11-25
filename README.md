@@ -17,6 +17,10 @@ hypothesis; it never silently mutates a frozen strategy to chase a result.
 
 The controller never calls an unverified result a winning strategy. It also never authorizes live trading, broker activity, funded-account purchases, or paid data.
 
+## Free data resilience
+
+Free-source mode rotates across separate local canonical BID/ASK packages, the public Dukascopy archive route, existing MT5 history exports, and timestamped official-calendar collectors. OHLC-only sources may support hypothesis research but can never validate executable BID/ASK performance. A missing source quarantines only the affected candidate; the queue continues with other independent strategy families and retries the next free route on a 1/6/24-hour cadence. Missing records are never synthesized.
+
 ## Connection model
 
 The existing browser chats are **project context**, not automated endpoints. Their roles are preserved by exact name in `registry/projects.json`. The live system uses API-driven workers instead:

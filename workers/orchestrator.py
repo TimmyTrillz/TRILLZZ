@@ -64,5 +64,6 @@ def main() -> int:
     subprocess.run([sys.executable,str(ROOT/'workers'/'portfolio_controller.py')],cwd=ROOT,text=True,capture_output=True,timeout=30)
     subprocess.run([sys.executable,str(ROOT/'workers'/'queue_governor.py')],cwd=ROOT,text=True,capture_output=True,timeout=30)
     subprocess.run([sys.executable,str(ROOT/'workers'/'data_orchestrator.py')],cwd=ROOT,text=True,capture_output=True,timeout=30)
+    subprocess.run([sys.executable,str(ROOT/'workers'/'data_failover.py')],cwd=ROOT,text=True,capture_output=True,timeout=30)
     RUNTIME.mkdir(parents=True,exist_ok=True); (RUNTIME/'orchestrator.json').write_text(json.dumps({'timestamp':datetime.now(timezone.utc).isoformat(),'created':made,'lifecycle_stdout':generic.stdout[-4000:],'lifecycle_exit_code':generic.returncode},indent=2)+'\n',encoding='utf-8'); print(json.dumps({'created':made})); return 0
 if __name__=='__main__': raise SystemExit(main())

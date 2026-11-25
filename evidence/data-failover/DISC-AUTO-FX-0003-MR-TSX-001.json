@@ -1,0 +1,51 @@
+{
+  "timestamp": "2026-11-25T19:30:29.944034+00:00",
+  "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
+  "state": "SOURCE_ROTATION_ACTIVE",
+  "validated_price_routes_found": [],
+  "validated_calendar_routes_found": [],
+  "next_free_price_route": {
+    "id": "local_canonical_bid_ask",
+    "kind": "local_watch",
+    "path": "data/canonical",
+    "cost": "free",
+    "requires_bid_ask": true
+  },
+  "next_free_calendar_route": {
+    "id": "local_timestamped_calendar",
+    "kind": "local_watch",
+    "path": "data/calendar",
+    "cost": "free"
+  },
+  "research_only_price_routes": [
+    {
+      "id": "stooq_ohlc_research",
+      "kind": "public_ohlc",
+      "cost": "free",
+      "validation_eligible": false
+    },
+    {
+      "id": "histdata_ohlc_research",
+      "kind": "public_ohlc",
+      "cost": "free",
+      "validation_eligible": false
+    }
+  ],
+  "retry_schedule_hours": [
+    1,
+    6,
+    24
+  ],
+  "actions": [
+    "Keep candidate quarantined from empirical promotion.",
+    "Try the next free route automatically when a collector is available.",
+    "Keep distinct strategy-family discovery and audits running in parallel."
+  ],
+  "hard_guards": {
+    "no_paid_provider": true,
+    "no_broker_login": true,
+    "no_synthetic_market_data": true,
+    "research_ohlc_cannot_validate_execution": true,
+    "live_trading": false
+  }
+}

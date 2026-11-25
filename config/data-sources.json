@@ -1,18 +1,33 @@
 {
   "price": {
-    "primary": "dukascopy_historical_export",
-    "secondary_validation": "mt5_demo_history",
     "minimum_years": 5,
     "approved_pairs": ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD"],
-    "automatic_download": false,
-    "reason": "Historical-export access, rate limits and terms must be configured before unattended retrieval."
+    "validation_routes": [
+      {"id": "local_canonical_bid_ask", "kind": "local_watch", "path": "data/canonical", "cost": "free", "requires_bid_ask": true},
+      {"id": "dukascopy_public_archive", "kind": "public_archive", "base_url": "https://datafeed.dukascopy.com/datafeed", "cost": "free", "requires_bid_ask": true},
+      {"id": "mt5_existing_history_export", "kind": "local_watch", "path": "data/mt5-export", "cost": "free", "requires_bid_ask": true}
+    ],
+    "research_routes": [
+      {"id": "stooq_ohlc_research", "kind": "public_ohlc", "cost": "free", "validation_eligible": false},
+      {"id": "histdata_ohlc_research", "kind": "public_ohlc", "cost": "free", "validation_eligible": false}
+    ]
   },
   "calendar": {
-    "primary": "trading_economics_point_in_time",
-    "fallback": "official_release_collectors",
-    "environment_key": "TRILLZZ_TRADING_ECONOMICS_API_KEY",
-    "automatic_download_when_key_present": true,
-    "automatic_purchase": false
+    "validation_routes": [
+      {"id": "local_timestamped_calendar", "kind": "local_watch", "path": "data/calendar", "cost": "free"},
+      {"id": "official_release_collectors", "kind": "official_public_sources", "cost": "free"}
+    ],
+    "optional_routes": [
+      {"id": "trading_economics_point_in_time", "environment_key": "TRILLZZ_TRADING_ECONOMICS_API_KEY", "cost": "optional", "automatic_download_when_key_present": true}
+    ]
   },
-  "policy": "The system may automatically use an already configured provider. It never signs up, accepts terms, purchases data, or stores provider credentials in the repository."
+  "failover_policy": {
+    "automatic_download": "public routes only; no account creation, payment, terms acceptance or credentials",
+    "retry_hours": [1, 6, 24],
+    "quarantine_incomplete_candidate": true,
+    "continue_independent_research": true,
+    "never_synthesize_missing_prices_or_news": true,
+    "never_promote_research_only_ohlc_to_execution_validation": true
+  },
+  "policy": "Free-source mode. The system rotates among independent routes, validates provenance and keeps other research moving. It never fabricates records or converts incomplete data into a trading pass."
 }
