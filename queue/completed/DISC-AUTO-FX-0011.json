@@ -37,7 +37,7 @@
     "oscillator"
   ],
   "max_output_tokens": 1800,
-  "status": "pending",
+  "status": "submitted_for_review",
   "autorun": true,
   "requires_spend": false,
   "requires_live_action": false

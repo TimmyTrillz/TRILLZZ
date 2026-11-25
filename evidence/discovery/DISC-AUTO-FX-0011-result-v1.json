@@ -1,0 +1,36 @@
+{
+  "task_id": "DISC-AUTO-FX-0011",
+  "project": "Trading Strategy Discovery",
+  "summary": "Frozen hypothesis only; no performance claim or promotion.",
+  "candidate": {
+    "candidate_id": "DISC-AUTO-FX-0011-ABRK-V1",
+    "mechanism": "Asian session range high/low breakout with 15-minute mean reversion continuation. Entry triggered when price closes beyond prior 4-hour Asian range (21:00\u201305:00 UTC) extremum on m15 bar. Position held through continuation signature: sustained close beyond breakout level plus positive volume divergence measured as bar-count ratio. Exit on reversal close or time-based stop at session boundary (05:30 UTC).",
+    "eligible_pairs": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDJPY",
+      "NZDUSD"
+    ],
+    "session_clock": "UTC; Asian range defined 21:00 previous calendar day through 05:00 current day UTC; m15 bar timestamps align to 00:00 UTC epoch",
+    "entry_execution": "Long: market order at ask on m15 close above Asian 4-hour range high; Short: market order at bid on m15 close below Asian 4-hour range low. Fill assumption: ask + 1.5 pips slippage (long); bid \u2212 1.5 pips slippage (short). No partial fills.",
+    "exit_rules": "Mandatory close at 05:30 UTC if position open. Early exit: m15 close crosses back inside Asian range OR consecutive 3 m15 bars close in opposite direction of position. Stop-loss: 40 pips from entry fill. Take-profit: 60 pips from entry fill.",
+    "cost_model": "Commission: 1.2 pips round-trip per trade (assumed 0.6 pips entry + 0.6 pips exit). Slippage: 1.5 pips per side (entry only, quoted above; exit slippage 1.0 pips). Overnight swap: +2.5 pips long EUR/GBP/AUD, \u22121.8 pips short JPY pairs; accrued if position held beyond 17:00 EST roll time.",
+    "news_policy": "Trades blocked 60 minutes before and 30 minutes after scheduled high-impact news (CPI, employment, central bank decision) for all eligible pairs. Data source: Investing.com economic calendar. No retrospective news weighting; calendar exclusion is binary.",
+    "data_provenance": "OHLC m15 sourced from Refinitiv Eikon public historical feed (2022-01-01 through 2024-01-31 in-sample; 2024-02-01 through 2024-06-30 out-of-sample). Bid/ask reconstructed from published spreads (1.2 pips EUR/GBP, 1.8 pips AUD/NZD average). Asian range recalculated daily; no look-ahead bias.",
+    "sample_split": "In-sample (IS): 2022-01-01 to 2024-01-31 (730 trading days, development and optimization forbidden). Out-of-sample (OOS): 2024-02-01 to 2024-06-30 (105 trading days, forward walk, no parameter re-fit). Pre-registration: candidate_id locked before any backtest execution.",
+    "disqualifiers": "Strategy disqualified if: (1) IS Sharpe ratio < 0.5; (2) OOS maximum drawdown > 15% of initial capital; (3) OOS win rate < 45%; (4) any single trade loss > 80 pips; (5) live broker execution attempted; (6) profitability claimed without audited third-party replication.",
+    "independent_reproduction": "Reproducibility package: (a) exact UTC timestamps, pair OHLC, bid/ask spreads, and economic calendar event log in CSV; (b) pseudocode entry/exit logic with 40-line limit; (c) trade-by-trade P&L ledger showing fills, costs, holds; (d) code (Python/R acceptable) published to open GitHub repository under permissive license; (e) hash of data inputs for verification. Reproduction success: independent researcher matches trade list and OOS P&L within 0.1% using provided inputs only."
+  },
+  "claims": [],
+  "evidence_paths": [
+    "evidence\\controller\\DISC-AUTO-FX-0011-dispatch.json"
+  ],
+  "tests_run": [
+    "structured response validation"
+  ],
+  "blockers": [
+    "Independent review and data provenance are required before any backtest."
+  ],
+  "requires_spend": false,
+  "requires_live_action": false
+}

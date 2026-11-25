@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-25T19:54:09.996258+00:00",
+  "mode": "read_only_local_watch",
+  "processed": [],
+  "skipped": [],
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}
