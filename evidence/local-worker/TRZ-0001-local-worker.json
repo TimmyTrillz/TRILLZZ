@@ -1,0 +1,8 @@
+{
+  "timestamp": "2026-11-25T15:14:27.552646+00:00",
+  "task_id": "TRZ-0001",
+  "worker": "windows_local",
+  "mode": "dry_run",
+  "decision": "READY_FOR_APPROVED_RUNNER",
+  "reason": "Task passed local path and command safety checks; no command was executed."
+}

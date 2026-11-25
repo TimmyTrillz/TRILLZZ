@@ -1,0 +1,17 @@
+{
+  "allowed_roots": [
+    "C:\\Users\\joshp\\Documents\\Codex\\TRILLZZ"
+  ],
+  "allowed_commands": [
+    "python",
+    "powershell"
+  ],
+  "prohibited_terms": [
+    "live trade",
+    "buy account",
+    "funded account purchase",
+    "broker login",
+    "withdraw",
+    "deposit"
+  ]
+}
