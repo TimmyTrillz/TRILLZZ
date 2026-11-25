@@ -17,6 +17,9 @@ def exists(task_id:str)->bool:return any(task_id==load(p).get('task_id') for p i
 def audit_exists_for(task_id:str)->bool:
  return any(task_id in str(load(p).get('task_id','')) and load(p).get('local_action')=='logic_audit' for p in list(PENDING.glob('*.json'))+list(COMPLETED.glob('*.json')))
 def model_text(record:dict)->str:return ''.join(x.get('text','') for x in record.get('response',{}).get('content',[]) if x.get('type')=='text').strip()
+def verdict(text:str)->str:
+ match=re.search(r'decision:\s*`?([a-z_ -]+)',text,re.I); fallback=re.search(r'\b(blocked|no-go|rejected|continue)\b',text,re.I)
+ return match.group(1).strip().lower() if match else fallback.group(1).lower() if fallback else ''
 def candidate(record:dict)->dict|None:
  raw=re.sub(r'^```json\s*|\s*```$','',model_text(record),flags=re.I).strip()
  try:return json.loads(raw)
@@ -24,6 +27,12 @@ def candidate(record:dict)->dict|None:
 def adopted(task:dict)->bool:return task.get('lifecycle') is True or task.get('task_id') in CONFIG['adopt_task_ids']
 def pending_model_routes()->int:
  return sum(1 for p in PENDING.glob('*.json') if p.name!='README.md' and (lambda t:t.get('lifecycle') is True and t.get('worker')=='claude_code' and t.get('autorun') is True)(load(p)))
+def active_slots()->int:
+ pending=pending_model_routes(); waiting=0
+ for p in (ROOT/'evidence'/'discovery').glob('DISC-AUTO-*-result-v*.json'):
+  task_id=p.name.split('-result')[0]; review=ROOT/'evidence'/'controller'/'review'/f'{task_id}-review.json'
+  if not review.exists() or load(review).get('decision')!='REVIEW_CAPTURED':waiting+=1
+ return pending+waiting
 def main()->int:
  made=[]; evidence=ROOT/'evidence'/'controller'
  # Materialise structured candidate evidence for any completed lifecycle research task.
@@ -51,9 +60,9 @@ def main()->int:
  for review in reviews:
   rec=load(review); source=rec.get('source_result',''); task_id=Path(source).name.split('-result')[0]
   if task_id not in CONFIG['adopt_task_ids'] and not task_id.startswith('DISC-AUTO-'):continue
-  text=model_text(rec).lower()
-  if rec.get('decision')=='REVIEW_CAPTURED' and re.search(r'decision:\s*`?(blocked|no-go|rejected)',text):has_terminal=True
-  if rec.get('decision')=='REVIEW_CAPTURED' and re.search(r'decision:\s*`?continue',text) and not audit_exists_for(task_id):
+  text=model_text(rec); outcome=verdict(text)
+  if rec.get('decision')=='REVIEW_CAPTURED' and outcome in {'blocked','no-go','rejected'}:has_terminal=True
+  if rec.get('decision')=='REVIEW_CAPTURED' and outcome=='continue' and not audit_exists_for(task_id):
    source=rec.get('source_result')
    audit={'task_id':f'AUDIT-{task_id}','project':'Trading Audit Summary','worker':'windows_local','local_action':'logic_audit','review_source':source,'objective':'Deterministic bid/ask, cost-model and look-ahead audit before data onboarding or backtest.','status':'pending','autorun':True,'lifecycle':True,'requires_spend':False,'requires_live_action':False}
    write(PENDING/f'AUDIT-{task_id}.json',audit);made.append(f'{task_id}:logic-audit')
@@ -63,7 +72,14 @@ def main()->int:
   if load(audit).get('gate')=='PASS' and result.exists() and not exists(f'DATA-{task_id}'):
    task={'task_id':f'DATA-{task_id}','project':'Project Status Audit','worker':'windows_local','local_action':'data_contract','candidate_source':str(result.relative_to(ROOT)),'objective':'Validate bid/ask, UTC and OOS requirements. This is not data acquisition or a backtest.','status':'pending','autorun':True,'lifecycle':True,'requires_spend':False,'requires_live_action':False}
    write(PENDING/f'DATA-{task_id}.json',task);made.append(f'{task_id}:data-contract')
- if has_terminal and pending_model_routes()<CONFIG['max_active_model_research']:
+ # A successful data contract unlocks a code-review contract, still not execution.
+ for contract in (ROOT/'evidence'/'data-contracts').glob('DISC-*.json'):
+  task_id=contract.stem; result=ROOT/'evidence'/'discovery'/f'{task_id}-result-v1.json'
+  if load(contract).get('decision')=='DATA_CONTRACT_READY' and result.exists() and not exists(f'ADAPTER-{task_id}'):
+   task={'task_id':f'ADAPTER-{task_id}','project':'Backtest Engineering','worker':'windows_local','local_action':'adapter_contract','candidate_source':str(result.relative_to(ROOT)),'objective':'Create a versioned implementation contract; do not execute a strategy or MT5.','status':'pending','autorun':True,'lifecycle':True,'requires_spend':False,'requires_live_action':False}
+   write(PENDING/f'ADAPTER-{task_id}.json',task);made.append(f'{task_id}:adapter-contract')
+ unvalidated_count=len(list((ROOT/'evidence'/'discovery').glob('DISC-AUTO-*-result-v*.json')))
+ if has_terminal and active_slots()<CONFIG['max_active_model_research'] and unvalidated_count<CONFIG['max_unvalidated_hypotheses']:
   prior=[load(p).get('family') for p in list(PENDING.glob('*.json'))+list(COMPLETED.glob('*.json')) if load(p).get('lifecycle')]
   family=next((x for x in CONFIG['families'] if x not in prior),CONFIG['families'][len(prior)%len(CONFIG['families'])])
   num=1
@@ -71,6 +87,6 @@ def main()->int:
   task_id=f'DISC-AUTO-FX-{num:04d}'
   task={'task_id':task_id,'project':'Trading Strategy Discovery','worker':'claude_code','lifecycle':True,'family':family,'objective':f'Return ONLY valid JSON for one FX M15 {family} hypothesis mechanically distinct from every prior rejected route. Freeze UTC rules, correct bid/ask long/short fills, explicit commission/slippage/swap assumptions, timestamped historical news exclusion, pre-registered IS/OOS split, and independent reproduction. No profitability claim, broker, order, purchase, or invented evidence.','response_contract':'json','required_fields':['candidate_id','mechanism','eligible_pairs','session_clock','entry_execution','exit_rules','cost_model','news_policy','data_provenance','sample_split','disqualifiers','independent_reproduction'],'required_literals':['m15','utc','bid','ask','commission','slippage','swap'],'prohibited_literals':[x.lower() for x in CONFIG['forbidden_indicators']],'max_output_tokens':1800,'status':'pending','autorun':True,'requires_spend':False,'requires_live_action':False}
   write(PENDING/f'{task_id}.json',task);made.append(f'{task_id}:research')
- write(ROOT/'evidence'/'runtime'/'lifecycle.json',{'timestamp':datetime.now(timezone.utc).isoformat(),'created':made,'active_model_routes':pending_model_routes(),'legacy_tasks_untouched':True})
+ write(ROOT/'evidence'/'runtime'/'lifecycle.json',{'timestamp':datetime.now(timezone.utc).isoformat(),'created':made,'active_model_routes':pending_model_routes(),'active_slots':active_slots(),'legacy_tasks_untouched':True})
  print(json.dumps({'created':made}));return 0
 if __name__=='__main__':raise SystemExit(main())

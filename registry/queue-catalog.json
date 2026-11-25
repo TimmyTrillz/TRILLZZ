@@ -1,0 +1,104 @@
+{
+  "timestamp": "2026-11-25T19:14:47.070458+00:00",
+  "policy": "Legacy tasks are never deleted or auto-run until explicitly adopted; duplicate and superseded records stay preserved.",
+  "entries": [
+    {
+      "file": "ADAPTER-DISC-AUTO-FX-0003.json",
+      "task_id": "ADAPTER-DISC-AUTO-FX-0003",
+      "classification": "managed_lifecycle",
+      "autorun": true,
+      "worker": "windows_local"
+    },
+    {
+      "file": "AUDIT-DISC-FX-0101.json",
+      "task_id": "AUDIT-DISC-FX-0101",
+      "classification": "superseded_preserved",
+      "autorun": false,
+      "worker": "windows_local"
+    },
+    {
+      "file": "DISC-0001-independent-strategy-families.json",
+      "task_id": "DISC-0001",
+      "classification": "legacy_manual_backlog",
+      "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-0002-complete-independent-matrix.json",
+      "task_id": "DISC-0002",
+      "classification": "legacy_manual_backlog",
+      "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-AUTO-FX-0005.json",
+      "task_id": "DISC-AUTO-FX-0005",
+      "classification": "managed_lifecycle",
+      "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-AUTO-FX-0006.json",
+      "task_id": "DISC-AUTO-FX-0006",
+      "classification": "managed_lifecycle",
+      "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-AUTO-FX-0007.json",
+      "task_id": "DISC-AUTO-FX-0007",
+      "classification": "managed_lifecycle",
+      "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-AUTO-FX-0008.json",
+      "task_id": "DISC-AUTO-FX-0008",
+      "classification": "managed_lifecycle",
+      "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-AUTO-FX-0009.json",
+      "task_id": "DISC-AUTO-FX-0009",
+      "classification": "managed_lifecycle",
+      "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-FX-0001-session-structure.json",
+      "task_id": "DISC-FX-0001",
+      "classification": "legacy_manual_backlog",
+      "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-FX-0002-freeze-als01-spec.json",
+      "task_id": "DISC-FX-0002",
+      "classification": "legacy_manual_backlog",
+      "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-FX-0003-frozen-spec-json.json",
+      "task_id": "DISC-FX-0003",
+      "classification": "legacy_manual_backlog",
+      "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "QS10-0001-source-integrity.json",
+      "task_id": "QS10-0001",
+      "classification": "legacy_manual_backlog",
+      "autorun": false,
+      "worker": "windows_local"
+    },
+    {
+      "file": "TRZ-SMOKE-001.json",
+      "task_id": "TRZ-SMOKE-001",
+      "classification": "legacy_manual_backlog",
+      "autorun": false,
+      "worker": "claude_code"
+    }
+  ]
+}

@@ -1,12 +1,36 @@
 {
-  "timestamp": "2026-11-25T18:12:39.061950+00:00",
+  "timestamp": "2026-11-25T19:15:04.956954+00:00",
   "tracks": [
     {
       "task_id": "DISC-AUTO-FX-0001",
       "candidate_id": "DISC-AUTO-FX-0001-NYC-M15-PB-001",
-      "state": "HYPOTHESIS",
+      "state": "NO_GO_REVIEW",
       "artifact": "evidence\\discovery\\DISC-AUTO-FX-0001-result-v1.json",
-      "review_present": false,
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0002",
+      "candidate_id": "DISC-AUTO-FX-0002-LIQ-SWEEP-REV-001",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0002-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0003",
+      "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
+      "state": "REVIEWED",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0003-result-v1.json",
+      "review_present": true,
+      "audit_present": true
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0004",
+      "candidate_id": "DISC-AUTO-FX-0004-DRC-M15-V1",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0004-result-v1.json",
+      "review_present": true,
       "audit_present": false
     },
     {
@@ -20,7 +44,7 @@
     {
       "task_id": "DISC-FX-0102",
       "candidate_id": "NYPB-M15-001",
-      "state": "REVIEWED",
+      "state": "NO_GO_REVIEW",
       "artifact": "evidence\\discovery\\DISC-FX-0102-result-v1.json",
       "review_present": true,
       "audit_present": false

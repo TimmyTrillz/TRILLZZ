@@ -1,0 +1,36 @@
+{
+  "task_id": "DISC-AUTO-FX-0002",
+  "project": "Trading Strategy Discovery",
+  "summary": "Frozen hypothesis only; no performance claim or promotion.",
+  "candidate": {
+    "candidate_id": "DISC-AUTO-FX-0002-LIQ-SWEEP-REV-001",
+    "mechanism": "Asia-to-London session transition liquidity sweep reversal via order flow imbalance. Entry triggers on m15 close when cumulative bid-ask spread asymmetry (5-bar rolling window) exceeds 1.3\u00d7 median, coinciding with UTC 08:00\u201309:00 London open and Asia close overlap. Exit on mean-reversion completion or UTC 10:30 hard stop.",
+    "eligible_pairs": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDJPY",
+      "NZDUSD"
+    ],
+    "session_clock": "UTC only. Asia session close: 23:00 UTC. London session open: 08:00 UTC. Trigger window: 08:00\u201309:00 UTC on m15 candle close.",
+    "entry_execution": "On m15 close: If bid-ask spread imbalance metric \u2265 1.3\u00d7 rolling 5-bar median AND UTC time in [08:00, 09:00], enter long at ask price (for long hypothesis) or short at bid price (for short hypothesis). Position size: fixed 1 micro lot. No pyramiding.",
+    "exit_rules": "Exit Rule 1 (target): Close 50% position at +12 pips mean reversion, 50% at +24 pips. Exit Rule 2 (stop): Hard UTC 10:30 exit on m15 close. Exit Rule 3 (loss): Stop loss at \u221218 pips on entry fill price. Exit Rule 4 (timeout): If no target hit by UTC 11:00, exit at m15 market close.",
+    "cost_model": "Bid-ask spread: instrument-dependent (EURUSD 1.5 pips, GBPUSD 2.0 pips, AUDJPY 0.8 pips, NZDUSD 2.2 pips). Commission: 0.5 pips round-turn. Slippage on entry: +0.5 pips (ask entry) or \u22120.5 pips (bid entry). Swap charge: \u22123 pips per overnight hold (not applicable; all exits intraday UTC 08:00\u201311:00). Effective per-trade cost floor: 2.5\u20133.7 pips before P&L.",
+    "news_policy": "Exclude m15 candles where high-impact news (non-farm payroll, central bank decisions, GDP, CPI) published within [\u221230 min, +30 min] UTC of m15 candle timestamp. Data source for exclusion: Forex Factory calendar timestamp records. If news occurs, skip entry signal for that m15 and next 2 m15 candles.",
+    "data_provenance": "OHLC m15 data: Dukascopy Bank SA tick repository, reconstructed to m15 close only (no intracandle fill assumption). Bid-ask midpoint and spread: Dukascopy high-resolution bid/ask tick stream, m15 aggregation. Validation: compare against Bloomberg L.P. spot reference rates for UTC 08:00\u201311:00 session window on 10 random dates per pair per year.",
+    "sample_split": "In-sample (IS): 2020-01-02 to 2021-12-31 (UTC only, 104 weeks). Out-of-sample (OOS): 2022-01-01 to 2022-06-30 (UTC only, 26 weeks). Pre-registered split before any backtest execution. No walk-forward or parameter re-optimization on OOS.",
+    "disqualifiers": "Disqualify candidate if: (1) OOS Sharpe ratio < 0.5; (2) max drawdown > 15% on IS; (3) win rate < 45% on IS; (4) any single m15 trade exceeds +50 pips or \u221250 pips (data anomaly flag); (5) news exclusion removes > 25% of signals; (6) independent reproducer cannot recover \u00b15% of reported metrics within 2 weeks.",
+    "independent_reproduction": "Third-party reviewer will execute identical ruleset on Dukascopy data export (CSV m15 OHLC + bid/ask ticks), UTC timestamps verified, spread/commission/slippage hardcoded as stated, no optimization, report P&L and trade log. Reproduction pass threshold: total return within \u00b15% and trade count within \u00b12 of reported baseline."
+  },
+  "claims": [],
+  "evidence_paths": [
+    "evidence\\controller\\DISC-AUTO-FX-0002-dispatch.json"
+  ],
+  "tests_run": [
+    "structured response validation"
+  ],
+  "blockers": [
+    "Independent review and data provenance are required before any backtest."
+  ],
+  "requires_spend": false,
+  "requires_live_action": false
+}

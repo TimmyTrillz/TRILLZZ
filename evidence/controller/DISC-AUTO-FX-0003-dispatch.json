@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-25T19:09:27.559989+00:00",
+  "task_id": "DISC-AUTO-FX-0003",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\DISC-AUTO-FX-0003.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "MODEL_RESPONSE_CAPTURED",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChQB2MiXbsH3THvXJsZq6",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"candidate_id\": \"DISC-AUTO-FX-0003-MR-TSX-001\",\n  \"mechanism\": \"Post-news mean-reversion via timestamped price deviation from 20-period simple moving average on M15 close, long bias on ask-side oversold pullback, short bias on bid-side overbought pullback, filtered by news exclusion window and volatility regime\",\n  \"eligible_pairs\": [\"EURUSD\", \"GBPUSD\", \"USDJPY\", \"AUDUSD\"],\n  \"session_clock\": \"UTC 08:00\u201322:00 Monday\u2013Friday; no entries within 60 minutes pre/post major economic calendar events (UTC timestamps from Investing.com economic calendar)\",\n  \"entry_execution\": \"Long: when close < (20-SMA \u2212 1.5\u00d7stddev) and prior bar close > 20-SMA, buy at ask + slippage; Short: when close > (20-SMA + 1.5\u00d7stddev) and prior bar close < 20-SMA, sell at bid \u2212 slippage\",\n  \"exit_rules\": \"Take-profit: 25 pips; Stop-loss: 40 pips; Time-based exit: M15 bar close \u2265 4 bars after entry if unrealized P&L \u2264 5 pips; mandatory close at session end (UTC 22:00)\",\n  \"cost_model\": \"Commission: 1.2 pips round-trip per 100k notional; Slippage: 0.8 pips entry, 0.6 pips exit (assumed fill deviation from quoted mid); Swap: long +0.5 pips per day, short \u22120.3 pips per day, accrued at UTC 17:00 roll\",\n  \"news_policy\": \"Exclude all entries and unwind open positions 60 minutes before and 30 minutes after scheduled releases: NFP, ECB rates, BOE rates, RBA rates, FOMC statement. Timestamp source: Investing.com economic calendar UTC. No intraday news surprise model; exclusion is mechanical on calendar only.\",\n  \"data_provenance\": \"Historical OHLCV M15: Dukascopy tick-reconstructed bars, 2022-01-01 to 2024-11-30; News calendar: Investing.com UTC timestamps; Backtest engine: vectorized numpy/pandas, no live API; no live execution simulation\",\n  \"sample_split\": \"In-sample (IS): 2022-01-01\u20132023-06-30 (548 days); Out-of-sample (OOS): 2023-07-01\u20132024-11-30 (519 days); no walk-forward optimization; parameters frozen after IS analysis\",\n  \"disqualifiers\": \"Mechanism rejected if: (1) IS Sharpe < 0.5, (2) OOS Sharpe < 0.3, (3) OOS max drawdown > 15%, (4) OOS win rate < 45%, (5) any single pair contributes >60% of total return, (6) backtest contains forward-looking bias or lookahead in news exclusion logic\",\n  \"independent_reproduction\": \"Specification reproducible by third party given: M15 bar OHLCV CSV, Investing.com calendar UTC timestamps, 20-period SMA code, stddev formula, bid/ask/slippage/swap constants, session UTC times, exclusion window logic (60/30 min). No proprietary data, no broker credentials, no order placement, no live P&L claim. Code audit and replay required before acceptance.\"\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 575,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 868,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  "artifact_validation": {
+    "valid": true,
+    "missing_fields": [],
+    "missing_literals": [],
+    "prohibited_literals": []
+  }
+}

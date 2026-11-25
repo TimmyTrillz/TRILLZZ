@@ -1,6 +1,7 @@
 {
   "enabled": true,
   "max_active_model_research": 3,
+  "max_unvalidated_hypotheses": 4,
   "adopt_task_ids": ["DISC-FX-0101", "DISC-FX-0102"],
   "families": [
     "New York session pullback continuation",

@@ -1,10 +1,10 @@
 {
-  "task_id": "DISC-AUTO-FX-0003",
+  "task_id": "DISC-AUTO-FX-0008",
   "project": "Trading Strategy Discovery",
   "worker": "claude_code",
   "lifecycle": true,
-  "family": "post-news mean-reversion with timestamped exclusions",
-  "objective": "Return ONLY valid JSON for one FX M15 post-news mean-reversion with timestamped exclusions hypothesis mechanically distinct from every prior rejected route. Freeze UTC rules, correct bid/ask long/short fills, explicit commission/slippage/swap assumptions, timestamped historical news exclusion, pre-registered IS/OOS split, and independent reproduction. No profitability claim, broker, order, purchase, or invented evidence.",
+  "family": "New York session pullback continuation",
+  "objective": "Return ONLY valid JSON for one FX M15 New York session pullback continuation hypothesis mechanically distinct from every prior rejected route. Freeze UTC rules, correct bid/ask long/short fills, explicit commission/slippage/swap assumptions, timestamped historical news exclusion, pre-registered IS/OOS split, and independent reproduction. No profitability claim, broker, order, purchase, or invented evidence.",
   "response_contract": "json",
   "required_fields": [
     "candidate_id",
@@ -37,8 +37,9 @@
     "oscillator"
   ],
   "max_output_tokens": 1800,
-  "status": "pending",
-  "autorun": true,
+  "status": "deferred",
+  "autorun": false,
+  "deferred_reason": "Four-route evidence batch is awaiting data provenance and backtest inputs.",
   "requires_spend": false,
   "requires_live_action": false
 }

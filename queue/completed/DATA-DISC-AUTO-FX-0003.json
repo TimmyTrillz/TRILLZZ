@@ -1,0 +1,13 @@
+{
+  "task_id": "DATA-DISC-AUTO-FX-0003",
+  "project": "Project Status Audit",
+  "worker": "windows_local",
+  "local_action": "data_contract",
+  "candidate_source": "evidence\\discovery\\DISC-AUTO-FX-0003-result-v1.json",
+  "objective": "Validate bid/ask, UTC and OOS requirements. This is not data acquisition or a backtest.",
+  "status": "submitted_for_review",
+  "autorun": true,
+  "lifecycle": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

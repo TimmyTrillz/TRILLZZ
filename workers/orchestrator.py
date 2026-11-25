@@ -62,5 +62,6 @@ def main() -> int:
         put('REVIEW-DISC-FX-0102.json',{'task_id':'REVIEW-DISC-FX-0102','project':'Trading Audit Summary','worker':'reviewer','review_source':'evidence/discovery/DISC-FX-0102-result-v1.json','objective':'Independent evidence review only.','status':'pending','autorun':True,'requires_spend':False,'requires_live_action':False}); made.append('REVIEW-DISC-FX-0102')
     generic=subprocess.run([sys.executable,str(ROOT/'workers'/'lifecycle.py')],cwd=ROOT,text=True,capture_output=True,timeout=30)
     subprocess.run([sys.executable,str(ROOT/'workers'/'portfolio_controller.py')],cwd=ROOT,text=True,capture_output=True,timeout=30)
+    subprocess.run([sys.executable,str(ROOT/'workers'/'queue_governor.py')],cwd=ROOT,text=True,capture_output=True,timeout=30)
     RUNTIME.mkdir(parents=True,exist_ok=True); (RUNTIME/'orchestrator.json').write_text(json.dumps({'timestamp':datetime.now(timezone.utc).isoformat(),'created':made,'lifecycle_stdout':generic.stdout[-4000:],'lifecycle_exit_code':generic.returncode},indent=2)+'\n',encoding='utf-8'); print(json.dumps({'created':made})); return 0
 if __name__=='__main__': raise SystemExit(main())

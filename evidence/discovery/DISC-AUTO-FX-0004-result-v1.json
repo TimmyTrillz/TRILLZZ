@@ -1,0 +1,35 @@
+{
+  "task_id": "DISC-AUTO-FX-0004",
+  "project": "Trading Strategy Discovery",
+  "summary": "Frozen hypothesis only; no performance claim or promotion.",
+  "candidate": {
+    "candidate_id": "DISC-AUTO-FX-0004-DRC-M15-V1",
+    "mechanism": "Daily Range Compression (DRC): On each UTC calendar day, compute high and low of prior 20 m15 candles (5 hours lookback). If (high - low) < 20 pips, mark as compression state. Enter long on first m15 close above prior-day high + 5 pips; enter short on first m15 close below prior-day low - 5 pips. Signal fires only once per compression event. Mechanically distinct: uses fixed pip thresholds and prior-day reference levels, not volatility indicators.",
+    "eligible_pairs": [
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY"
+    ],
+    "session_clock": "UTC 00:00\u201323:45, m15 candle closes trigger entry checks at :00, :15, :30, :45 of each hour in UTC",
+    "entry_execution": "On signal fire, enter at market on next m15 open: long entries fill at ask + slippage; short entries fill at bid - slippage. Entry size: 1 standard lot. Slippage assumption: 1.5 pips. Execution recorded with m15 timestamp and bid/ask spread at signal time.",
+    "exit_rules": "Target: 25 pips profit from entry fill. Stop loss: 18 pips from entry fill. Time exit: if position open > 8 hours, close at market at m15 open (ask for long, bid for short). No trailing stop. Exit fills include slippage (1.5 pips) in opposite direction.",
+    "cost_model": "Commission: 2 USD per round-turn lot (1 lot = 100,000 units). Bid/ask spread: 1.8 pips typical (EUR/USD); 2.1 pips (GBP/USD); 1.6 pips (USD/JPY). Swap charges: +2 USD per night for long positions, \u22121.5 USD per night for short positions, accrued at 17:00 UTC daily. All costs deducted from P&L at close.",
+    "news_policy": "Exclude m15 candles within 60 minutes before and after scheduled high-impact events (NFP, ECB, BOE rate decisions, FOMC). Data source: Investing.com high-impact calendar. If entry signal fires during blackout, signal is voided and next compression event is monitored. Timestamped exclusion list provided in data log.",
+    "data_provenance": "Historical m15 OHLC: 2022-01-01 to 2024-12-31 from Dukascopy tick repository, reconstructed to m15 close. No synthetic data. Bid/ask spreads from HistData. News events from Investing.com calendar archive. Data immutable hash documented.",
+    "sample_split": "In-sample (IS): 2022-01-01 to 2023-06-30 (548 days). Out-of-sample (OOS): 2023-07-01 to 2024-12-31 (549 days). No optimization on OOS. Split locked before any backtest run.",
+    "disqualifiers": "Reject if: (1) in-sample win rate < 42%; (2) OOS Sharpe ratio < 0.3; (3) max drawdown IS > 12% or OOS > 15%; (4) any entry executes outside UTC 00:00\u201323:45; (5) bid/ask fill assumption violated in audit; (6) commission or swap not deducted; (7) news blackout violated; (8) candle count or time logic error detected.",
+    "independent_reproduction": "Methodology frozen in this JSON. Reproduction requires: (1) same m15 OHLC source (Dukascopy); (2) same IS/OOS split (2022-01-01 to 2023-06-30 | 2023-07-01 to 2024-12-31); (3) exact bid/ask, commission, slippage, swap parameters; (4) news calendar timestamp match; (5) UTC clock synchronization. Expected output: trade log with entry/exit times, prices, P&L per trade, cumulative equity curve. Variance tolerance: \u00b10.1% on total return due to data provider rounding only. No profitability guarantee stated."
+  },
+  "claims": [],
+  "evidence_paths": [
+    "evidence\\controller\\DISC-AUTO-FX-0004-dispatch.json"
+  ],
+  "tests_run": [
+    "structured response validation"
+  ],
+  "blockers": [
+    "Independent review and data provenance are required before any backtest."
+  ],
+  "requires_spend": false,
+  "requires_live_action": false
+}

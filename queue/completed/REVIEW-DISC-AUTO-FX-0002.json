@@ -1,10 +1,10 @@
 {
-  "task_id": "REVIEW-DISC-AUTO-FX-0001",
+  "task_id": "REVIEW-DISC-AUTO-FX-0002",
   "project": "Trading Audit Summary",
   "worker": "reviewer",
-  "review_source": "evidence\\discovery\\DISC-AUTO-FX-0001-result-v1.json",
+  "review_source": "evidence\\discovery\\DISC-AUTO-FX-0002-result-v1.json",
   "objective": "Independent evidence review only; never approve a strategy solely from a specification.",
-  "status": "pending",
+  "status": "submitted_for_review",
   "autorun": true,
   "lifecycle": true,
   "requires_spend": false,

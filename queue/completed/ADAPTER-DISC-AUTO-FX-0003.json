@@ -1,0 +1,13 @@
+{
+  "task_id": "ADAPTER-DISC-AUTO-FX-0003",
+  "project": "Backtest Engineering",
+  "worker": "windows_local",
+  "local_action": "adapter_contract",
+  "candidate_source": "evidence\\discovery\\DISC-AUTO-FX-0003-result-v1.json",
+  "objective": "Create a versioned implementation contract; do not execute a strategy or MT5.",
+  "status": "submitted_for_review",
+  "autorun": true,
+  "lifecycle": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

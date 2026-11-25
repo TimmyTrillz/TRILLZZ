@@ -1,7 +1,7 @@
 {
   "enabled": true,
-  "poll_seconds": 600,
-  "max_model_calls_per_day": 8,
+  "poll_seconds": 300,
+  "max_model_calls_per_day": 10,
   "max_consecutive_failures": 2,
   "allowed_workers": ["claude_code", "windows_local", "reviewer"],
   "requires_autorun_flag": true,

@@ -1,5 +1,5 @@
 {
-  "task_id": "DISC-AUTO-FX-0004",
+  "task_id": "DISC-AUTO-FX-0006",
   "project": "Trading Strategy Discovery",
   "worker": "claude_code",
   "lifecycle": true,
@@ -37,8 +37,9 @@
     "oscillator"
   ],
   "max_output_tokens": 1800,
-  "status": "pending",
-  "autorun": true,
+  "status": "deferred",
+  "autorun": false,
+  "deferred_reason": "Awaiting review of the current controlled research batch.",
   "requires_spend": false,
   "requires_live_action": false
 }

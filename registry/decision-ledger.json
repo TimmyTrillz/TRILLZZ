@@ -27,6 +27,62 @@
       "live_trading": false,
       "demo_orders": false,
       "broker_access": false
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0001-NYC-M15-PB-001",
+      "task_id": "DISC-AUTO-FX-0001",
+      "timestamp": "2026-11-25T19:14:08.258713+00:00",
+      "review_verdict": "BLOCKED",
+      "review_path": "evidence\\controller\\review\\DISC-AUTO-FX-0001-review.json",
+      "review_sha256": "985eb5d6523985c7915f0cd1fef94d6e587f6867637a8a2daad9b9e315bf8e8c",
+      "candidate_path": "evidence\\discovery\\DISC-AUTO-FX-0001-result-v1.json",
+      "candidate_sha256": "8ba48c7de4cf309f870da1b050538a705c380fe6ead2a6e1dd25599fb49b3e36",
+      "decision": "NO-GO \u2014 evidence incomplete",
+      "live_trading": false,
+      "demo_orders": false,
+      "broker_access": false
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0002-LIQ-SWEEP-REV-001",
+      "task_id": "DISC-AUTO-FX-0002",
+      "timestamp": "2026-11-25T19:14:08.551415+00:00",
+      "review_verdict": "BLOCKED",
+      "review_path": "evidence\\controller\\review\\DISC-AUTO-FX-0002-review.json",
+      "review_sha256": "d7e0c3971a1e222181be3dc0ddac992c3e4319b9ee31a02154043b3741654649",
+      "candidate_path": "evidence\\discovery\\DISC-AUTO-FX-0002-result-v1.json",
+      "candidate_sha256": "0691da07831a2eb8a35935d2f3469b7eb187396ab818792fdecb9e575c6e34c1",
+      "decision": "NO-GO \u2014 evidence incomplete",
+      "live_trading": false,
+      "demo_orders": false,
+      "broker_access": false
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
+      "task_id": "DISC-AUTO-FX-0003",
+      "timestamp": "2026-11-25T19:14:08.813073+00:00",
+      "review_verdict": "CONTINUE",
+      "review_path": "evidence\\controller\\review\\DISC-AUTO-FX-0003-review.json",
+      "review_sha256": "0757f2cfc7be4411aa26a00f016a4975d45178f503660c074d7c56d40e4e902d",
+      "candidate_path": "evidence\\discovery\\DISC-AUTO-FX-0003-result-v1.json",
+      "candidate_sha256": "adf3b36be7238dd538cd4db4caa213068300c83801de138c22f74ef4cfba1c75",
+      "decision": "RESEARCH-ONLY \u2014 further gate required",
+      "live_trading": false,
+      "demo_orders": false,
+      "broker_access": false
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0004-DRC-M15-V1",
+      "task_id": "DISC-AUTO-FX-0004",
+      "timestamp": "2026-11-25T19:14:09.038746+00:00",
+      "review_verdict": "BLOCKED",
+      "review_path": "evidence\\controller\\review\\DISC-AUTO-FX-0004-review.json",
+      "review_sha256": "b2de3e25d87ecbfef7db4b5e5e91a08194a1a2d19129b0744757ecfdab03800e",
+      "candidate_path": "evidence\\discovery\\DISC-AUTO-FX-0004-result-v1.json",
+      "candidate_sha256": "9674bbc54fcce94460929f4bb8c83fa54d6209ecdd47e15e76fdfac6fbb3156d",
+      "decision": "NO-GO \u2014 evidence incomplete",
+      "live_trading": false,
+      "demo_orders": false,
+      "broker_access": false
     }
   ]
 }

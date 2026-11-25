@@ -1,0 +1,12 @@
+{
+  "task_id": "AUDIT-DISC-AUTO-FX-0003",
+  "source": "evidence\\discovery\\DISC-AUTO-FX-0003-result-v1.json",
+  "timestamp": "2026-11-25T19:14:41.923095+00:00",
+  "gate": "PASS",
+  "findings": [
+    "PASS: no deterministic pre-backtest contradiction found."
+  ],
+  "live_trading": false,
+  "broker_access": false,
+  "demo_orders": false
+}

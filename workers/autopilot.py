@@ -47,7 +47,11 @@ def run_once() -> int:
     if not config["enabled"] or state["failures"] >= config["max_consecutive_failures"]:
         heartbeat["status"] = "circuit_breaker"
         write(RUNTIME / "heartbeat.json", heartbeat); write(state_path(), state); return 0
-    for path in sorted(PENDING.glob("*.json")):
+    def priority(path: Path) -> tuple[int, str]:
+        task = load(path)
+        worker = task.get("worker")
+        return (0 if worker == "reviewer" else 1 if worker == "windows_local" else 2, path.name)
+    for path in sorted(PENDING.glob("*.json"), key=priority):
         if path.name == "README.md": continue
         task = load(path)
         if task.get("status") != "pending" or not task.get("autorun", False): continue
@@ -64,13 +68,15 @@ def run_once() -> int:
         if task.get("worker") == "reviewer":
             result = subprocess.run([sys.executable, str(ROOT / "controller.py"), "review", task["review_source"], "--allow-api", "--provider", "anthropic"], cwd=ROOT, text=True, capture_output=True, timeout=180)
             used_model_call = True
-        elif task.get("worker") == "windows_local" and task.get("local_action") in {"data_inventory", "coverage_audit", "logic_audit", "data_contract", "decision_ledger"}:
+        elif task.get("worker") == "windows_local" and task.get("local_action") in {"data_inventory", "coverage_audit", "logic_audit", "data_contract", "decision_ledger", "adapter_contract"}:
             if task["local_action"] == "logic_audit":
                 result = subprocess.run([sys.executable, str(ROOT / "workers" / "logic_audit.py"), "--source", task["review_source"], "--task-id", task["task_id"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
             elif task["local_action"] == "data_contract":
                 result = subprocess.run([sys.executable, str(ROOT / "workers" / "data_contract.py"), task["candidate_source"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
             elif task["local_action"] == "decision_ledger":
                 result = subprocess.run([sys.executable, str(ROOT / "workers" / "decision_ledger.py"), task["review_source"], task["candidate_source"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
+            elif task["local_action"] == "adapter_contract":
+                result = subprocess.run([sys.executable, str(ROOT / "workers" / "strategy_adapter_contract.py"), task["candidate_source"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
             else:
                 script = "data_inventory.py" if task["local_action"] == "data_inventory" else "coverage_audit.py"
                 result = subprocess.run([sys.executable, str(ROOT / "workers" / script), "--workspace", task["working_directory"], "--task-id", task["task_id"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
