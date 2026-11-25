@@ -1,0 +1,11 @@
+{
+  "task_id": "REVIEW-DISC-FX-0102",
+  "project": "Trading Audit Summary",
+  "worker": "reviewer",
+  "review_source": "evidence/discovery/DISC-FX-0102-result-v1.json",
+  "objective": "Independent evidence review only.",
+  "status": "pending",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}
