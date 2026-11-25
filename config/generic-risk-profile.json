@@ -1,0 +1,7 @@
+{
+  "profile": "generic_pre_funded_research",
+  "status": "active_without_firm_specific_claims",
+  "prohibitions": ["live orders", "funded-account purchase", "broker login", "unverified strategy promotion"],
+  "promotion_requirements": ["frozen rules", "source-hashed bid/ask data", "after-cost ledger", "out-of-sample result", "independent replay", "demo-forward-test approval"],
+  "fundednext_profile": "deferred_until_exact_rules_are_supplied"
+}

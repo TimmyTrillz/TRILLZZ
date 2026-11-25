@@ -1,0 +1,11 @@
+{
+  "candidate_id": "candidate-version",
+  "frozen_rules_hash": "sha256",
+  "data_source_hashes": ["sha256"],
+  "bid_ask_coverage": "documented UTC coverage",
+  "cost_model": "versioned cost model",
+  "trade_ledger": "path to full ledger",
+  "out_of_sample": "dated untouched result",
+  "independent_replay": "separate reproduction result",
+  "requires_live_action": false
+}
