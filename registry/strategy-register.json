@@ -1,4 +1,20 @@
 {
-  "strategies": [],
+  "strategies": [
+    {
+      "id": "QS09",
+      "owner": "QS10 Data Gate",
+      "version": "frozen",
+      "markets": ["EURUSD", "GBPUSD", "AUDUSD", "USDJPY"],
+      "timeframe": "M15 data / H4 signal logic",
+      "tested_dates": "2024-02-01 to 2024-03-31 (incomplete source window)",
+      "sample_size": "1 modelled closed trade; 4 signal decisions",
+      "after_cost_net_pnl": "Not approved; $3.279 modelled proxy before swaps is not profitability evidence.",
+      "expectancy": "Unverified",
+      "drawdown": "Unverified",
+      "evidence_quality": "Source/ledger reconciliation passes; complete-period, news, broker-cost, and OOS gates fail or remain unverified.",
+      "decision": "NO-GO — research only",
+      "next_step": "Preserve QS09. Create separately versioned candidates only after source and gate repairs."
+    }
+  ],
   "policy": "An empty strategy register is honest. Add a route only after its mechanism, version and evidence location are known. A positive preliminary result is a candidate, never a winner."
 }

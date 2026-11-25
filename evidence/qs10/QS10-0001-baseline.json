@@ -1,0 +1,29 @@
+{
+  "task_id": "QS10-0001",
+  "timestamp_utc": "2026-11-25T16:00:00Z",
+  "workspace": "QS10 Data Gate",
+  "scope": "Read-only evidence baseline; no strategy modification, no MT5 orders, no broker interaction.",
+  "tests": [
+    {"module": "test_qs10_source_edge_probe.py", "passed": 5},
+    {"module": "test_qs10_feb_prefix_stage.py", "passed": 10},
+    {"module": "test_qs10_march_end_register.py", "passed": 5},
+    {"module": "test_qs10_independent_session_gate.py", "passed": 5}
+  ],
+  "result": "20 evidence-gate tests passed.",
+  "current_verdict": "RESEARCH_ONLY_NO_GO",
+  "known_blocks": [
+    "March 31 2024 end-of-session zero-tick source hole remains quarantined.",
+    "January-to-February source-edge recovery requires original January tick archives.",
+    "Historical news-risk filter is not yet preregistered/applied.",
+    "Broker costs, financing, session clock and execution parity are unverified.",
+    "No positive expectancy or out-of-sample robustness is established."
+  ],
+  "next_safe_tasks": [
+    "Inventory original January tick archives without downloading paid data or overwriting files.",
+    "If all four archives are available, run the versioned February-prefix staging gate.",
+    "Draft a preregistered news/cost/session evidence schema before any replay extension."
+  ],
+  "live_trading": false,
+  "demo_orders": false,
+  "funded_orders": false
+}

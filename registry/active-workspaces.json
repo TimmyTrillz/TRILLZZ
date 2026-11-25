@@ -1,0 +1,12 @@
+{
+  "workspaces": [
+    {
+      "name": "QS10 Data Gate",
+      "path": "C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124",
+      "purpose": "Four-pair M15 forex research and evidence gate for the $5k MT5 demo path.",
+      "write_policy": "versioned_outputs_only_no_deletion_or_overwrite",
+      "frozen_baselines": ["QS09"],
+      "deployment_policy": "no_demo_orders_until_all_evidence_gates_and_independent_review_pass"
+    }
+  ]
+}

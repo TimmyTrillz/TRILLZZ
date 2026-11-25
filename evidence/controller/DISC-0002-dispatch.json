@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-11-25T16:19:03.344398+00:00",
+  "task_id": "DISC-0002",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\DISC-0002-complete-independent-matrix.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "MODEL_RESPONSE_CAPTURED",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChPx2cjeUh6xwt1a8drum",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "# TASK DISC-0002: Three-Route Strategy Discovery Matrix\n**Status:** Research Plan & Evidence Checklist | **Spend Required:** None | **Live Action:** None\n\n---\n\n## Executive Summary\n\nThis plan specifies three mechanically distinct strategy families for bounded empirical testing. Each route includes hypothesis, data inputs, cost estimates, falsification criteria, and anti-overfitting design. No profitability claims are made; all assertions remain conditional on evidence collection.\n\n---\n\n## Route 1: Order-Flow Mean Reversion (OFMR)\n\n**Mechanical Distinctness:** Stateless microstructure response to signed volume imbalance.\n\n### Rule Hypothesis\n- **Core:** When cumulative order-flow imbalance (buy volume \u2212 sell volume, normalized by VWAP) exceeds +2\u03c3 or \u22122\u03c3 over rolling 5-minute window, expect price reversion toward VWAP over next 2\u20135 minutes.\n- **Entry:** Opposing imbalance sign when |imbalance| > 2\u03c3.\n- **Exit:** Time-based (5 min) or reversion to rolling median.\n\n### Data Requirements\n| Input | Source | Cadence | Cost |\n|-------|--------|---------|------|\n| Tick-level trade direction | Public tape (NYSE/NASDAQ TAQ or Polygon.io free tier) | Real-time archived | $0 |\n| VWAP calculation | Derived from OHLCV | 1-min bars | $0 |\n| Volatility \u03c3 | 20-day rolling | Daily recompute | $0 |\n\n### Conservative Costs\n- **Analysis infrastructure:** Jupyter + pandas (open-source) = $0\n- **Historical data retrieval:** 6 months equity tapes (Polygon free or CRSP academic) = $0\u2013200\n- **Compute (backtest 50 equities \u00d7 125 days):** 2 CPU-hours = $5\u201315 (AWS spot) or $0 (local)\n- **Total:** $0\u2013215\n\n### Falsification Criteria\n1. **Route fails if:**\n   - Mean reversion signal shows *negative* Sharpe ratio (< \u22120.3) on 60-day holdout set (2024 Q2 data, unseen in training).\n   - Win rate on reversion entries < 48% across 50 equities.\n   - Drawdown exceeds 15% on simulation.\n   - Imbalance threshold (2\u03c3) produces p-value > 0.10 in logistic regression predicting 5-min return sign.\n\n2. **Reproduction test:** Independent researcher replicates on different 50 equities (small-cap universe) without access to parameters; achieves Sharpe > 0.0 or route is rejected.\n\n### Anti-Overfitting Design\n- **Walk-forward validation:** Train on [2024-01-01 to 2024-04-30], validate on [2024-05-01 to 2024-05-31], test on [2024-06-01 to 2024-06-30].\n- **Parameter lock:** \u03c3 window, imbalance threshold, exit window fixed *before* test period.\n- **Cross-asset check:** Test on 10 equities + 5 ETFs not in training set.\n- **Null hypothesis:** Imbalance has no predictive power; test with randomized trade direction and confirm Sharpe \u2192 0.\n\n### First Bounded Test\n- **Universe:** 20 large-cap US equities (AAPL, MSFT, TSLA, etc.).\n- **Period:** 2024-06-01 to 2024-06-30 (20 trading days).\n- **Metric:** Cumulative Sharpe ratio, max drawdown, win rate.\n- **Sample size:** ~15,000 intraday 5-min bars.\n- **Deliverable:** Backtest report with entry/exit timestamps and P&L attribution.\n\n---\n\n## Route 2: Volatility Regime-Switching Tactical Allocation (VRSTA)\n\n**Mechanical Distinctness:** Discrete state machine based on realized volatility quantile; stateful position sizing (not microstructure).\n\n### Rule Hypothesis\n- **Core:** When 20-day realized volatility crosses above 75th percentile (high regime), reduce equity exposure to 30%; when below 25th percentile (low regime), increase to 100%. Hold 70% bonds/cash in mid-regime.\n- **Rebalance:** Daily at 15:55 ET.\n- **Entry/exit:** No signal-based timing; mechanical rebalance only.\n\n### Data Requirements\n| Input | Source | Cadence | Cost |\n|-------|--------|---------|------|\n| Daily OHLC | Yahoo Finance, CRSP | Daily | $0 |\n| Realized vol (20-day) | Derived | Daily | $0 |\n| Regime boundaries (percentiles) | Historical lookback | Weekly update | $0 |\n| Bond index returns | Bloomberg (or Vanguard BND public data) | Daily | $0 |\n\n### Conservative Costs\n- **Data:** $0 (public sources)\n- **Backtest engine:** Custom Python or existing framework (Backtrader, free) = $0\n- **Compute:** 10 years \u00d7 252 days \u00d7 1 portfolio rebalance = negligible (~0.1 CPU-hours) = $0\n- **Total:** $0\n\n### Falsification Criteria\n1. **Route fails if:**\n   - Sharpe ratio on holdout period (last 2 years, unseen) < 0.4 (threshold set by minimum acceptable risk-adjusted return for allocation strategy).\n   - Maximum drawdown > 25% (regime-switching fails to protect capital).\n   - Calmar ratio (return / max DD) < 0.3.\n   - Volatility regime thresholds (75th, 25th percentiles) trained on in-sample data show *no statistical significance* (p > 0.05) when applied to holdout in logistic regression predicting regime transition.\n\n2. **Reproduction test:** Different analyst recomputes percentiles on disjoint 10-year historical window; achieves comparable Sharpe or route rejected.\n\n### Anti-Overfitting Design\n- **Parameter lock:** Percentile thresholds (25th, 75th) and allocation weights (30%, 100%, 70%) set on [2004\u20132015]; tested on [2016\u20132024].\n- **Regime definition:** Use only closing prices; no look-ahead bias.\n- **Stress test:** Simulate 2008 crisis period (Jan\u2013Dec 2008) to confirm max DD < 30%.\n- **Sensitivity analysis:** Vary percentile thresholds (70th/80th, 20th/30th) and report range of Sharpe ratios.\n\n### First Bounded Test\n- **Universe:** 60/40 portfolio (SPY / BND).\n- **Period:** 2022-01-01 to 2024-06-30 (30 months including 2022 drawdown).\n- **Metric:** Cumulative return, Sharpe, max drawdown, % time in each regime.\n- **Deliverable:** Rebalance log and regime timeline with regime durations.\n\n---\n\n## Route 3: Earnings-Driven Relative Value (EDRV)\n\n**Mechanical Distinctness:** Cross-sectional factor based on earnings yield + recent price momentum, independent of flow or regime.\n\n### Rule Hypothesis\n- **Core:** Each quarter, rank equities within sector by (trailing earnings yield) + (3-month price"
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 386,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1800,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

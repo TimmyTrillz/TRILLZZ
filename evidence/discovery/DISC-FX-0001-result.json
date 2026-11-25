@@ -1,0 +1,12 @@
+{
+  "task_id": "DISC-FX-0001",
+  "project": "Trading Strategy Discovery",
+  "source_revision": "working-tree",
+  "summary": "ALS-01 is a proposed M15 Asia/London session-sweep FX research specification. It has no backtest, no trade ledger, no verified broker costs, no validated news calendar, and no profitability claim.",
+  "claims": [],
+  "evidence_paths": ["evidence/controller/DISC-FX-0001-dispatch.json"],
+  "tests_run": [],
+  "blockers": ["Specification response ended at output limit.", "Rules require independent logic audit before coding.", "Historical BID/ASK and preregistered event data are not yet assembled."],
+  "requires_spend": false,
+  "requires_live_action": false
+}

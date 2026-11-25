@@ -10,6 +10,11 @@ This is the controller layer for the TRILLZZ research machine. It replaces the m
 4. The reviewer either rejects the route, requests independent validation, or creates the next exact task.
 5. The dispatcher sends that task to the correct worker.
 
+Research runs on two concurrent tracks: existing evidence repair (such as QS10)
+and independent discovery of mechanically different strategy families. A failed
+or blocked track writes a rejection/learning record and generates a new bounded
+hypothesis; it never silently mutates a frozen strategy to chase a result.
+
 The controller never calls an unverified result a winning strategy. It also never authorizes live trading, broker activity, funded-account purchases, or paid data.
 
 ## Connection model

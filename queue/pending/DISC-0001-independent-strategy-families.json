@@ -1,0 +1,21 @@
+{
+  "task_id": "DISC-0001",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Research three trading-strategy families that are mechanically distinct from QS09/QS10 trend/mean-reversion logic. Produce only a falsifiable research design, not profitability claims. Each family must state market/instrument fit, rule hypotheses, minimally required data, realistic friction assumptions, failure modes, anti-overfitting plan, and the first bounded backtest task. Do not use a broker, place demo orders, buy data, or invent results.",
+  "acceptance_gates": [
+    "No strategy may be presented as profitable or viable without evidence.",
+    "Each route must be materially distinct from the frozen QS09 mechanism.",
+    "Rules and data requirements must be specific enough for a future pre-registered test.",
+    "Output must include disqualifying conditions and an independent reproduction plan."
+  ],
+  "inputs": [
+    "registry/strategy-register.json",
+    "evidence/qs10/QS10-0001-baseline.json"
+  ],
+  "deliverables": ["three-route research matrix", "evidence requirements", "first backtest task per route"],
+  "on_completion": "submit_for_final_review",
+  "status": "pending",
+  "requires_spend": false,
+  "requires_live_action": false
+}

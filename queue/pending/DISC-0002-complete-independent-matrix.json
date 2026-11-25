@@ -1,0 +1,17 @@
+{
+  "task_id": "DISC-0002",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "DISC-0001 was incomplete because only one route was returned. Produce a compact complete matrix for exactly three mechanically distinct strategy families, including the order-flow mean-reversion route plus two routes unrelated to it and QS09/QS10. For each give: rule hypothesis, data requirements, conservative costs, explicit failure criteria, anti-overfitting design, first bounded test. Keep under 1,400 words. Do not claim profitability, use brokers, run trades, buy data, or fabricate results.",
+  "acceptance_gates": [
+    "Exactly three routes, all materially distinct from frozen QS09 and from each other.",
+    "Every route specifies falsification and independent reproduction.",
+    "No return/expectancy claim without empirical evidence."
+  ],
+  "inputs": ["queue/pending/DISC-0001-independent-strategy-families.json", "evidence/controller/DISC-0001-dispatch.json"],
+  "deliverables": ["complete three-route research matrix"],
+  "on_completion": "submit_for_final_review",
+  "status": "pending",
+  "requires_spend": false,
+  "requires_live_action": false
+}

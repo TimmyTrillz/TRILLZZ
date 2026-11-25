@@ -1,0 +1,18 @@
+{
+  "task_id": "DISC-FX-0001",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Design one single FX-only M15 EA research candidate based on session structure (for example an Asia-range liquidity sweep followed by London-session reversal or continuation). It must be mechanically distinct from QS09/QS10. Return a concise pre-registered hypothesis with: unambiguous entry/exit/session rules, eligible major pairs, required bid/ask data, conservative spread/slippage/swap assumptions, news and rollover exclusion policy, disqualifying conditions, clean in-sample/out-of-sample split, and independent reproduction steps. No profitability claim, no broker, no demo order, no data purchase, and no invented result.",
+  "acceptance_gates": [
+    "FX/MT5 EA compatible and M15 executable.",
+    "Mechanism is separate from QS09/QS10 trend/mean-reversion rules.",
+    "Rules are precise enough for one bounded backtest.",
+    "Includes explicit disqualifiers and no performance claim."
+  ],
+  "inputs": ["registry/strategy-register.json", "registry/rejection-register.json"],
+  "deliverables": ["one pre-registered FX research candidate", "first bounded backtest specification"],
+  "on_completion": "submit_for_final_review",
+  "status": "pending",
+  "requires_spend": false,
+  "requires_live_action": false
+}

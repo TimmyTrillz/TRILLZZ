@@ -1,0 +1,17 @@
+{
+  "task_id": "DISC-FX-0002",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Correct the BLOCKED ALS-01 submission. Write one complete, self-contained frozen research specification for an FX M15 Asia/London liquidity-sweep EA, under 1,100 words. Resolve all ambiguity: define highs/lows (not just closes), exact UTC/DST handling, eligibility, sweep, confirmation, entry type and price, cancellation, one-signal policy, bid/ask execution, stop/target/time exit, gaps, spread/slippage/commission/swap assumptions, news source and blackout, session/rollover rules, required data provenance, exact in-sample/OOS dates, metrics, disqualifiers, independent reproduction. Do not claim performance, code it, trade it, access a broker, or buy data.",
+  "acceptance_gates": [
+    "Complete executable research rules with no unresolved logic contradiction.",
+    "Every data/cost/news assumption is explicit and falsifiable.",
+    "Document itself can be frozen before any backtest code is written."
+  ],
+  "inputs": ["evidence/controller/DISC-FX-0001-dispatch.json", "evidence/controller/review/DISC-FX-0001-review.json"],
+  "deliverables": ["complete frozen ALS-01 research specification"],
+  "on_completion": "submit_for_final_review",
+  "status": "pending",
+  "requires_spend": false,
+  "requires_live_action": false
+}

@@ -105,7 +105,7 @@ def call_anthropic(instruction: str) -> dict:
     key = secret("ANTHROPIC_API_KEY")
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY is not available to this process.")
-    body = json.dumps({"model": os.environ.get("TRILLZZ_ANTHROPIC_MODEL", "claude-haiku-4-5-20251001"), "max_tokens": 900,
+    body = json.dumps({"model": os.environ.get("TRILLZZ_ANTHROPIC_MODEL", "claude-haiku-4-5-20251001"), "max_tokens": min(int(os.environ.get("TRILLZZ_MAX_OUTPUT_TOKENS", "1800")), 2400),
                        "messages": [{"role": "user", "content": instruction}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST",
         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -149,7 +149,7 @@ def dispatch(task_path: Path, allow_api: bool) -> int:
     return 0 if record["decision"] in {"READY_FOR_MODEL_CALL", "MODEL_RESPONSE_CAPTURED"} else 1
 
 
-def review(result_path: Path, allow_api: bool) -> int:
+def review(result_path: Path, allow_api: bool, provider: str) -> int:
     result = load(result_path)
     context = PROMPT.read_text(encoding="utf-8") + "\n\nRESULT TO REVIEW:\n" + json.dumps(result, indent=2)
     record = {"timestamp": now(), "source_result": str(result_path.resolve().relative_to(ROOT)), "live_trading": False}
@@ -157,7 +157,8 @@ def review(result_path: Path, allow_api: bool) -> int:
         record.update({"decision": "READY_FOR_REVIEW", "reason": "Dry run: reviewer was not called.", "mode": "dry_run"})
     else:
         try:
-            record.update({"decision": "REVIEW_CAPTURED", "mode": "api", "response": call_openai(context)})
+            response = call_anthropic(context) if provider == "anthropic" else call_openai(context)
+            record.update({"decision": "REVIEW_CAPTURED", "mode": "api", "provider": provider, "response": response})
         except (RuntimeError, urllib.error.URLError, urllib.error.HTTPError) as exc:
             record.update({"decision": "BLOCKED", "reason": error_text(exc)})
     output = EVIDENCE / "review" / f"{result.get('task_id', 'unknown')}-review.json"
@@ -176,10 +177,11 @@ def main() -> int:
     review_parser = sub.add_parser("review")
     review_parser.add_argument("result", type=Path)
     review_parser.add_argument("--allow-api", action="store_true", help="Consumes model API credits; never enables live trading.")
+    review_parser.add_argument("--provider", choices=("openai", "anthropic"), default="openai")
     args = parser.parse_args()
     if args.command == "status": return status()
     if args.command == "dispatch": return dispatch(args.task, args.allow_api)
-    return review(args.result, args.allow_api)
+    return review(args.result, args.allow_api, args.provider)
 
 if __name__ == "__main__":
     raise SystemExit(main())

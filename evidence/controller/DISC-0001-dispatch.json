@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-11-25T16:18:18.521560+00:00",
+  "task_id": "DISC-0001",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\DISC-0001-independent-strategy-families.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "MODEL_RESPONSE_CAPTURED",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChPwyKfuP4T8EEftJk9ty",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "# TRILLZZ Research Plan: DISC-0001\n## Trading Strategy Discovery \u2013 Three Mechanically Distinct Routes\n\n**Status:** Research Design Phase (No Live Action, No Spend)  \n**Deliverable Type:** Falsifiable Research Framework + Evidence Checklist  \n**Acceptance Gate Compliance:** \u2713 Pre-registered | No profitability claims | Failure modes defined\n\n---\n\n## ROUTE 1: Mean-Reversion via Order Flow Imbalance\n### Mechanical Distinction from QS09/QS10\n- **QS09/QS10 Logic:** Price trend + MA crossover + volatility filter\n- **Route 1 Logic:** Microstructure signal (buy/sell imbalance proxy) + reversion threshold\n- **Difference:** Relies on order book behavior, not price momentum\n\n### Market / Instrument Fit\n| Criterion | Specification |\n|-----------|---------------|\n| **Instrument Class** | FX spot pairs (EURUSD, GBPUSD) or equity index futures (ES, NQ) |\n| **Time Frame** | 5\u201315 min candles |\n| **Liquidity Requirement** | Bid-ask < 2 pips; volume \u2265 100k contracts/day |\n| **Session** | Liquid hours only (09:30\u201316:00 ET for equities; 08:00\u201317:00 for FX) |\n\n### Rule Hypothesis (Falsifiable)\n```\nEntry Signal (Long):\n  IF (ask_volume \u2013 buy_volume) / total_volume > +0.65\n  AND close < SMA(20)\n  AND ATR(14) < median_ATR(60)\n  THEN enter_long at market\n\nExit Signal:\n  IF close > entry_price + (1.5 \u00d7 ATR)\n  THEN exit (profit target)\n  \n  IF close < entry_price \u2013 (1.0 \u00d7 ATR)\n  THEN exit (stop loss)\n  \n  IF bar_count > 120\n  THEN exit (time decay)\n```\n\n### Minimally Required Data\n- **Source:** Public OHLCV + tick-level volume (or reconstructed via ITCH/order book snapshots)\n- **Frequency:** 5-min aggregated candles + per-minute volume breakdown\n- **Duration:** 252 trading days (1 year minimum)\n- **Cost Estimate:** Public (free) for backtesting with OHLC; bid-ask/volume from vendor or exchange feed\n- **Data Gaps to Flag:** Missing volume data, overnight gaps, low-liquidity periods\n\n### Friction Assumptions\n| Factor | Assumption |\n|--------|-----------|\n| **Slippage** | +1.5 pips entry, +1.0 pips exit (equity); +0.5 pips (FX) |\n| **Commission** | $5/round-turn (equity); 0.5 bp (FX) |\n| **Market Impact** | Position size \u2264 2% of 5-min volume |\n| **Latency** | Order fill lag \u2264 1 candle (5 min) |\n| **Liquidity Drought** | Skip entry if bid-ask > 3 pips |\n\n### Failure Modes (Disqualifying Conditions)\n1. **Win Rate < 40%** \u2192 Reversion signal is noise, not mean reversion\n2. **Max Drawdown > 25%** \u2192 Insufficient stop-loss discipline or false signals\n3. **Sharpe < 0.5** \u2192 Friction overwhelms edge\n4. **Correlation with QS09 returns > 0.75** \u2192 Not mechanically distinct\n5. **In-sample vs. out-of-sample return difference > 50%** \u2192 Overfitting"
+      }
+    ],
+    "container": null,
+    "stop_reason": "max_tokens",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 399,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 900,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

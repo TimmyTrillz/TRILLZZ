@@ -1,6 +1,7 @@
 {
   "allowed_roots": [
-    "C:\\Users\\joshp\\Documents\\Codex\\TRILLZZ"
+    "C:\\Users\\joshp\\Documents\\Codex\\TRILLZZ",
+    "C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124"
   ],
   "allowed_commands": [
     "python",

@@ -5,6 +5,12 @@
       "verdict": "rejected",
       "reason": "Independently checked after-cost result did not meet profitability criteria.",
       "reopen_only_if": "Material new evidence changes the mechanism, source data or execution assumptions."
+    },
+    {
+      "name": "DISC-0002 mixed-asset discovery matrix",
+      "verdict": "rejected_as_task_output",
+      "reason": "Incomplete at the response limit and materially out of the current FX/MT5 EA scope (equity allocation and equities proposals). It supplies no empirical trading evidence.",
+      "reopen_only_if": "A complete, pre-registered, FX-only mechanism is returned with required data, costs, disqualifiers and independent reproduction steps."
     }
   ]
 }

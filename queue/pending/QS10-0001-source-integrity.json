@@ -1,0 +1,23 @@
+{
+  "task_id": "QS10-0001",
+  "project": "Project Status Audit",
+  "worker": "windows_local",
+  "objective": "Establish a source-integrity baseline for QS10 without changing QS09 or placing any order. Run existing tests and source-edge diagnostics, capture exact failures, and identify the smallest evidence-producing next task.",
+  "working_directory": "C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124",
+  "acceptance_gates": [
+    "Do not alter QS09 or existing evidence files.",
+    "Do not use demo, funded, or live trading interfaces.",
+    "Record source-edge availability, test results, and unresolved data/news/cost gates.",
+    "Create only versioned evidence outputs."
+  ],
+  "inputs": [
+    "QS10_AUDIT_SUMMARY.json",
+    "QS10_HOLDOUT_AND_COMPLIANCE_GATES.json",
+    "QS10_INDEPENDENT_AUDIT_VERDICT_20261124.md"
+  ],
+  "deliverables": ["test transcript", "source-edge status", "next evidence task"],
+  "on_completion": "submit_for_final_review",
+  "status": "pending",
+  "requires_spend": false,
+  "requires_live_action": false
+}
