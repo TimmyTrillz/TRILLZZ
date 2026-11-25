@@ -1,0 +1,28 @@
+{
+  "timestamp": "2026-11-25T21:23:50.685990+00:00",
+  "decision": "RESEARCH_ONLY_DEVELOPMENT_ARCHIVE_REGISTERED",
+  "archive": "C:\\Users\\joshp\\Downloads\\TRILLZZ_TRUE_OPUS_CLEAN_START_20261120\\TRILLZZ_TRUE_OPUS_100\\HISTORICAL_DEVELOPMENT_DATA_MetaQuotesDemo_M15_2010-2024_AUDUSD_NZDUSD_EURUSD_GBPUSD.zip",
+  "sha256": "291a072111d9b9104cefe7665787b4fa871ac90173186bec2526a9398cf21635",
+  "symbols": [
+    "AUDUSD",
+    "EURUSD",
+    "GBPUSD",
+    "NZDUSD"
+  ],
+  "years": {
+    "first": "2010",
+    "last": "2024",
+    "chunks": 60
+  },
+  "schema": "M15 bid OHLC plus bar-level spread_points",
+  "prohibitions": [
+    "Not separate bid/ask execution data",
+    "Do not reconstruct ask prices",
+    "Do not use as untouched out-of-sample evidence",
+    "Do not use for profitability, funded-account, demo or live-deployment approval"
+  ],
+  "next_automatic_action": "Use only for hypothesis development and deterministic logic tests; require separate validation-grade BID/ASK package before backtest promotion.",
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}
