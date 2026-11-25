@@ -1,13 +1,19 @@
 // Research-only MT5 tick exporter. No trading functions, no orders, no EA logic.
 #property script_show_inputs
-input string SymbolName = "EURUSD";
+input string TargetSymbol = "EURUSD";
 input datetime FromServerTime = D'2024.01.01 00:00';
-input datetime ToServerTime = D'2024.02.01 00:00';
+// Keep probes bounded.  One UTC/server day is enough to verify whether the
+// broker can supply a particular period; a coordinator can schedule more days
+// only after each prior file and provenance check succeeds.
+input datetime ToServerTime = D'2024.01.02 00:00';
 void OnStart(){
   MqlTick ticks[];
-  long count=CopyTicksRange(SymbolName,ticks,COPY_TICKS_INFO,(ulong)FromServerTime*1000,(ulong)ToServerTime*1000);
+  long count=CopyTicksRange(TargetSymbol,ticks,COPY_TICKS_INFO,(ulong)FromServerTime*1000,(ulong)ToServerTime*1000);
   if(count<=0){ Print("No ticks exported: ",GetLastError()); return; }
-  string name="TRILLZZ_"+SymbolName+"_ticks.csv";
+  string name="TRILLZZ_"+TargetSymbol+"_ticks_"+
+              TimeToString(FromServerTime,TIME_DATE)+"_"+
+              TimeToString(ToServerTime,TIME_DATE)+".csv";
+  StringReplace(name,".","");
   int h=FileOpen(name,FILE_WRITE|FILE_CSV|FILE_ANSI,',');
   if(h==INVALID_HANDLE){ Print("Cannot open export: ",GetLastError()); return; }
   FileWrite(h,"timestamp","bid","ask");
