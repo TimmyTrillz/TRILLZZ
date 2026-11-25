@@ -87,8 +87,16 @@ def run_once() -> int:
             if used_model_call:
                 state["calls"] += 1
             task["status"] = "submitted_for_review"
-            write(completed, task)
-            path.unlink()
+            # A second scheduler pass can finish the same work first.  Treat that
+            # as a harmless duplicate, never as a reason to stop autonomy.
+            if path.exists():
+                write(completed, task)
+                try:
+                    path.unlink()
+                except FileNotFoundError:
+                    heartbeat.update({"status": "duplicate_completion_skipped", "task_id": task.get("task_id")})
+            else:
+                heartbeat.update({"status": "duplicate_completion_skipped", "task_id": task.get("task_id")})
             state["failures"] = 0
             heartbeat.update({"status": "completed", "task_id": task.get("task_id"), "calls_today": state["calls"]})
         else:
