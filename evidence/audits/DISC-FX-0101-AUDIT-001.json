@@ -1,0 +1,16 @@
+{
+  "task_id": "DISC-FX-0101-AUDIT-001",
+  "source": "evidence/discovery/DISC-FX-0101-result-v2.json",
+  "timestamp": "2026-11-25T17:36:03.888334+00:00",
+  "gate": "FAIL",
+  "findings": [
+    "FAIL: bullish breakout specifies sell-side entry; a long must open at ask.",
+    "FAIL: bearish breakout specifies buy-side entry; a short must open at bid.",
+    "FAIL: execution-cost model omits an adverse slippage assumption.",
+    "FAIL: execution-cost model omits commission or an explicit zero-commission broker contract.",
+    "FAIL: news filter is described as retroactive; eligibility must use a timestamped historical calendar without future knowledge."
+  ],
+  "live_trading": false,
+  "broker_access": false,
+  "demo_orders": false
+}

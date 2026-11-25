@@ -1,0 +1,9 @@
+{
+  "task_id": "DISC-FX-0101",
+  "decision": "CONTINUE \u2014 logic audit required",
+  "review_record": "evidence/controller/review/DISC-FX-0101-review.json",
+  "next_route": "DISC-FX-0102 only after preserved rejection/audit evidence",
+  "live_trading": false,
+  "broker_access": false,
+  "note": "A captured review is evidence review, never strategy approval."
+}

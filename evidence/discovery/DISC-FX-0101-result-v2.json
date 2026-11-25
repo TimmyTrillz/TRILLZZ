@@ -1,0 +1,39 @@
+{
+  "task_id": "DISC-FX-0101",
+  "project": "Trading Strategy Discovery",
+  "summary": "Frozen FX hypothesis only; no empirical result, ledger, broker cost verification or promotion.",
+  "candidate": {
+    "candidate_id": "LOR-CONT-M15-001",
+    "mechanism": "London opening range breakout continuation with price action structure validation. Entry triggered by sustained price movement beyond the high or low of the first 15-minute candle of the london session, confirmed by a second consecutive M15 candle closing beyond the range boundary.",
+    "eligible_pairs": [
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY",
+      "AUDUSD"
+    ],
+    "session_clock": "UTC 08:00 to UTC 17:00 representing London FX market hours. Range definition period: UTC 08:00 to UTC 08:15 (first M15 candle).",
+    "range_definition": "High and low prices (bid and ask midpoints) of the first M15 candle opened at UTC 08:00. Opening range = [LowM15_1, HighM15_1]. No lookback beyond this single candle.",
+    "breakout_rule": "Breakout occurs when the second M15 candle (UTC 08:15 to UTC 08:30) closes with its closing bid above HighM15_1 (bullish breakout) or closing ask below LowM15_1 (bearish breakout). The breakout candle must fully close outside the opening range; wicks alone do not qualify.",
+    "entry_execution": "Entry on the closing tick of the second M15 candle. Bullish entry: sell side at ask price of the breakout candle close. Bearish entry: buy side at bid price of the breakout candle close. Order placement is conditional; no actual execution occurs.",
+    "exit_rules": "Exit Rule 1 (Hard Stop): Close position if price reverses and re-enters the opening range [LowM15_1, HighM15_1] on any subsequent M15 candle close. Exit Rule 2 (Time Exit): Position automatically closes at UTC 17:00 session end. Exit Rule 3 (Profit Target): Exit at +50 pips from entry (measured in bid/ask spread units).",
+    "cost_model": "Assumed fixed spread of 1.5 pips for EURUSD, GBPUSD; 2.0 pips for USDJPY; 1.8 pips for AUDUSD. No slippage modeled; no commission applied. Spread cost deducted from entry price (ask for longs, bid for shorts).",
+    "news_policy": "High-impact economic calendar events (non-farm payroll, central bank decisions, GDP releases) with scheduled UTC time within 60 minutes before UTC 08:00 or during UTC 08:00 to UTC 08:30 render the session ineligible. No real-time news monitoring; calendar filter applied retroactively.",
+    "data_provenance": "Historical M15 OHLC (bid/ask) data from public FX repositories (e.g., HISTDATA, Dukascopy). Data must include separate bid and ask closing prices. Period: January 2020 to December 2023. No proprietary data; reproducible sources only.",
+    "sample_split": "Training set: January 2020 to December 2022 (156 weeks, ~780 eligible London sessions). Test set: January 2023 to December 2023 (52 weeks, ~260 eligible London sessions). No walk-forward optimization; parameters frozen at candidate specification.",
+    "disqualifiers": "Sessions with opening range width < 20 pips (insufficient market definition). Sessions with zero or missing OHLC data. Pairs with bid/ask spread exceeding 3 pips during opening hour. Data gaps or misaligned UTC timestamps.",
+    "independent_reproduction": "Hypothesis is fully specified and rule-based. Reproduction requires: (1) sourcing M15 bid/ask OHLC from public repository, (2) filtering for London session UTC 08:00-08:15 range definition, (3) applying exact breakout and exit rules as stated, (4) computing entry/exit prices using stated bid/ask logic, (5) recording all trades without optimization. No machine learning, curve fitting, or parameter tuning involved. Output: trade log with entry time, entry price, exit time, exit price, P&L (pips), and disqualifier flags."
+  },
+  "claims": [],
+  "evidence_paths": [
+    "evidence/controller/DISC-FX-0101-dispatch.json"
+  ],
+  "tests_run": [
+    "structured artifact validation"
+  ],
+  "blockers": [
+    "Independent logic audit required before code or backtest.",
+    "Long/short fill sides and incomplete execution-cost assumptions require adversarial review."
+  ],
+  "requires_spend": false,
+  "requires_live_action": false
+}

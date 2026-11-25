@@ -57,13 +57,22 @@ def run_once() -> int:
         write(RUNTIME / "heartbeat.json", heartbeat)
         completed = ROOT / "queue" / "completed" / path.name
         completed.parent.mkdir(parents=True, exist_ok=True)
-        if task.get("worker") == "windows_local" and task.get("local_action") in {"data_inventory", "coverage_audit"}:
-            script = "data_inventory.py" if task["local_action"] == "data_inventory" else "coverage_audit.py"
-            result = subprocess.run([sys.executable, str(ROOT / "workers" / script), "--workspace", task["working_directory"], "--task-id", task["task_id"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
+        used_model_call = False
+        if task.get("worker") == "reviewer":
+            result = subprocess.run([sys.executable, str(ROOT / "controller.py"), "review", task["review_source"], "--allow-api", "--provider", "anthropic"], cwd=ROOT, text=True, capture_output=True, timeout=180)
+            used_model_call = True
+        elif task.get("worker") == "windows_local" and task.get("local_action") in {"data_inventory", "coverage_audit", "logic_audit"}:
+            if task["local_action"] == "logic_audit":
+                result = subprocess.run([sys.executable, str(ROOT / "workers" / "logic_audit.py"), "--source", task["review_source"], "--task-id", task["task_id"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
+            else:
+                script = "data_inventory.py" if task["local_action"] == "data_inventory" else "coverage_audit.py"
+                result = subprocess.run([sys.executable, str(ROOT / "workers" / script), "--workspace", task["working_directory"], "--task-id", task["task_id"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
         else:
             result = subprocess.run([sys.executable, str(ROOT / "controller.py"), "dispatch", str(path), "--allow-api"], cwd=ROOT, text=True, capture_output=True, timeout=180)
-            state["calls"] += 1
+            used_model_call = True
         if result.returncode == 0:
+            if used_model_call:
+                state["calls"] += 1
             task["status"] = "submitted_for_review"
             write(completed, task)
             path.unlink()

@@ -1,0 +1,44 @@
+{
+  "task_id": "DISC-FX-0102",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Return ONLY valid JSON for one FX M15 New York-session pullback-continuation hypothesis mechanically distinct from QS09, ALS-01, and London-opening-range breakouts. Use fixed UTC rules, executable bid/ask fills, explicit commission, spread and adverse slippage assumptions, and no profitability claim or trading action.",
+  "response_contract": "json",
+  "required_fields": [
+    "candidate_id",
+    "mechanism",
+    "eligible_pairs",
+    "session_clock",
+    "trend_definition",
+    "pullback_rule",
+    "entry_execution",
+    "exit_rules",
+    "cost_model",
+    "news_policy",
+    "data_provenance",
+    "sample_split",
+    "disqualifiers",
+    "independent_reproduction"
+  ],
+  "required_literals": [
+    "new york",
+    "pullback",
+    "m15",
+    "bid",
+    "ask",
+    "commission",
+    "slippage"
+  ],
+  "prohibited_literals": [
+    "bollinger",
+    "rsi",
+    "ema",
+    "atr",
+    "oscillator"
+  ],
+  "max_output_tokens": 1800,
+  "status": "submitted_for_review",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

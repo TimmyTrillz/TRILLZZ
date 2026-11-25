@@ -8,6 +8,8 @@ DASH=ROOT.parent/'trillzz-control-room'/'status.json'
 def read(p): return json.loads(p.read_text(encoding='utf-8')) if p.exists() else {}
 def main():
  h=read(ROOT/'evidence'/'runtime'/'heartbeat.json'); state=read(ROOT/'evidence'/'runtime'/'autopilot-state.json')
- completed=[p.name for p in (ROOT/'queue'/'completed').glob('*.json')]
- DASH.write_text(json.dumps({'mode':h.get('status','unknown'),'calls_today':state.get('calls',0),'completed_tasks':len(completed),'live_trading':False,'demo_orders':False,'broker_access':False},indent=2)+'\n',encoding='utf-8')
+ completed=sorted((p.name for p in (ROOT/'queue'/'completed').glob('*.json')), key=lambda n:(ROOT/'queue'/'completed'/n).stat().st_mtime)
+ pending=sorted(p.name for p in (ROOT/'queue'/'pending').glob('*.json') if p.name!='README.md')
+ register=read(ROOT/'registry'/'strategy-register.json').get('strategies',[])
+ DASH.write_text(json.dumps({'mode':h.get('status','unknown'),'calls_today':state.get('calls',0),'completed_tasks':len(completed),'pending_tasks':pending,'recent_completed':list(reversed(completed[-6:])),'strategies':register,'live_trading':False,'demo_orders':False,'broker_access':False},indent=2)+'\n',encoding='utf-8')
 if __name__=='__main__': main()

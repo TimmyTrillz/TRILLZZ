@@ -1,0 +1,17 @@
+{
+  "task_id": "DISC-FX-0101",
+  "project": "Trading Strategy Discovery",
+  "summary": "Frozen FX hypothesis only; no empirical result, ledger, broker cost verification or promotion.",
+  "claims": [],
+  "evidence_paths": [
+    "evidence/controller/DISC-FX-0101-dispatch.json"
+  ],
+  "tests_run": [
+    "structured artifact validation"
+  ],
+  "blockers": [
+    "Independent logic audit required before code or backtest."
+  ],
+  "requires_spend": false,
+  "requires_live_action": false
+}
