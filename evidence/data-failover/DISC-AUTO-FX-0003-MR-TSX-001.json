@@ -1,13 +1,18 @@
 {
-  "timestamp": "2026-11-25T19:30:29.944034+00:00",
+  "timestamp": "2026-11-25T19:47:17.126468+00:00",
   "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
   "state": "SOURCE_ROTATION_ACTIVE",
   "validated_price_routes_found": [],
   "validated_calendar_routes_found": [],
+  "acquisition_route_states": {
+    "dukascopy_public_archive": "SOURCE_ROUTE_FAILED",
+    "dukascopy_pilot_canonical_bid_ask": "SOURCE_ROUTE_FAILED",
+    "histdata_generic_ascii_tick": "SOURCE_ROUTE_FAILED"
+  },
   "next_free_price_route": {
-    "id": "local_canonical_bid_ask",
+    "id": "mt5_existing_history_export",
     "kind": "local_watch",
-    "path": "data/canonical",
+    "path": "data/mt5-export",
     "cost": "free",
     "requires_bid_ask": true
   },

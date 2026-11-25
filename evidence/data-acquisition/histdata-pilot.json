@@ -1,0 +1,9 @@
+{
+  "timestamp": "2026-11-25T19:45:38.833370+00:00",
+  "status": "SOURCE_ROUTE_FAILED",
+  "source": "HistData Generic ASCII tick archive",
+  "source_url": "https://www.histdata.com/download-free-forex-historical-data/?/ascii/tick-data-quotes/eurusd/2024/1",
+  "error": "response was not a ZIP archive",
+  "next_action": "Rotate source; do not treat failed download as data.",
+  "live_trading": false
+}

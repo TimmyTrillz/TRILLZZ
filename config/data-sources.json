@@ -5,6 +5,7 @@
     "validation_routes": [
       {"id": "dukascopy_pilot_canonical_bid_ask", "kind": "local_watch", "path": "data/dukascopy/canonical", "cost": "free", "requires_bid_ask": true},
       {"id": "dukascopy_public_archive", "kind": "public_archive", "base_url": "https://datafeed.dukascopy.com/datafeed", "cost": "free", "requires_bid_ask": true},
+      {"id": "histdata_generic_ascii_tick", "kind": "public_tick_archive", "cost": "free", "requires_bid_ask": true},
       {"id": "mt5_existing_history_export", "kind": "local_watch", "path": "data/mt5-export", "cost": "free", "requires_bid_ask": true}
     ],
     "research_routes": [

@@ -1,0 +1,36 @@
+{
+  "task_id": "DISC-AUTO-FX-0010",
+  "project": "Trading Strategy Discovery",
+  "summary": "Frozen hypothesis only; no performance claim or promotion.",
+  "candidate": {
+    "candidate_id": "DISC-AUTO-FX-0010-PDH-REV-M15-20250110",
+    "mechanism": "Previous-day high-low failed-break reversal. Entry: price closes m15 bar below previous calendar day's low after touching or exceeding previous day's high within same session. Exit: opposite previous day level touch, or time-based stop at session close UTC, or hard stop loss.",
+    "eligible_pairs": [
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY",
+      "AUDUSD"
+    ],
+    "session_clock": "UTC 00:00 to 23:45. Previous calendar day high and low calculated from UTC 00:00 to 23:59 bar close (d-1). Entry signal evaluated m15 bars only. Session hard stop: 23:45 UTC bar close.",
+    "entry_execution": "On m15 bar close: if price high >= previous day high AND price low < previous day low within same m15 or consecutive m15 bars in current session, enter short at bid price at next m15 bar open. If price low <= previous day low AND price high > previous day high within same session, enter long at ask price at next m15 bar open. Single entry per pair per session.",
+    "exit_rules": "Take profit: on m15 bar close touching or exceeding opposite previous day level (long exits at ask at previous day high; short exits at bid at previous day low). Hard stop loss: 50 pips from entry fill price. Time stop: 23:45 UTC bar close, exit at market (bid for short, ask for long). No re-entry same session.",
+    "cost_model": "Commission: 2.0 pips per round-turn. Slippage: entry +1.5 pips (ask for long, bid for short assumed), exit +1.0 pip. Overnight swap: long +0.2 pips, short -0.3 pips per day held beyond 17:00 EST UTC offset. Weekend swap: 3x multiplier Friday to Sunday close.",
+    "news_policy": "Exclude m15 bars with high-impact economic calendar events (NFP, ECB rate decision, BoJ announcement, RBA decision) within 60 minutes prior or 30 minutes after event UTC timestamp. Data source: Investing.com calendar. If event falls 23:00-23:59 UTC, exclude entire session d+1.",
+    "data_provenance": "OHLC m15 bars: Dukascopy tick data reconstructed, bid/ask midpoint OHLC. Previous day high/low: UTC calendar day reference. No future-looking, no survivorship bias applied. Data period: 2022-01-01 to 2024-12-31 available; in-sample 2022-01-01 to 2023-12-31, out-of-sample 2024-01-01 to 2024-12-31.",
+    "sample_split": "In-sample (IS): 2022-01-01 00:00 UTC to 2023-12-31 23:59 UTC. Out-of-sample (OOS): 2024-01-01 00:00 UTC to 2024-12-31 23:59 UTC. Parameter freeze after IS period; no re-optimization on OOS.",
+    "disqualifiers": "Session produces zero signals in IS; strategy shows negative cumulative P&L net of costs in IS; win rate < 45% in IS; maximum consecutive losing sessions > 12 in IS; OOS Sharpe ratio < 0.5; OOS win rate < 42%.",
+    "independent_reproduction": "Full specification reproducible via (1) explicit UTC m15 bar definitions, (2) previous day high/low lookup table, (3) entry/exit bid/ask assignment rules, (4) cost waterfall (commission, slippage, swap), (5) news exclusion list with timestamps, (6) sample split lock. Code repo: candidate_id as branch. No proprietary data, no live broker feed required. Reproducible on public Dukascopy tick archive or equivalent licensed m15 OHLC feed."
+  },
+  "claims": [],
+  "evidence_paths": [
+    "evidence\\controller\\DISC-AUTO-FX-0010-dispatch.json"
+  ],
+  "tests_run": [
+    "structured response validation"
+  ],
+  "blockers": [
+    "Independent review and data provenance are required before any backtest."
+  ],
+  "requires_spend": false,
+  "requires_live_action": false
+}

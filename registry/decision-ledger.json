@@ -83,6 +83,20 @@
       "live_trading": false,
       "demo_orders": false,
       "broker_access": false
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0010-PDH-REV-M15-20250110",
+      "task_id": "DISC-AUTO-FX-0010",
+      "timestamp": "2026-11-25T19:45:54.417699+00:00",
+      "review_verdict": "BLOCKED",
+      "review_path": "evidence\\controller\\review\\DISC-AUTO-FX-0010-review.json",
+      "review_sha256": "675d2e3753e6533600e463a5ede81e717211d44255fb795871b1c0e9a3b27a58",
+      "candidate_path": "evidence\\discovery\\DISC-AUTO-FX-0010-result-v1.json",
+      "candidate_sha256": "83c809b2401aa21fea1c14718fc755e359e121c884145f73879a1262f839ddd7",
+      "decision": "NO-GO \u2014 evidence incomplete",
+      "live_trading": false,
+      "demo_orders": false,
+      "broker_access": false
     }
   ]
 }

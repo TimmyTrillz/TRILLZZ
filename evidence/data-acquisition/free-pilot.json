@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-11-25T19:43:36.500973+00:00",
+  "status": "SOURCE_ROUTE_FAILED",
+  "source": "dukascopy-node",
+  "command": [
+    "C:\\Users\\joshp\\AppData\\Local\\Programs\\Python\\Python311\\python.exe",
+    "C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124\\qs10_data.py",
+    "pilot",
+    "--root",
+    "C:\\Users\\joshp\\Documents\\Codex\\2026-11-25\\new-chat\\outputs\\trillzz-autonomy-kit\\data\\dukascopy",
+    "--execute"
+  ],
+  "exit_code": 1,
+  "stdout": "",
+  "stderr": "Traceback (most recent call last):\n  File \"C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124\\qs10_data.py\", line 250, in <module>\n    if __name__=='__main__':sys.exit(main())\n                                     ^^^^^^\n  File \"C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124\\qs10_data.py\", line 231, in main\n    if a.mode=='pilot':result=run_pilot(a.root,a.execute)\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124\\qs10_data.py\", line 195, in run_pilot\n    r=export_month('eurusd','2024-01',root,execute)\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124\\qs10_data.py\", line 185, in export_month\n    if completed.returncode!=0:raise RuntimeError(f'External source failed {symbol} {month} {side}: exit={completed.returncode}; see command.log')\n                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: External source failed eurusd 2024-01 bid: exit=3221226505; see command.log\n",
+  "output_root": "C:\\Users\\joshp\\Documents\\Codex\\2026-11-25\\new-chat\\outputs\\trillzz-autonomy-kit\\data\\dukascopy",
+  "next_action": "Run provenance gate only when PILOT_PASS; otherwise rotate to another free route.",
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

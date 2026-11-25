@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-25T19:20:02.971689+00:00",
+  "timestamp": "2026-11-25T19:45:54.037763+00:00",
   "policy": "Legacy tasks are never deleted or auto-run until explicitly adopted; duplicate and superseded records stay preserved.",
   "entries": [
     {
@@ -7,6 +7,13 @@
       "task_id": "AUDIT-DISC-FX-0101",
       "classification": "superseded_preserved",
       "autorun": false,
+      "worker": "windows_local"
+    },
+    {
+      "file": "DECISION-DISC-AUTO-FX-0010.json",
+      "task_id": "DECISION-DISC-AUTO-FX-0010",
+      "classification": "managed_lifecycle",
+      "autorun": true,
       "worker": "windows_local"
     },
     {
@@ -56,6 +63,27 @@
       "task_id": "DISC-AUTO-FX-0009",
       "classification": "managed_lifecycle",
       "autorun": false,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-AUTO-FX-0011.json",
+      "task_id": "DISC-AUTO-FX-0011",
+      "classification": "managed_lifecycle",
+      "autorun": true,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-AUTO-FX-0012.json",
+      "task_id": "DISC-AUTO-FX-0012",
+      "classification": "managed_lifecycle",
+      "autorun": true,
+      "worker": "claude_code"
+    },
+    {
+      "file": "DISC-AUTO-FX-0013.json",
+      "task_id": "DISC-AUTO-FX-0013",
+      "classification": "managed_lifecycle",
+      "autorun": true,
       "worker": "claude_code"
     },
     {

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-25T19:20:02.781808+00:00",
+  "timestamp": "2026-11-25T19:45:53.914501+00:00",
   "tracks": [
     {
       "task_id": "DISC-AUTO-FX-0001",
@@ -30,6 +30,14 @@
       "candidate_id": "DISC-AUTO-FX-0004-DRC-M15-V1",
       "state": "NO_GO_REVIEW",
       "artifact": "evidence\\discovery\\DISC-AUTO-FX-0004-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0010",
+      "candidate_id": "DISC-AUTO-FX-0010-PDH-REV-M15-20250110",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0010-result-v1.json",
       "review_present": true,
       "audit_present": false
     },

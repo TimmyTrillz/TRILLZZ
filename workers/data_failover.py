@@ -14,19 +14,28 @@ def available(route):
  if route.get('kind')!='local_watch': return False
  folder=ROOT/route['path']
  return folder.exists() and any(p.is_file() for p in folder.rglob('*'))
+def acquisition_states():
+ routes={}
+ for path,route in [('free-pilot.json','dukascopy_public_archive'),('histdata-pilot.json','histdata_generic_ascii_tick')]:
+  record=ROOT/'evidence'/'data-acquisition'/path
+  if record.exists():
+   value=read(record);routes[route]=value.get('status')
+   if route=='dukascopy_public_archive': routes['dukascopy_pilot_canonical_bid_ask']=value.get('status')
+ return routes
 def main():
  cfg=read(ROOT/'config'/'data-sources.json'); now=datetime.now(timezone.utc).isoformat(); records=[]
- price_routes=cfg['price']['validation_routes']; calendar_routes=cfg['calendar']['validation_routes']
+ price_routes=cfg['price']['validation_routes']; calendar_routes=cfg['calendar']['validation_routes']; acquisition=acquisition_states()
  for demand_path in sorted((ROOT/'evidence'/'data-demands').glob('DISC-*.json')):
   demand=read(demand_path); candidate=demand['candidate_id']
   price_ready=[r['id'] for r in price_routes if available(r)]
   calendar_ready=[r['id'] for r in calendar_routes if available(r)]
-  next_price=next((r for r in price_routes if r['id'] not in price_ready),None)
+  next_price=next((r for r in price_routes if r['id'] not in price_ready and acquisition.get(r['id'])!='SOURCE_ROUTE_FAILED'),None)
   next_calendar=next((r for r in calendar_routes if r['id'] not in calendar_ready),None)
   state='READY_FOR_PROVENANCE' if price_ready and calendar_ready else 'SOURCE_ROTATION_ACTIVE'
   plan={
    'timestamp':now,'candidate_id':candidate,'state':state,
    'validated_price_routes_found':price_ready,'validated_calendar_routes_found':calendar_ready,
+   'acquisition_route_states':acquisition,
    'next_free_price_route':next_price,'next_free_calendar_route':next_calendar,
    'research_only_price_routes':cfg['price']['research_routes'],
    'retry_schedule_hours':cfg['failover_policy']['retry_hours'],
