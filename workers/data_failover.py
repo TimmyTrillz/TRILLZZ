@@ -21,6 +21,10 @@ def acquisition_states():
   if record.exists():
    value=read(record);routes[route]=value.get('status')
    if route=='dukascopy_public_archive': routes['dukascopy_pilot_canonical_bid_ask']=value.get('status')
+ for record in (ROOT/'evidence'/'data-acquisition').glob('mt5-history-probe-*.json'):
+  value=read(record)
+  if value.get('source')=='mt5_existing_history_export' and value.get('decision')=='SOURCE_ROUTE_UNAVAILABLE_FOR_REQUESTED_PERIOD':
+   routes['mt5_existing_history_export']='SOURCE_ROUTE_FAILED'
  return routes
 def main():
  cfg=read(ROOT/'config'/'data-sources.json'); now=datetime.now(timezone.utc).isoformat(); records=[]

@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-11-25T20:39:21Z",
+  "source": "mt5_existing_history_export",
+  "symbol": "EURUSD",
+  "requested_server_range": ["2024-01-01T00:00:00", "2024-01-02T00:00:00"],
+  "decision": "SOURCE_ROUTE_UNAVAILABLE_FOR_REQUESTED_PERIOD",
+  "evidence": "MT5 script completed and reported: No ticks exported: 0",
+  "next_action": "Rotate to the next free validation route; do not retry this identical request.",
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}
