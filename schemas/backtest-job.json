@@ -1,0 +1,10 @@
+{
+  "candidate_id": "frozen-candidate-version",
+  "frozen_spec": "path to immutable JSON specification",
+  "bid_ask_csv": "path to source-hashed data",
+  "cost_model": "versioned cost model ID",
+  "is_start": "YYYY-MM-DD",
+  "is_end": "YYYY-MM-DD",
+  "oos_start": "YYYY-MM-DD",
+  "oos_end": "YYYY-MM-DD"
+}
