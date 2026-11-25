@@ -71,6 +71,17 @@ def safe_task(task: dict) -> str | None:
     return None
 
 
+def error_text(exc: Exception) -> str:
+    """Return provider diagnostics without printing any credential."""
+    if isinstance(exc, urllib.error.HTTPError):
+        try:
+            body = exc.read().decode("utf-8", errors="replace")
+            return f"HTTP {exc.code}: {body[:1200]}"
+        except OSError:
+            return f"HTTP {exc.code}: {exc.reason}"
+    return str(exc)
+
+
 def status() -> int:
     runtime = load(RUNTIME)
     projects = load(PROJECTS)["projects"]
@@ -94,7 +105,7 @@ def call_anthropic(instruction: str) -> dict:
     key = secret("ANTHROPIC_API_KEY")
     if not key:
         raise RuntimeError("ANTHROPIC_API_KEY is not available to this process.")
-    body = json.dumps({"model": "claude-sonnet-4-5", "max_tokens": 1800,
+    body = json.dumps({"model": os.environ.get("TRILLZZ_ANTHROPIC_MODEL", "claude-haiku-4-5-20251001"), "max_tokens": 900,
                        "messages": [{"role": "user", "content": instruction}]}).encode()
     req = urllib.request.Request("https://api.anthropic.com/v1/messages", data=body, method="POST",
         headers={"x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
@@ -106,7 +117,8 @@ def call_openai(instruction: str) -> dict:
     key = secret("OPENAI_API_KEY")
     if not key:
         raise RuntimeError("OPENAI_API_KEY is not available to this process.")
-    body = json.dumps({"model": "gpt-5", "input": instruction}).encode()
+    body = json.dumps({"model": os.environ.get("TRILLZZ_OPENAI_MODEL", "gpt-5"), "input": instruction,
+                       "max_output_tokens": 900}).encode()
     req = urllib.request.Request("https://api.openai.com/v1/responses", data=body, method="POST",
         headers={"Authorization": f"Bearer {key}", "content-type": "application/json"})
     with urllib.request.urlopen(req, timeout=90) as response:
@@ -130,7 +142,7 @@ def dispatch(task_path: Path, allow_api: bool) -> int:
             result = call_anthropic(instruction) if task.get("worker") == "claude_code" else call_openai(instruction)
             record.update({"decision": "MODEL_RESPONSE_CAPTURED", "mode": "api", "response": result})
         except (RuntimeError, urllib.error.URLError, urllib.error.HTTPError) as exc:
-            record.update({"decision": "BLOCKED", "reason": str(exc)})
+            record.update({"decision": "BLOCKED", "reason": error_text(exc)})
     output = EVIDENCE / f"{task.get('task_id', 'unknown')}-dispatch.json"
     write(output, record)
     print(json.dumps(record, indent=2))
@@ -147,7 +159,7 @@ def review(result_path: Path, allow_api: bool) -> int:
         try:
             record.update({"decision": "REVIEW_CAPTURED", "mode": "api", "response": call_openai(context)})
         except (RuntimeError, urllib.error.URLError, urllib.error.HTTPError) as exc:
-            record.update({"decision": "BLOCKED", "reason": str(exc)})
+            record.update({"decision": "BLOCKED", "reason": error_text(exc)})
     output = EVIDENCE / "review" / f"{result.get('task_id', 'unknown')}-review.json"
     write(output, record)
     print(json.dumps(record, indent=2))

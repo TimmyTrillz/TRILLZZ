@@ -1,0 +1,16 @@
+{
+  "task_id": "TRZ-SMOKE-001",
+  "project": "Project Status Audit",
+  "worker": "claude_code",
+  "objective": "Produce only a concise evidence checklist for validating one proposed trading strategy. Do not create strategy claims, fetch data, trade, purchase anything, or access a broker.",
+  "acceptance_gates": [
+    "Include frozen-rule, data-provenance, realistic-cost, and out-of-sample checks.",
+    "State that no profitability claim is justified without supplied evidence."
+  ],
+  "inputs": [],
+  "deliverables": ["factual evidence checklist"],
+  "on_completion": "submit_for_final_review",
+  "status": "pending",
+  "requires_spend": false,
+  "requires_live_action": false
+}

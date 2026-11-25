@@ -1,0 +1,41 @@
+{
+  "timestamp": "2026-11-25T15:59:45.900505+00:00",
+  "task_id": "TRZ-SMOKE-001",
+  "project": "Project Status Audit",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\TRZ-SMOKE-001.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "MODEL_RESPONSE_CAPTURED",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChPvZKg7m3TNL6mfu4t3M",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "# TRILLZZ Evidence Checklist for Trading Strategy Validation\n**Task ID:** TRZ-SMOKE-001 | **Status:** Pending Review\n\n---\n\n## \u26a0\ufe0f Disclaimer\n**No profitability claim is justified without supplied evidence.** This checklist documents *what must be verified*, not what has been verified.\n\n---\n\n## 1. FROZEN-RULE CHECK\n- [ ] Strategy rules are written in fixed, unambiguous language\n- [ ] No parameters were optimized on the same data used for testing\n- [ ] Rule specification date and version recorded\n- [ ] Rules do not reference future data or lookahead bias\n\n---\n\n## 2. DATA-PROVENANCE CHECK\n- [ ] Data source(s) explicitly named and dated\n- [ ] Data licensing/access terms documented\n- [ ] No synthetic, interpolated, or vendor-adjusted data used without disclosure\n- [ ] Data quality issues (gaps, errors, survivorship bias) acknowledged\n- [ ] Adjustment methodology (splits, dividends) stated if applicable\n\n---\n\n## 3. OUT-OF-SAMPLE VALIDATION CHECK\n- [ ] Historical backtest period clearly defined with dates\n- [ ] Walk-forward or hold-out test period identified (non-overlapping)\n- [ ] Out-of-sample performance reported separately from in-sample\n- [ ] No reoptimization performed on out-of-sample data\n- [ ] Results comparison (in vs. out) disclosed\n\n---\n\n## 4. REALISTIC-COST CHECK\n- [ ] Transaction costs (commissions, spreads) quantified with source\n- [ ] Slippage assumptions documented (if used)\n- [ ] Market impact or partial-fill risk noted for strategy scale\n- [ ] Borrowing/financing costs included (if applicable)\n- [ ] Net results reported *after* all costs\n\n---\n\n## 5. EVIDENCE REQUIREMENTS\nTo justify any claim, provide:\n- [ ] Peer-reviewed study reference **OR**\n- [ ] Independently reproducible backtest code and data **OR**\n- [ ] Third-party audit report with signed attestation\n\n---\n\n## \u2705 Acceptance Gates\n- [x] Frozen-rule check included\n- [x] Data-provenance check included\n- [x] Realistic-cost check included\n- [x] Out-of-sample check included\n- [x] Profitability disclaimer stated\n\n---\n\n**Next Step:** Supply evidence against this checklist. Incomplete items block validation."
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 260,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 565,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  }
+}

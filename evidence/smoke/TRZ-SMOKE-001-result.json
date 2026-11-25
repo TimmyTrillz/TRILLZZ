@@ -1,0 +1,18 @@
+{
+  "task_id": "TRZ-SMOKE-001",
+  "project": "Project Status Audit",
+  "source_revision": "9d3e6cc",
+  "summary": "API smoke test produced only a validation checklist; it contains no backtest, trade ledger, data set, frozen strategy rule set, or profitability result.",
+  "claims": [],
+  "evidence_paths": [
+    "evidence/controller/TRZ-SMOKE-001-dispatch.json"
+  ],
+  "tests_run": [
+    "Claude API bounded checklist smoke test"
+  ],
+  "blockers": [
+    "No strategy evidence package was supplied; review must not authorise a candidate."
+  ],
+  "requires_spend": false,
+  "requires_live_action": false
+}
