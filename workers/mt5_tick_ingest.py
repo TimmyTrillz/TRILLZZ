@@ -23,7 +23,11 @@ def main():
   for number,row in enumerate(reader,2):
    try:
     if row.get('timestamp_utc'):
-     stamp=datetime.fromisoformat(row['timestamp_utc'].replace('Z','+00:00')).astimezone(timezone.utc)
+     # MT5 formats UTC labels as YYYY.MM.DD HH:MM:SS.  Preserve the explicit
+     # UTC meaning from the collector header while accepting that native form.
+     text=row['timestamp_utc'].strip()
+     if len(text)>=10 and text[4]=='.' and text[7]=='.':text=text[:10].replace('.','-')+text[10:]
+     stamp=datetime.fromisoformat(text.replace('Z','+00:00')).astimezone(timezone.utc)
     else:
      if not isinstance(offset,int):raise ValueError('manifest requires integer server_utc_offset_minutes for server timestamps')
      local=datetime.fromisoformat(row['timestamp'].replace('Z','+00:00')).replace(tzinfo=None)
