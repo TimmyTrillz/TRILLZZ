@@ -11,7 +11,8 @@ def main():
   out=ROOT/'data'/'evtradelabs'/'inbox'/x['key'];out.parent.mkdir(parents=True,exist_ok=True)
   evidence=ROOT/'evidence'/'evtradelabs-ingest'/f"{x['symbol']}_{Path(x['key']).stem}.json"
   if evidence.exists():continue
-  urllib.request.urlretrieve(BASE+x['url'],out)
+  request=urllib.request.Request(BASE+x['url'],headers={'User-Agent':'TRILLZZ research validator/1.0','Referer':BASE+'/data'})
+  with urllib.request.urlopen(request,timeout=120) as response: out.write_bytes(response.read())
   run=subprocess.run([sys.executable,str(ROOT/'workers'/'evtradelabs_ingest.py'),str(out),'--symbol',x['symbol']],cwd=ROOT)
   if run.returncode:return run.returncode
  return 0
