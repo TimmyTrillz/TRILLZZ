@@ -1,0 +1,12 @@
+{
+  "task_id": "FX-DATA-0002",
+  "project": "Project Status Audit",
+  "worker": "windows_local",
+  "local_action": "coverage_audit",
+  "working_directory": "C:\\Users\\joshp\\Downloads\\TRILLZZ_QS10_DATA_PIPELINE_WINDOWS_20261124\\TRILLZZ_QS10_DATA_GATE_20261124",
+  "objective": "Read-only coverage audit of canonical BID/ASK files; record headers, row counts and first/last records.",
+  "status": "pending",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

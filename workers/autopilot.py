@@ -43,6 +43,7 @@ def run_once() -> int:
         state = {"day": today(), "calls": 0, "failures": 0}
     heartbeat = {"timestamp": utc_now(), "enabled": config["enabled"], "live_trading": False, "broker_access": False,
                  "demo_orders": False, "calls_today": state["calls"], "status": "idle"}
+    subprocess.run([sys.executable, str(ROOT / "workers" / "orchestrator.py")], cwd=ROOT, capture_output=True, text=True, timeout=30)
     if not config["enabled"] or state["calls"] >= config["max_model_calls_per_day"] or state["failures"] >= config["max_consecutive_failures"]:
         heartbeat["status"] = "circuit_breaker"
         write(RUNTIME / "heartbeat.json", heartbeat); write(state_path(), state); return 0
@@ -56,8 +57,9 @@ def run_once() -> int:
         write(RUNTIME / "heartbeat.json", heartbeat)
         completed = ROOT / "queue" / "completed" / path.name
         completed.parent.mkdir(parents=True, exist_ok=True)
-        if task.get("worker") == "windows_local" and task.get("local_action") == "data_inventory":
-            result = subprocess.run([sys.executable, str(ROOT / "workers" / "data_inventory.py"), "--workspace", task["working_directory"], "--task-id", task["task_id"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
+        if task.get("worker") == "windows_local" and task.get("local_action") in {"data_inventory", "coverage_audit"}:
+            script = "data_inventory.py" if task["local_action"] == "data_inventory" else "coverage_audit.py"
+            result = subprocess.run([sys.executable, str(ROOT / "workers" / script), "--workspace", task["working_directory"], "--task-id", task["task_id"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
         else:
             result = subprocess.run([sys.executable, str(ROOT / "controller.py"), "dispatch", str(path), "--allow-api"], cwd=ROOT, text=True, capture_output=True, timeout=180)
             state["calls"] += 1
