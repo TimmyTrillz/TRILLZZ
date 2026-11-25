@@ -68,7 +68,7 @@ def run_once() -> int:
         if task.get("worker") == "reviewer":
             result = subprocess.run([sys.executable, str(ROOT / "controller.py"), "review", task["review_source"], "--allow-api", "--provider", "anthropic"], cwd=ROOT, text=True, capture_output=True, timeout=180)
             used_model_call = True
-        elif task.get("worker") == "windows_local" and task.get("local_action") in {"data_inventory", "coverage_audit", "logic_audit", "data_contract", "decision_ledger", "adapter_contract", "free_data_pilot"}:
+        elif task.get("worker") == "windows_local" and task.get("local_action") in {"data_inventory", "coverage_audit", "logic_audit", "data_contract", "decision_ledger", "adapter_contract", "free_data_pilot", "histdata_pilot"}:
             if task["local_action"] == "logic_audit":
                 result = subprocess.run([sys.executable, str(ROOT / "workers" / "logic_audit.py"), "--source", task["review_source"], "--task-id", task["task_id"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
             elif task["local_action"] == "data_contract":
@@ -79,6 +79,8 @@ def run_once() -> int:
                 result = subprocess.run([sys.executable, str(ROOT / "workers" / "strategy_adapter_contract.py"), task["candidate_source"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
             elif task["local_action"] == "free_data_pilot":
                 result = subprocess.run([sys.executable, str(ROOT / "workers" / "free_data_pilot.py")], cwd=ROOT, text=True, capture_output=True, timeout=1950)
+            elif task["local_action"] == "histdata_pilot":
+                result = subprocess.run([sys.executable, str(ROOT / "workers" / "histdata_pilot.py")], cwd=ROOT, text=True, capture_output=True, timeout=1950)
             else:
                 script = "data_inventory.py" if task["local_action"] == "data_inventory" else "coverage_audit.py"
                 result = subprocess.run([sys.executable, str(ROOT / "workers" / script), "--workspace", task["working_directory"], "--task-id", task["task_id"]], cwd=ROOT, text=True, capture_output=True, timeout=180)
