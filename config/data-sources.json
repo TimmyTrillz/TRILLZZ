@@ -1,0 +1,18 @@
+{
+  "price": {
+    "primary": "dukascopy_historical_export",
+    "secondary_validation": "mt5_demo_history",
+    "minimum_years": 5,
+    "approved_pairs": ["EURUSD", "GBPUSD", "USDJPY", "AUDUSD"],
+    "automatic_download": false,
+    "reason": "Historical-export access, rate limits and terms must be configured before unattended retrieval."
+  },
+  "calendar": {
+    "primary": "trading_economics_point_in_time",
+    "fallback": "official_release_collectors",
+    "environment_key": "TRILLZZ_TRADING_ECONOMICS_API_KEY",
+    "automatic_download_when_key_present": true,
+    "automatic_purchase": false
+  },
+  "policy": "The system may automatically use an already configured provider. It never signs up, accepts terms, purchases data, or stores provider credentials in the repository."
+}

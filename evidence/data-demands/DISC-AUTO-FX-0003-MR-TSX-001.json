@@ -1,0 +1,20 @@
+{
+  "timestamp": "2026-11-25T19:20:03.161576+00:00",
+  "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
+  "decision": "WAITING_FOR_DATA_PROVIDER",
+  "price_source": "dukascopy_historical_export",
+  "price_requirement": "5 years of separate bid/ask history for EURUSD, GBPUSD, USDJPY, AUDUSD",
+  "secondary_validation": "mt5_demo_history",
+  "calendar_source": "official_release_collectors",
+  "calendar_api_configured": false,
+  "next_automatic_action": "Run provenance gate immediately after approved raw price and calendar files arrive.",
+  "blocked_actions": [
+    "No provider sign-up",
+    "No paid purchase",
+    "No credential creation",
+    "No broker login"
+  ],
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}
