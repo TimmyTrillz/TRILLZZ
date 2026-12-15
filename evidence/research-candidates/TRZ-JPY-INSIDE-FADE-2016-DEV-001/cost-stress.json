@@ -1,0 +1,33 @@
+{
+  "candidate_id": "TRZ-JPY-INSIDE-FADE-2016-DEV-001",
+  "decision": "NO_GO",
+  "ledger_sha256": "3c80977318f4e1f9e5a7602d9865157ed8d18da3b57bcef5de59e78630e6a949",
+  "engine_sha256": "e9554c788623a151312feb7574bb4dca2b415721d11e0e89f93f737b9bfad9c5",
+  "trades": 16,
+  "scenarios": [
+    {
+      "name": "baseline",
+      "additional_pips_per_trade": "0",
+      "net_pips": "-43.3"
+    },
+    {
+      "name": "extra_1_pip_spread",
+      "additional_pips_per_trade": "1",
+      "net_pips": "-59.3"
+    },
+    {
+      "name": "double_slippage",
+      "additional_pips_per_trade": "1.6",
+      "net_pips": "-68.9"
+    },
+    {
+      "name": "combined",
+      "additional_pips_per_trade": "2.6",
+      "net_pips": "-84.9"
+    }
+  ],
+  "limitations": [
+    "Costs are hypothetical, not verified broker costs.",
+    "USDJPY pips are not USD account P&L without position size and currency conversion."
+  ]
+}

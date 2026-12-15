@@ -1,0 +1,15 @@
+{
+  "checked_at_utc": "2026-11-26T00:44:57.540600+00:00",
+  "source": "https://www.lmax.com/documents/Trading-hours/LMAXExchange-2020-Trading-Hours-Schedule.pdf",
+  "source_type": "LMAX historical official published holiday schedule",
+  "instrument_group": "FX",
+  "source_timezone": "UK GMT",
+  "published_window_2020_12_24": "22:05 previous day to 22:00 Thursday",
+  "target_interval_utc": "2020-12-24T22:30:00Z to 2020-12-24T22:45:00Z",
+  "interpretation": "LMAX advertised FX closed during target interval. This is independent venue schedule evidence, not AUDUSD ticks and not proof of EVTradeLabs or intended broker session hours.",
+  "decision": "VENUE_SCHEDULE_CORROBORATION_ONLY_NO_PRICE_FILL",
+  "limitations": [
+    "Published schedule can be changed; venue-specific; does not demonstrate traded prices or other broker availability.",
+    "Do not substitute or invent a candle."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-26T13:26:51.308153+00:00",
+  "task_id": "HYP-FX-0001",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\HYP-FX-0001.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "MODEL_RESPONSE_CAPTURED",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChRchyy7qbyk8EKuZyoBG",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"name\": \"AUDUSD M15 Asian Session Volatility Mean Reversion\",\n  \"family\": \"mean_reversion_volatility\",\n  \"market_rationale\": \"AUDUSD exhibits predictable mean reversion during Asian trading hours (0100\u20130800 UTC) when volatility contracts after London close. Historical patterns suggest price reversions toward 20-bar simple moving average within 2\u20136 bars when Bollinger Band width compresses below 40 pips and close breaches outer band. This hypothesis targets the asymmetric risk/reward of overshoots in low-liquidity sessions where reversions are more likely than continuations.\",\n  \"entry_rules\": \"Entry occurs on close of a completed M15 bar between 0300\u20130600 UTC where: (1) Bollinger Band (20, 2.0) width < 40 pips; (2) close is beyond +2.5 or \u22122.5 standard deviations from 20-bar SMA; (3) prior 3 bars show decreasing range (each bar range < previous bar range); (4) no entry within 15 bars of prior exit. Direction: short if close > upper band; long if close < lower band. Position size: 1.0 standard lot per 100 pips assumed account equity (fixed fractional, not optimized).\",\n  \"exit_rules\": \"Close position at close of bar when: (1) price crosses 20-bar SMA; (2) maximum 6 bars held; (3) loss reaches \u221250 pips (hard stop); (4) profit reaches +35 pips (take profit). Exit time: on close of qualifying bar only, not intrabar.\",\n  \"holding_period\": \"1\u20136 M15 bars (15 minutes to 90 minutes maximum).\",\n  \"risk_rules\": \"Maximum loss per trade: 50 pips. Position size fixed at 1 lot. Maximum concurrent positions: 1. Daily loss limit: 150 pips (3 consecutive losses \u2192 no new entries until UTC 0100 next day). Assumed commissions: 2 pips round-trip (AUD/USD typical retail spread + fees).\",\n  \"failure_conditions\": \"Hypothesis is invalidated if: (1) win rate falls below 35% over 50+ trades; (2) consecutive losing trades exceed 5 without hitting profit target; (3) net pips (after commissions) are negative over 60 trades; (4) Bollinger Band compression signal proves uncorrelated with actual reversions (p-value > 0.10); (5) Asian session volatility structure changes materially (observed in live data vs. backtest).\",\n  \"data_requirements\": \"M15 OHLC bars for AUDUSD, minimum 5 years historical (2019\u20132024); high-resolution timestamps in UTC; bid/ask spread data for transaction cost validation; session labels (Asia, London, New York); volatility regime identifier (regime shifts >25% month-over-month in realized volatility). No indicator future-leak; 20-bar SMA and Bollinger Bands computed only on closed bars prior to signal bar.\"\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1254,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 743,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  "artifact_validation": {
+    "valid": true,
+    "missing_fields": [],
+    "missing_literals": [],
+    "prohibited_literals": []
+  }
+}

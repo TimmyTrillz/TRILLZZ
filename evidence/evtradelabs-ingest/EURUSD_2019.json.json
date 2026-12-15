@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-11-26T00:22:08.767297+00:00",
+  "decision": "EVTRADELABS_FILE_VALIDATED",
+  "symbol": "EURUSD",
+  "rows": 24888,
+  "sha256": "5d27becbf9482a07398fe3a841338c69d6b4c6eebb06498cec1535fdfbc0310f",
+  "timezone": "UTC epoch seconds",
+  "schema": [
+    "ac",
+    "ah",
+    "al",
+    "ao",
+    "c",
+    "h",
+    "l",
+    "o",
+    "ts",
+    "v"
+  ],
+  "limitations": [
+    "M15 bar bid/ask OHLC, not raw tick execution",
+    "Require full multi-year coverage and independent replay before promotion"
+  ],
+  "live_trading": false
+}

@@ -1,0 +1,554 @@
+{
+  "decision": "REVIEW_PRIORITY_ONLY_NO_PROMOTION",
+  "register_audit_sha256": "8753a5f0cd253c8b1fb1dd782ce49ae21836e7ba34453c3e5e7d166069a6a36b",
+  "counts": {
+    "P3_NONPOSITIVE_DEVELOPMENT_REVIEW": 40,
+    "P1_POSITIVE_DEVELOPMENT_REVIEW": 1,
+    "P2_UNKNOWN_DEVELOPMENT_EVIDENCE": 8
+  },
+  "items": [
+    {
+      "candidate_id": "STRUCT-FX-0009",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0009\\4cf4bda536e6bb61c1674427f0d77ee3486af59a5f676d696bb472e414323ed1\\report.json",
+      "priority": "P1_POSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "71.1",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0009-TRANSFER-2015-2019",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0009-TRANSFER-2015-2019\\report.json",
+      "priority": "P2_UNKNOWN_DEVELOPMENT_EVIDENCE",
+      "development_net_pips": null,
+      "issues": [
+        "research engine hash missing, unknown, or stale",
+        "parent specification stale",
+        "2015 data missing or stale",
+        "2016 data missing or stale",
+        "2017 data missing or stale",
+        "2018 data missing or stale",
+        "2019 data missing or stale",
+        "replay engine hash missing or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0039",
+      "priority": "P2_UNKNOWN_DEVELOPMENT_EVIDENCE",
+      "decision": "NO_GO",
+      "issues": [
+        "No local research report found for candidate ID."
+      ],
+      "report": null
+    },
+    {
+      "candidate_id": "STRUCT-FX-0040",
+      "priority": "P2_UNKNOWN_DEVELOPMENT_EVIDENCE",
+      "decision": "NO_GO",
+      "issues": [
+        "No local research report found for candidate ID."
+      ],
+      "report": null
+    },
+    {
+      "candidate_id": "STRUCT-FX-0047",
+      "priority": "P2_UNKNOWN_DEVELOPMENT_EVIDENCE",
+      "decision": "NO_GO",
+      "issues": [
+        "No local research report found for candidate ID."
+      ],
+      "report": null
+    },
+    {
+      "candidate_id": "STRUCT-FX-0067",
+      "priority": "P2_UNKNOWN_DEVELOPMENT_EVIDENCE",
+      "decision": "NO_GO",
+      "issues": [
+        "No local research report found for candidate ID."
+      ],
+      "report": null
+    },
+    {
+      "candidate_id": "STRUCT-FX-0073",
+      "priority": "P2_UNKNOWN_DEVELOPMENT_EVIDENCE",
+      "decision": "NO_GO",
+      "issues": [
+        "No local research report found for candidate ID."
+      ],
+      "report": null
+    },
+    {
+      "candidate_id": "TRZ-RESEARCH-BASELINE-001",
+      "priority": "P2_UNKNOWN_DEVELOPMENT_EVIDENCE",
+      "decision": "NO_GO",
+      "issues": [
+        "No local research report found for candidate ID."
+      ],
+      "report": null
+    },
+    {
+      "candidate_id": "TRZ-TRUEFX-OVERLAP-FADE-2025-001",
+      "report": "evidence\\research-candidates\\TRZ-TRUEFX-OVERLAP-FADE-2025-001\\report.json",
+      "priority": "P2_UNKNOWN_DEVELOPMENT_EVIDENCE",
+      "development_net_pips": null,
+      "issues": [
+        "research engine hash missing, unknown, or stale",
+        "data hashes unavailable",
+        "independent replay missing or mismatch"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0001",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0001\\9b65212221f24339582192e3898a8d0aeadd0d057917acf625eb3f4b3ac86005\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-901.7",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0002",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0002\\10cf5ae7f017d0473cc80621afa87aa3896a7a27cdc0563d3096f1893aa2d5b1\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-1024.1",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0003",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0003\\0123310f1a4e65e750f6a78c70a29e5e4633c4c71d02d6372b21a61021bb96cb\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-278.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0004",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0004\\4390493fa66248eec3a6245d57306a0b0f621ac85e6dd9e91469300341d02c6c\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-452.6",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0005",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0005\\bfaefc8636dd29ce040c7571c35cd6788934e4a81078032aa0b00e70f4a161ca\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-1037.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale",
+        "independent replay missing or mismatch"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0006",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0006\\012a5b952faaa1263dcbc16ae4f253502c7f7faa9a71648a1852c24117ac67de\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-431.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0007",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0007\\cfcca9b97c4a995d88cf8d59247e1aaabee4905238c3cf783693d19b0a0910ce\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-78.1",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0008",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0008\\dfd5b51ced89b598a5513d4594a244604b9107ba71e0a29bca953c8a1e30f993\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-99.3",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0010",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0010\\ce95f334637bad5e6ef2dad57547b06485bcc85a0efad6c986d109ce651bee05\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-78.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0011",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0011\\b133ec003d872ff31e2f3ba7c05c7813fb1042008fc4b88f752353a66fe11161\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-78.6",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0012",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0012\\6b6892e93e6c0f0d7e364b37c379ca06036d182e6e06036bf87540da1982bb22\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-434.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0013",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0013\\9a15227ea78434394698b6fcc56300df6dc1c915a3cc339c48998d7baf4bd485\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-241.6",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0014",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0014\\49af5f7b02e8268f9a8505a7a67835dcb91fe6d53bd8e848bb81f68f743ef2b6\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-181.6",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0015",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0015\\128769b6a05571fb66e1e821be487c2830b2794aa41a1247a929cc1282e04ae4\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-125.8",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0016",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0016\\fcd561b2698c735ab11281dd8b3b66f131252c8f9f557c144fb7e3b72ec43203\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-239.5",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0017",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0017\\4f9a45274cee4b4ef69da7aa589533c5a588c6aa68313ce9cfb2c0b5838173a3\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-162.5",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0018",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0018\\4f7bd6d6f6ddded048207594319ea030f0ddd0f2f3c86f7a7326ebbed40271b3\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-233.5",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0019",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0019\\6a0474e511d0be9f0b6c14798bcf05af70dd7bee85e2c32dca930392af77fba7\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-372.0",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0020",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0020\\b00d73658a52097da0ddd750ac19cfec1b987f0c582a188495f158468698252c\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-540.3",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0021",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0021\\8a3b94e1a2b907ef8dabac638eeacee9dac3b331c9ab61a2e2f0812a7f895bcb\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-41.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0022",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0022\\d0f7a7b0a4ab71ee6bd06a08866cbbba98a15d471dae43c84e7be1a780ae5a55\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-192.1",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0023",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0023\\3ea029e751372cd5b8897fe07529896e932d2737417e7be362519ed6d04de93d\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-167.8",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0024",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0024\\14aca6432633a88bda0e3792caf0d85289dbd127cfdac316a1e98e8f9ecedf0b\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-944.9",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0025",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0025\\f075cc0128fbf5f5c51f9f71864ba9b242533a0f702e7d13a7a13444e659e20c\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-102.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0026",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0026\\8a273d2c0c7c93e69bc7e35844f91618268c7d273e18b88a0fd513e7bc022efa\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-60.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0054",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0054\\9ea444aa422f6f2cfc36fe3d64f6b06562bac5d937b9aeb62643e3e14d9a7864\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-162.1",
+      "issues": [
+        "independent replay missing or mismatch"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0069",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0069\\d46f2555dd489d0d89f73a23c3779f25887ab70a83081db891f5915088eb6c81\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-38.7",
+      "issues": [
+        "independent replay missing or mismatch"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-ACCEL-001",
+      "report": "evidence\\research-candidates\\TRZ-ACCEL-001\\00709953d5de2688525ea6a1829421dfee11d90f8b96e93be75af707e04ce646\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-314.1",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-CONTRACTION-001",
+      "report": "evidence\\research-candidates\\TRZ-CONTRACTION-001\\bbf706bdaf8cc4990d80798726a16412e1daa9bc26036593a332b9e9bc7a756a\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-54.5",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-ENGULF-001",
+      "report": "evidence\\research-candidates\\TRZ-ENGULF-001\\4476f48f65fd306e33b2cc396af40e104a14f769bba8399ba1e8a90870a77fb7\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-182.7",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-FOURBAR-BREAK-001",
+      "report": "evidence\\research-candidates\\TRZ-FOURBAR-BREAK-001\\55ad8eab348c025f61b5b8965a2ea0b3220cbbf42214c15fd4351736c807ba0b\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-278.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-FOURBAR-MEAN-001",
+      "report": "evidence\\research-candidates\\TRZ-FOURBAR-MEAN-001\\cf2ec85ac095847b29f45cfc521c6d0df868d7edcb5c1c137595f886cf1573e0\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-1002.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-FOURBAR-TREND-001",
+      "report": "evidence\\research-candidates\\TRZ-FOURBAR-TREND-001\\8fef392b64e7ca9086110538dd033535bad1f523a331d553cf234995927503d2\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-103.1",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-INSIDEBAR-001",
+      "report": "evidence\\research-candidates\\TRZ-INSIDEBAR-001\\46751cb50a182d1ee048b021b289686fac8f0511cc291e3ec064d47a292b373b\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-105.9",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-ONEBAR-REV-001",
+      "report": "evidence\\research-candidates\\TRZ-ONEBAR-REV-001\\6df3d41b53453da165acd89b38d8b6e06b6cc28e616cd5d44188dfa1f756d296\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-888.6",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-PREV-DAY-001",
+      "report": "evidence\\research-candidates\\TRZ-PREV-DAY-001\\624d903854ab55b6e9e6453575086a31b4d047af012bd4cbab66f5c867894483\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-363.5",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-TWOBAR-MOM-001",
+      "report": "evidence\\research-candidates\\TRZ-TWOBAR-MOM-001\\caed8d09101856c19d63cf8560346a1602481d0112b616ae49cc022966fae430\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-480.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-TWOBAR-REV-001",
+      "report": "evidence\\research-candidates\\TRZ-TWOBAR-REV-001\\7185da321e01a92bb8d6e89e5e5eace3fea5121ea695b93e5cecd25677a5bda4\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-589.5",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-WICK-001",
+      "report": "evidence\\research-candidates\\TRZ-WICK-001\\1145b88e72f4444870074b1898beb8b29aa83855630c3566ca28898e71d6a078\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-80.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale",
+        "independent replay missing or mismatch"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    },
+    {
+      "candidate_id": "TRZ-WICK-002",
+      "report": "evidence\\research-candidates\\TRZ-WICK-002\\87240e0796a951273eafa704e7ce58142a3dd771e12819e5040d5ad0b076f52e\\report.json",
+      "priority": "P3_NONPOSITIVE_DEVELOPMENT_REVIEW",
+      "development_net_pips": "-80.4",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ],
+      "decision": "NO_GO",
+      "reason": "Priority controls review order only; does not establish profitability or promotion."
+    }
+  ],
+  "limitations": [
+    "Priority is based on existing development evidence, not untouched performance.",
+    "No 2021 evaluation-year metrics are used to set priorities.",
+    "Unknown, stale and negative records retain NO_GO."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-11-26T17:43:04.726441+00:00",
+  "decision": "FORWARD_CALENDAR_INGESTED",
+  "source_url": "https://showmytrades.com/api/public/calendar/v1?currency=EUR,USD,GBP,JPY,AUD&impact=high,medium&days=30",
+  "source_sha256": "8b9440e8e0729fe75d46cd847352a306d15ff54ad6d9f6c72bda7229631c8874",
+  "events": 321,
+  "first_utc": "2026-11-26T12:30:00Z",
+  "last_utc": "2026-12-25T20:30:00Z",
+  "limitations": [
+    "Forward window only; not a historical backtest calendar.",
+    "Schedule changes are possible; refresh is scheduled every 30 minutes."
+  ],
+  "output": "data\\calendar\\showmytrades_forward.json",
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

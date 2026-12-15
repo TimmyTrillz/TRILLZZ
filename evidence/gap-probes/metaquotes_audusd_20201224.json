@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-11-26T00:50:35.744146+00:00",
+  "source_archive": "HISTORICAL_DEVELOPMENT_DATA_MetaQuotesDemo_M15_2010-2024_AUDUSD_NZDUSD_EURUSD_GBPUSD.zip",
+  "sha256": "291a072111d9b9104cefe7665787b4fa871ac90173186bec2526a9398cf21635",
+  "matches_supplied_sha256": true,
+  "file": "data/AUDUSD_M15_2020.csv",
+  "date_server": "2020.12.24",
+  "bars": 84,
+  "first": {
+    "server_time": "2020.12.24 00:00",
+    "open": "0.75734",
+    "high": "0.75770",
+    "low": "0.75679",
+    "close": "0.75747",
+    "tick_volume": "125",
+    "spread_points": "2",
+    "real_volume": "0"
+  },
+  "last": {
+    "server_time": "2020.12.24 20:45",
+    "open": "0.75922",
+    "high": "0.75961",
+    "low": "0.75919",
+    "close": "0.75929",
+    "tick_volume": "167",
+    "spread_points": "6",
+    "real_volume": "0"
+  },
+  "decision": "SERVER_TIME_AND_QUOTE_SIDE_UNVERIFIED_RESEARCH_ONLY",
+  "limitations": [
+    "Server timezone and daylight-saving rules are not established; server times cannot be mapped to UTC.",
+    "OHLC and spread points are not verified executable historical bid/ask quotes.",
+    "Do not fill or mark the EV source gap closed."
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-25T23:36:38.630539+00:00",
+  "task_id": "DISC-AUTO-FX-0015",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\DISC-AUTO-FX-0015.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "MODEL_RESPONSE_CAPTURED",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChQXQ7Fq4YvFbeJywgY7m",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"candidate_id\": \"DISC-AUTO-FX-0015-GAP-CONT-M15-V1\",\n  \"mechanism\": \"Friday 16:55 UTC M15 close price recorded as reference; Monday 00:05 UTC M15 open price compared; entry triggered if Monday open price crosses Friday close by minimum 8 pips in either direction; position entry at market on the subsequent M15 bar using bid for short, ask for long; continuation assumed if directional gap persists without reversal through Friday close level within 60 minutes (4 M15 bars) post-entry\",\n  \"eligible_pairs\": [\n    \"EURUSD\",\n    \"GBPUSD\",\n    \"USDJPY\",\n    \"AUDUSD\"\n  ],\n  \"session_clock\": \"UTC; Friday session end: 16:55 UTC (M15 close); Monday session start: 00:05 UTC (M15 open); entry window: 00:05-02:00 UTC Monday; exit window: 00:05-04:00 UTC Monday\",\n  \"entry_execution\": \"Long entry: market buy at ask price of M15 bar immediately following Monday 00:05 UTC open if open > Friday 16:55 close + 8 pips; Short entry: market sell at bid price of M15 bar immediately following Monday 00:05 UTC open if open < Friday 16:55 close - 8 pips; position size: 1 standard lot\",\n  \"exit_rules\": \"Hard stop: price reverses through Friday 16:55 close level; Time stop: 4 M15 bars (60 minutes) elapsed post-entry without reversal closure; Profit exit: price extends 15 pips in entry direction; Mandatory close: 04:00 UTC Monday regardless of P&L\",\n  \"cost_model\": \"Commission: 2 USD per round-trip per standard lot; Slippage: 1.5 pips bid-ask capture on entry, 1.5 pips on exit (market impact); Swap: overnight financing charge applied Friday close to Monday open (approximately 3 times daily rate; assumed 0.05% per 24 hours for EURUSD, pair-specific rates applied); Total estimated round-trip cost: 15-22 USD equivalent depending on pair and execution\",\n  \"news_policy\": \"Exclude entry if any major economic event (CPI, Non-Farm Payroll, Central Bank decision, GDP) published within 2 hours prior to Friday 16:55 UTC or within 1 hour prior to Monday 00:05 UTC; use Refinitiv Eikon calendar timestamp records; timestamped news records frozen as of data snapshot date\",\n  \"data_provenance\": \"Historical M15 OHLC data from Refinitiv Eikon (Reuters terminal) covering January 2020 through September 2023; bid-ask spread data from Dukascopy tick repository; swap rates from OANDA historical rates API; calendar events from Refinitiv Economic Calendar published timestamps; all sourced data time-aligned to UTC\",\n  \"sample_split\": \"In-sample (IS): January 2020 - December 2022 (156 weeks); Out-of-sample (OOS): January 2023 - September 2023 (39 weeks); pre-registered cutoff frozen before any backtest execution; no data mining across split boundary\",\n  \"disqualifiers\": \"Entry rejected if: (1) gap size < 8 pips; (2) news event within exclusion window; (3) entry bar volume < 50% of 20-bar M15 average; (4) bid-ask spread > 3 pips on entry; (5) Monday 00:05 UTC is non-trading day for pair (e.g. JPY holidays)\",\n  \"independent_reproduction\": \"Reproduction checklist: (1) Obtain identical M15 OHLC dataset from Refinitiv Eikon covering 2020-2023; (2) Apply UTC session times and calculate Friday 16:55, Monday 00:05 reference prices; (3) Implement entry logic: gap trigger 8 pips, market execution at bid/ask; (4) Apply exit rules: reversal through close, 60-minute time stop, 15-pip profit target; (5) Deduct 2 USD commission + 1.5 pips slippage entry + 1.5 pips slippage exit + pair-specific swap rate; (6) Filter by news calendar exclusion rule; (7) Execute IS backtest 2020-2022, record trade-by-trade results, calculate Sharpe ratio and max drawdown; (8) Execute OOS backtest 2023, verify consistency; (9) Record all trade timestamps, entry prices, exit prices, realized P&L net of costs; reproducible script and trade log to be archived\"\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 567,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 1155,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  "artifact_validation": {
+    "valid": true,
+    "missing_fields": [],
+    "missing_literals": [],
+    "prohibited_literals": []
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-11-26T00:12:11.373595+00:00",
+  "decision": "PARTIAL_OFFICIAL_ARCHIVE_ONLY",
+  "events": [],
+  "errors": [
+    {
+      "source": "empsit_01082021.htm",
+      "reason": "     Please contact your administrator with the error code: 0.bcb0f748.1795651929.20943d72\nAt line:1 char:1\n+ Invoke-WebRequest -UseBasicParsing -Uri 'https://www.bls.gov/news.rel ...\n+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~\n    + CategoryInfo          : InvalidOperation: (System.Net.HttpWebRequest:HttpWebRequest) [Invoke-WebRequest], WebExc \n   eption\n    + FullyQualifiedErrorId : WebCmdletWebResponseException,Microsoft.PowerShell.Commands.InvokeWebRequestCommand\n"
+    }
+  ],
+  "limitations": [
+    "This covers BLS employment releases only, not the full AUD/USD economic calendar.",
+    "Actual release time is not proof of schedule known before the event."
+  ]
+}

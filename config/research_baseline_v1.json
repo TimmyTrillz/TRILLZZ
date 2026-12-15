@@ -1,0 +1,13 @@
+{
+  "candidate_id": "TRZ-RESEARCH-BASELINE-001",
+  "purpose": "Research-only deterministic engine baseline, not a deployment candidate",
+  "pair": "AUDUSD",
+  "signal": "At 08:00 UTC enter next bar in direction of previous completed M15 bid candle; close after one bar at next open",
+  "is_year": 2020,
+  "oos_year": 2021,
+  "pip_size": 0.0001,
+  "commission_pips_round_trip": 1.2,
+  "slippage_pips_each_fill": 0.8,
+  "news_policy": "No news filter: research baseline only; news exposure is not validated",
+  "limits": "M15 open prices, fixed size in pips, no intrabar stops, no broker or live trading."
+}

@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-25T19:45:53.914501+00:00",
+  "timestamp": "2026-12-15T09:14:33.113438+00:00",
   "tracks": [
     {
       "task_id": "DISC-AUTO-FX-0001",
@@ -38,6 +38,46 @@
       "candidate_id": "DISC-AUTO-FX-0010-PDH-REV-M15-20250110",
       "state": "NO_GO_REVIEW",
       "artifact": "evidence\\discovery\\DISC-AUTO-FX-0010-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0011",
+      "candidate_id": "DISC-AUTO-FX-0011-ABRK-V1",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0011-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0012",
+      "candidate_id": "DISC-AUTO-FX-0012-LNO-V1",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0012-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0013",
+      "candidate_id": "DISC-AUTO-FX-0013-WOR-20250115",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0013-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0014",
+      "candidate_id": "DISC-AUTO-FX-0014-CP-RS-M15-V1",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0014-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0015",
+      "candidate_id": "DISC-AUTO-FX-0015-GAP-CONT-M15-V1",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0015-result-v1.json",
       "review_present": true,
       "audit_present": false
     },

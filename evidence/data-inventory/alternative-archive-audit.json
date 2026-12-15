@@ -1,0 +1,140 @@
+{
+  "decision": "PARTIAL_ARCHIVE_AUDIT_RESEARCH_ONLY",
+  "inventory_sha256": "0633e8e27e5dd0f72dab2630611ba827b6807fca08eb94a3a4ddcaa78ded003f",
+  "engine_sha256": "838e0b054ec93ba40220292e207b509065862423a88d2ea950463a9eeda5b852",
+  "archives": [
+    {
+      "path": "data\\histdata\\inbox\\HISTDATA_COM_ASCII_AUDUSD_T_202012.zip",
+      "sha256": "9a0dc6f9088016c0ca43d5a2652752910dc2cfca820efa306f18b29b2e44ecb3",
+      "inventory_hash_match": true,
+      "decision": "RESEARCH_ONLY_REQUIRES_COVERAGE_REVIEW",
+      "members": [
+        "DAT_ASCII_AUDUSD_T_202012.csv",
+        "DAT_ASCII_AUDUSD_T_202012.txt"
+      ],
+      "rows": 1246146,
+      "first_row": "20201201 000000356,0.736780,0.736870,0",
+      "last_row": "20201231 165956109,0.769280,0.769520,0",
+      "quote_fields": "bid and ask per recorded ingestion schema",
+      "timestamp_basis": "fixed EST UTC-05 per HistData ingestion",
+      "provenance": "local archive hash and prior ingestion; upstream identity and broker equivalence not independently established",
+      "ingestion_hash_match": true,
+      "symbol": "AUDUSD",
+      "ingestion_ticks": 1246146,
+      "ingestion_row_count_match": true
+    },
+    {
+      "path": "data\\histdata\\inbox\\HISTDATA_COM_ASCII_AUDUSD_T_202104.zip",
+      "sha256": "eff0f4fe6424a33f42d388e13869a475122c7d7c970c23faf43ab22f3ec4ddac",
+      "inventory_hash_match": true,
+      "decision": "RESEARCH_ONLY_REQUIRES_COVERAGE_REVIEW",
+      "members": [
+        "DAT_ASCII_AUDUSD_T_202104.csv",
+        "DAT_ASCII_AUDUSD_T_202104.txt"
+      ],
+      "rows": 1148497,
+      "first_row": "20210401 000000375,0.757090,0.757170,0",
+      "last_row": "20210430 165959019,0.770670,0.771360,0",
+      "quote_fields": "bid and ask per recorded ingestion schema",
+      "timestamp_basis": "fixed EST UTC-05 per HistData ingestion",
+      "provenance": "local archive hash and prior ingestion; upstream identity and broker equivalence not independently established",
+      "ingestion_hash_match": true,
+      "symbol": "AUDUSD",
+      "ingestion_ticks": 1148497,
+      "ingestion_row_count_match": true
+    },
+    {
+      "path": "data\\truefx\\inbox\\AUDUSD-2025-12.zip",
+      "sha256": "2c57aec891475f5d8e6e5ee12ecd4dfbf0de1e1ceeecf62bc68cdf9089212a8d",
+      "inventory_hash_match": true,
+      "decision": "RESEARCH_ONLY_REQUIRES_COVERAGE_REVIEW",
+      "members": [
+        "AUDUSD-2025-12.csv"
+      ],
+      "rows": 672293,
+      "first_row": "AUD/USD,20251201 00:00:00.898,0.65513,0.65515",
+      "last_row": "AUD/USD,20251231 22:19:25.854,0.66579,0.66816",
+      "quote_fields": "bid and ask per recorded ingestion schema",
+      "timestamp_basis": "UTC per recorded TrueFX user-download ingestion",
+      "provenance": "local archive hash and prior ingestion; upstream identity and broker equivalence not independently established",
+      "ingestion_hash_match": true,
+      "symbol": "AUDUSD",
+      "ingestion_ticks": 672293,
+      "ingestion_row_count_match": true
+    },
+    {
+      "path": "data\\truefx\\inbox\\EURUSD-2026-01.zip",
+      "sha256": "ffa2fea8bca6d2e77c365ef0a737373d3db5c00697bede2e29ea4a6370b4d50e",
+      "inventory_hash_match": true,
+      "decision": "RESEARCH_ONLY_REQUIRES_COVERAGE_REVIEW",
+      "members": [
+        "EURUSD-2026-01.csv"
+      ],
+      "rows": 755175,
+      "first_row": "EUR/USD,20260101 18:02:25.204,1.17286,1.17567",
+      "last_row": "EUR/USD,20260130 21:59:56.406,1.18493,1.18515",
+      "quote_fields": "bid and ask per recorded ingestion schema",
+      "timestamp_basis": "UTC per recorded TrueFX user-download ingestion",
+      "provenance": "local archive hash and prior ingestion; upstream identity and broker equivalence not independently established",
+      "ingestion_hash_match": true,
+      "symbol": "EURUSD",
+      "ingestion_ticks": 755175,
+      "ingestion_row_count_match": true
+    },
+    {
+      "path": "data\\gap-probes\\zenodo\\TickData_download_200918_to_210329.zip",
+      "sha256": "a4ea5e443b37749cd0ac14627e34532627919a55a3bb961dccf81ee4c227461f",
+      "inventory_hash_match": true,
+      "decision": "NOT_EXECUTABLE_BID_ASK_SOURCE",
+      "members": [
+        "TickData_download_200918_to_210329/gbpusd.txt",
+        "TickData_download_200918_to_210329/audusd.txt",
+        "TickData_download_200918_to_210329/eurcad.txt",
+        "TickData_download_200918_to_210329/eurusd.txt",
+        "TickData_download_200918_to_210329/usdjpy.txt",
+        "TickData_download_200918_to_210329/eurchf.txt"
+      ],
+      "quote_fields": "single price OHLC columns; no bid/ask columns",
+      "timestamp_basis": "not independently established",
+      "provenance": "Zenodo checksum-verified dataset; upstream feed and quote side not established",
+      "symbols": [
+        "GBPUSD",
+        "AUDUSD",
+        "EURCAD",
+        "EURUSD",
+        "USDJPY",
+        "EURCHF"
+      ]
+    },
+    {
+      "path": "data\\gap-probes\\zenodo\\Tickdata_download_210329_to_210927.zip",
+      "sha256": "82804eafb925228a4a25869d635d700cc0b3e9752749f3edc702ab217a7c338e",
+      "inventory_hash_match": true,
+      "decision": "NOT_EXECUTABLE_BID_ASK_SOURCE",
+      "members": [
+        "Tickdata_download_210329_to_210927/eurusd_27092021.txt",
+        "Tickdata_download_210329_to_210927/eurchf_27092021.txt",
+        "Tickdata_download_210329_to_210927/gbpusd_27092021.txt",
+        "Tickdata_download_210329_to_210927/audusd_27092021.txt",
+        "Tickdata_download_210329_to_210927/eurcad_27092021.txt",
+        "Tickdata_download_210329_to_210927/usdjpy_27092021.txt"
+      ],
+      "quote_fields": "single price OHLC columns; no bid/ask columns",
+      "timestamp_basis": "not independently established",
+      "provenance": "Zenodo checksum-verified dataset; upstream feed and quote side not established",
+      "symbols": [
+        "EURUSD",
+        "EURCHF",
+        "GBPUSD",
+        "AUDUSD",
+        "EURCAD",
+        "USDJPY"
+      ]
+    }
+  ],
+  "limitations": [
+    "CSV full pass checks ZIP CRC, row count and endpoint examples; this audit does not independently revalidate every price or prove complete trading sessions.",
+    "Prior ingestion assertions and filenames are not independent broker parity.",
+    "Zenodo members are inventoried but their full contents are not rescanned by this audit."
+  ]
+}

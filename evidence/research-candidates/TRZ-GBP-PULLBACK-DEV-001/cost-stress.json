@@ -1,0 +1,32 @@
+{
+  "candidate_id": "TRZ-GBP-PULLBACK-DEV-001",
+  "decision": "NO_GO",
+  "ledger_sha256": "93ddfe5d38b97e53ddc693ee5c4512af823865cc8973ce780a4fb22f7caab02f",
+  "engine_sha256": "8c2e460c35957ba5530de5fb3a340194939182224add5b663b1acf7103903f2e",
+  "trades": 24,
+  "scenarios": [
+    {
+      "name": "baseline",
+      "additional_pips_per_trade": "0",
+      "net_pips": "-60.3"
+    },
+    {
+      "name": "extra_1_pip_spread",
+      "additional_pips_per_trade": "1",
+      "net_pips": "-84.3"
+    },
+    {
+      "name": "double_slippage",
+      "additional_pips_per_trade": "1.6",
+      "net_pips": "-98.7"
+    },
+    {
+      "name": "combined",
+      "additional_pips_per_trade": "2.6",
+      "net_pips": "-122.7"
+    }
+  ],
+  "limitations": [
+    "Hypothetical additive costs, no broker calibration or intrabar execution."
+  ]
+}

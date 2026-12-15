@@ -1,0 +1,10 @@
+{
+  "candidate_id": "DISC-AUTO-FX-0004-DRC-M15-V1",
+  "source_sha256": "9674bbc54fcce94460929f4bb8c83fa54d6209ecdd47e15e76fdfac6fbb3156d",
+  "timestamp": "2026-12-15T09:14:35.222285+00:00",
+  "decision": "BLOCKED",
+  "findings": [
+    "No machine-readable frozen parameters and execution rules; prose cannot safely drive deterministic execution."
+  ],
+  "live_trading": false
+}

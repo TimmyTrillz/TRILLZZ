@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-11-25T23:49:31.266098+00:00",
+  "candidate_id": "TRZ-RESEARCH-BASELINE-001",
+  "decision": "RESEARCH_ONLY_NOT_VALIDATED",
+  "spec_sha256": "59b6dae5adb612ad311e5dc21dc24a34a51191b516af8e2750621478d403aa63",
+  "data_sha256": {
+    "is": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+    "oos": "272e0800bba1916565b402838e544a9e600c1c7eb590f124ae6678fc325adf45"
+  },
+  "results": {
+    "is": {
+      "trades": 259,
+      "net_pips": -1069.7,
+      "expectancy_pips": -4.1301,
+      "max_drawdown_pips": 1069.7,
+      "ledger_sha256": "1e2fac02f70fdb82fcabfbc06182c3eb4ea615d826848834cc2df0ffa57ca3f1",
+      "same_engine_replay": "MATCH"
+    },
+    "oos": {
+      "trades": 257,
+      "net_pips": -967.6,
+      "expectancy_pips": -3.765,
+      "max_drawdown_pips": 967.6,
+      "ledger_sha256": "5dcb4dc389e06d35789ca970bfce689eef596bbe0a4706d9f08579fcaf873621",
+      "same_engine_replay": "MATCH"
+    }
+  },
+  "limitations": [
+    "Illustrative baseline frozen after historical data existed; not independently preregistered.",
+    "News exposure, data completeness, broker costs, position sizing and account rules unverified.",
+    "Same-engine replay is not independent reproduction.",
+    "Pips are not account P&L or evidence of future returns."
+  ],
+  "live_trading": false
+}

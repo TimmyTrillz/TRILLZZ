@@ -1,0 +1,21 @@
+{
+  "candidate_id": "STRUCT-FX-0009-TRANSFER-2015-2019",
+  "parent_candidate": "STRUCT-FX-0009",
+  "parent_spec_sha256": "4cf4bda536e6bb61c1674427f0d77ee3486af59a5f676d696bb472e414323ed1",
+  "years": [
+    2015,
+    2016,
+    2017,
+    2018,
+    2019
+  ],
+  "selection": "All years exploratory; chosen after prior work, not preregistered. Excludes 2021 and all years after 2020.",
+  "cost_stress_extra_pips_per_trade": {
+    "baseline": 0,
+    "extra_spread_1_pip": 1,
+    "double_slippage": 1.6,
+    "combined": 2.6
+  },
+  "holdout": "No period claimed untouched without independent access-history audit.",
+  "decision": "NO_GO"
+}

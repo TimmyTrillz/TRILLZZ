@@ -1,0 +1,89 @@
+{
+  "decision": "CROSS_SOURCE_TICK_PROBE_RESEARCH_ONLY",
+  "candidate_id": "TRZ-HOLD4-001",
+  "spec_sha256": "19f461a57cdc8e2693149545e296f0dbb8c5c0ae061e0f16637148d7c4a2ddc6",
+  "tick_source": "HistData Generic ASCII, fixed EST converted to UTC",
+  "tick_archive_sha256": "9a0dc6f9088016c0ca43d5a2652752910dc2cfca820efa306f18b29b2e44ecb3",
+  "bar_ledger_sha256": "29fea0a8f8e0005e35837847aa5921463c8cb0c4c1c3dd91e5f4682b54fe6f1c",
+  "tick_engine_sha256": "9108cee2724594cf23593b002ce659d232ed5627dfef4beceaa006bda6e17104",
+  "probe_sha256": "26b0d7d6d51f374ce71f71095fad70c0e949840527ee9e70190c6163cf7a7963",
+  "results": [
+    {
+      "signal_entry_utc": "2020-12-03T08:00:00Z",
+      "tick_count": 3563,
+      "result": {
+        "entry_utc": "2020-12-03T08:00:00.077000+00:00",
+        "exit_utc": "2020-12-03T09:00:00.110000+00:00",
+        "side": "long",
+        "entry": "0.743400",
+        "exit": "0.742770",
+        "exit_reason": "time",
+        "net_pips": "-7.50",
+        "decision": "RESEARCH_ONLY"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-10T08:00:00Z",
+      "tick_count": 3635,
+      "result": {
+        "entry_utc": "2020-12-10T08:00:00.103000+00:00",
+        "exit_utc": "2020-12-10T09:00:00.047000+00:00",
+        "side": "long",
+        "entry": "0.747190",
+        "exit": "0.747780",
+        "exit_reason": "time",
+        "net_pips": "4.70",
+        "decision": "RESEARCH_ONLY"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-11T08:00:00Z",
+      "tick_count": 5074,
+      "result": {
+        "entry_utc": "2020-12-11T08:00:00.566000+00:00",
+        "exit_utc": "2020-12-11T08:38:06.777000+00:00",
+        "side": "short",
+        "entry": "0.755470",
+        "exit": "0.753150",
+        "exit_reason": "target",
+        "net_pips": "22.00",
+        "decision": "RESEARCH_ONLY"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-21T08:00:00Z",
+      "tick_count": 6072,
+      "result": {
+        "entry_utc": "2020-12-21T08:00:00.085000+00:00",
+        "exit_utc": "2020-12-21T08:19:27.901000+00:00",
+        "side": "short",
+        "entry": "0.752600",
+        "exit": "0.753890",
+        "exit_reason": "stop",
+        "net_pips": "-14.10",
+        "decision": "RESEARCH_ONLY"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-23T08:00:00Z",
+      "tick_count": 3477,
+      "result": {
+        "entry_utc": "2020-12-23T08:00:00.204000+00:00",
+        "exit_utc": "2020-12-23T08:17:38.307000+00:00",
+        "side": "long",
+        "entry": "0.757520",
+        "exit": "0.756240",
+        "exit_reason": "stop",
+        "net_pips": "-14.00",
+        "decision": "RESEARCH_ONLY"
+      }
+    }
+  ],
+  "limitations": [
+    "Signals came from EV bars and were not independently regenerated from HistData.",
+    "Only the month of December 2020 is tested; no multi-year or OOS validation.",
+    "Tick fills assume unlimited liquidity and fixed hypothetical slippage and commissions.",
+    "An absent quote or maximum gap does not establish the market was closed.",
+    "Does not address the 24 December 22:30 gap, news, or funded account compliance."
+  ]
+}

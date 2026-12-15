@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-11-25T21:31:11.931288+00:00",
+  "decision": "CANONICALIZED_FOR_PROVENANCE_REVIEW",
+  "source": "HistData Generic ASCII tick archive",
+  "source_sha256": "2266c00451e5c8089dfa46bb35b31bea98578ebfca9697bae4817bcc8219b3ef",
+  "symbol": "USDJPY",
+  "ticks": 3758424,
+  "bars": 2140,
+  "timezone_rule": "HistData declared fixed EST (UTC-05), no DST; converted to UTC",
+  "output": "data\\histdata\\canonical\\USDJPY_HISTDATA_COM_ASCII_USDJPY_T202401_M15.csv",
+  "limitations": [
+    "Coverage must reach the configured multi-year threshold",
+    "Provider feed is not broker-execution parity certification"
+  ],
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

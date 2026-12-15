@@ -1,0 +1,13 @@
+{
+  "decision": "REPLAY_MATCH",
+  "actual_trades": 0,
+  "expected_trades": 0,
+  "spec_sha256": "9933034fec61d7ef7bbc03c21f00116a86d8eba3d7850cb507f9b3c54bfb830d",
+  "data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "ledger_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+  "replay_engine_sha256": "5c60ea923b7725516acd24a27d0906155ebebe7b1b1972b64421d98475517a52",
+  "limitations": [
+    "Same source and machine; independent code is not independent data.",
+    "Zero trades, if present, cannot validate trade execution or show a profitable edge."
+  ]
+}

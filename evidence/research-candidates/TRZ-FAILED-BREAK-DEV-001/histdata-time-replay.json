@@ -1,0 +1,203 @@
+{
+  "decision": "CROSS_SOURCE_RESEARCH_ONLY_NO_GO",
+  "candidate_id": "TRZ-FAILED-BREAK-DEV-001",
+  "tick_source": "HistData generic ASCII AUDUSD December 2020; fixed EST converted to UTC",
+  "tick_archive_sha256": "9a0dc6f9088016c0ca43d5a2652752910dc2cfca820efa306f18b29b2e44ecb3",
+  "spec_sha256": "649fd60b4a1f446d45a9f2bf38ab40e44710760d4457ba4f9f48beb8dace9c8e",
+  "source_data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "bar_ledger_sha256": "5eb71d84670325b195377762f4ca15b7ec808d054bc3dc2de4739d558ee0dd51",
+  "bar_report_sha256": "cf6acf810536c996c3e17d27807e3e951b96b109c28219a34f858e3eb896105c",
+  "bar_replay_sha256": "05ab4edb40ffc96221a1e5d8855cc0140b35287b7e2da2efdb201a919f6089a0",
+  "primary_engine_sha256": "9108cee2724594cf23593b002ce659d232ed5627dfef4beceaa006bda6e17104",
+  "replay_engine_sha256": "bfbd8cb8ba33760f5e26e839b48e4c5eb520e59727b2982cee2c3256a74545e3",
+  "results": [
+    {
+      "signal_entry_utc": "2020-12-02T08:00:00Z",
+      "quote_count": 4627,
+      "bar_net_pips": "3.2",
+      "tick_net_pips": "3.20",
+      "decision": "REPLAY_MATCH",
+      "primary": {
+        "entry_utc": "2020-12-02T08:00:00.139000+00:00",
+        "exit_utc": "2020-12-02T09:00:00.802000+00:00",
+        "side": "short",
+        "entry": "0.738100",
+        "exit": "0.737660",
+        "exit_reason": "time",
+        "net_pips": "3.20",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent": {
+        "entry_utc": "2020-12-02T08:00:00.139000+00:00",
+        "exit_utc": "2020-12-02T09:00:00.802000+00:00",
+        "side": "short",
+        "entry": "0.738100",
+        "exit": "0.737660",
+        "exit_reason": "time",
+        "net_pips": "3.20"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-04T08:00:00Z",
+      "quote_count": 3410,
+      "bar_net_pips": "-15.1",
+      "tick_net_pips": "-15.10",
+      "decision": "REPLAY_MATCH",
+      "primary": {
+        "entry_utc": "2020-12-04T08:00:00.322000+00:00",
+        "exit_utc": "2020-12-04T09:00:00.324000+00:00",
+        "side": "long",
+        "entry": "0.743130",
+        "exit": "0.741740",
+        "exit_reason": "time",
+        "net_pips": "-15.10",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent": {
+        "entry_utc": "2020-12-04T08:00:00.322000+00:00",
+        "exit_utc": "2020-12-04T09:00:00.324000+00:00",
+        "side": "long",
+        "entry": "0.743130",
+        "exit": "0.741740",
+        "exit_reason": "time",
+        "net_pips": "-15.10"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-08T08:00:00Z",
+      "quote_count": 4158,
+      "bar_net_pips": "-15.0",
+      "tick_net_pips": "-15.00",
+      "decision": "REPLAY_MATCH",
+      "primary": {
+        "entry_utc": "2020-12-08T08:00:00.086000+00:00",
+        "exit_utc": "2020-12-08T09:00:00.675000+00:00",
+        "side": "short",
+        "entry": "0.741370",
+        "exit": "0.742750",
+        "exit_reason": "time",
+        "net_pips": "-15.00",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent": {
+        "entry_utc": "2020-12-08T08:00:00.086000+00:00",
+        "exit_utc": "2020-12-08T09:00:00.675000+00:00",
+        "side": "short",
+        "entry": "0.741370",
+        "exit": "0.742750",
+        "exit_reason": "time",
+        "net_pips": "-15.00"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-14T08:00:00Z",
+      "quote_count": 3674,
+      "bar_net_pips": "-5.7",
+      "tick_net_pips": "-5.70",
+      "decision": "REPLAY_MATCH",
+      "primary": {
+        "entry_utc": "2020-12-14T08:00:00.845000+00:00",
+        "exit_utc": "2020-12-14T09:00:00.437000+00:00",
+        "side": "short",
+        "entry": "0.756070",
+        "exit": "0.756520",
+        "exit_reason": "time",
+        "net_pips": "-5.70",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent": {
+        "entry_utc": "2020-12-14T08:00:00.845000+00:00",
+        "exit_utc": "2020-12-14T09:00:00.437000+00:00",
+        "side": "short",
+        "entry": "0.756070",
+        "exit": "0.756520",
+        "exit_reason": "time",
+        "net_pips": "-5.70"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-17T08:00:00Z",
+      "quote_count": 3211,
+      "bar_net_pips": "-9.4",
+      "tick_net_pips": "-9.40",
+      "decision": "REPLAY_MATCH",
+      "primary": {
+        "entry_utc": "2020-12-17T08:00:00.064000+00:00",
+        "exit_utc": "2020-12-17T09:00:00.290000+00:00",
+        "side": "short",
+        "entry": "0.761770",
+        "exit": "0.762590",
+        "exit_reason": "time",
+        "net_pips": "-9.40",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent": {
+        "entry_utc": "2020-12-17T08:00:00.064000+00:00",
+        "exit_utc": "2020-12-17T09:00:00.290000+00:00",
+        "side": "short",
+        "entry": "0.761770",
+        "exit": "0.762590",
+        "exit_reason": "time",
+        "net_pips": "-9.40"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-22T08:00:00Z",
+      "quote_count": 3837,
+      "bar_net_pips": "-5.7",
+      "tick_net_pips": "-5.70",
+      "decision": "REPLAY_MATCH",
+      "primary": {
+        "entry_utc": "2020-12-22T08:00:00.013000+00:00",
+        "exit_utc": "2020-12-22T09:00:00.144000+00:00",
+        "side": "short",
+        "entry": "0.755130",
+        "exit": "0.755580",
+        "exit_reason": "time",
+        "net_pips": "-5.70",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent": {
+        "entry_utc": "2020-12-22T08:00:00.013000+00:00",
+        "exit_utc": "2020-12-22T09:00:00.144000+00:00",
+        "side": "short",
+        "entry": "0.755130",
+        "exit": "0.755580",
+        "exit_reason": "time",
+        "net_pips": "-5.70"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-30T08:00:00Z",
+      "quote_count": 2928,
+      "bar_net_pips": "-7.4",
+      "tick_net_pips": "-7.40",
+      "decision": "REPLAY_MATCH",
+      "primary": {
+        "entry_utc": "2020-12-30T08:00:01.092000+00:00",
+        "exit_utc": "2020-12-30T09:00:00.221000+00:00",
+        "side": "long",
+        "entry": "0.765390",
+        "exit": "0.764770",
+        "exit_reason": "time",
+        "net_pips": "-7.40",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent": {
+        "entry_utc": "2020-12-30T08:00:01.092000+00:00",
+        "exit_utc": "2020-12-30T09:00:00.221000+00:00",
+        "side": "long",
+        "entry": "0.765390",
+        "exit": "0.764770",
+        "exit_reason": "time",
+        "net_pips": "-7.40"
+      }
+    }
+  ],
+  "limitations": [
+    "Signals generated from EV bars, not regenerated independently on HistData.",
+    "HistData upstream liquidity provenance and independence from the bar source are not established.",
+    "Tick quotes are indicative and fills use hypothetical costs and unlimited liquidity.",
+    "December windows only; not a fresh holdout, complete data, or funded-account validation."
+  ]
+}

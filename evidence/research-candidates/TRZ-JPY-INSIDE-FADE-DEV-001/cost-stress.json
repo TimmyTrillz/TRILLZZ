@@ -1,0 +1,33 @@
+{
+  "candidate_id": "TRZ-JPY-INSIDE-FADE-DEV-001",
+  "decision": "NO_GO",
+  "ledger_sha256": "c20eab002f6adf29a6ccac1a4eb9b77d4cdedbb768e290cc92b6dbf5bbe3e519",
+  "engine_sha256": "806e522e42b78655f9f262cbe25862f85845d0c4e3bdd879111d742f12555a51",
+  "trades": 15,
+  "scenarios": [
+    {
+      "name": "baseline",
+      "additional_pips_per_trade": "0",
+      "net_pips": "6.3"
+    },
+    {
+      "name": "extra_1_pip_spread",
+      "additional_pips_per_trade": "1",
+      "net_pips": "-8.7"
+    },
+    {
+      "name": "double_slippage",
+      "additional_pips_per_trade": "1.6",
+      "net_pips": "-17.7"
+    },
+    {
+      "name": "combined",
+      "additional_pips_per_trade": "2.6",
+      "net_pips": "-32.7"
+    }
+  ],
+  "limitations": [
+    "Hypothetical costs, not broker calibration.",
+    "Pips are JPY-quoted; no conversion into USD account profit is claimed."
+  ]
+}

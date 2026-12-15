@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-11-26T01:41:21.047525+00:00",
+  "candidate_id": "STRUCT-FX-0028",
+  "decision": "RESEARCH_ONLY_NOT_VALIDATED",
+  "spec_sha256": "8c9ba32c590838ae084a272b543fe2cc310496cfa7311b2972755aab5522b30a",
+  "engine_sha256": "5e3b9526ff6a39df9e89b1879eb146795876aed47f4022a4729f7ab63f30aa6d",
+  "data_sha256": {
+    "is": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+    "oos": "272e0800bba1916565b402838e544a9e600c1c7eb590f124ae6678fc325adf45"
+  },
+  "results": {
+    "is": {
+      "trades": 41,
+      "net_pips": -241.1,
+      "expectancy_pips": -5.8805,
+      "max_drawdown_pips": 241.1,
+      "ledger_sha256": "93fccb578eacd6618c9c5ae78dccd1989cc694b57f77bc81a3fae3047cea6db5",
+      "same_engine_replay": "MATCH"
+    },
+    "oos": {
+      "trades": 37,
+      "net_pips": -167.7,
+      "expectancy_pips": -4.5324,
+      "max_drawdown_pips": 173.4,
+      "ledger_sha256": "1b78058754e7b181da16f25482ec2ca649dc8fb7caa2abcf49cf92bded519710",
+      "same_engine_replay": "MATCH"
+    }
+  },
+  "limitations": [
+    "Specification timestamp and preregistration require independent verification.",
+    "News exposure, data completeness, broker costs, position sizing and account rules unverified.",
+    "Same-engine replay is not independent reproduction.",
+    "Pips are not account P&L or evidence of future returns."
+  ],
+  "live_trading": false
+}

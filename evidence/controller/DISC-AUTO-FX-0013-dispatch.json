@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-25T23:15:52.917745+00:00",
+  "task_id": "DISC-AUTO-FX-0013",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\DISC-AUTO-FX-0013.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "MODEL_RESPONSE_CAPTURED",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChQVpJEoz7EfdvjHt1Kv4",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"candidate_id\": \"DISC-AUTO-FX-0013-WOR-20250115\",\n  \"mechanism\": \"M15 weekly session open range breakout on first three candles post-Sunday 21:00 UTC, entry on close above/below range extrema with volume confirmation threshold \u2265150% median 20-candle volume\",\n  \"eligible_pairs\": [\"EURUSD\", \"GBPUSD\", \"USDJPY\", \"AUDUSD\"],\n  \"session_clock\": \"Sunday 21:00 UTC to Friday 21:00 UTC; range set by first three M15 closes after Sunday 21:00 UTC; entry window Monday through Friday 06:00\u201318:00 UTC only\",\n  \"entry_execution\": \"Long: market order at ask on close > range high; Short: market order at bid on close < range low; triggered only if current M15 close volume \u2265 1.5\u00d7 SMA(20,volume); no scaling, single entry per pair per week\",\n  \"exit_rules\": \"Hard stop loss: entry price \u00b1 25 pips; profit target: entry price \u00b1 40 pips; time exit: Friday 20:30 UTC close all open positions at market; trailing stop: none\",\n  \"cost_model\": \"Commission: 1.2 pips round-trip per EURUSD-equivalent notional (0.6 open + 0.6 close); Slippage: fixed 0.8 pips entry, 0.6 pips exit; Swap: apply overnight LIBOR-SOFR spread cost only on holdings >16:00 UTC, +2.5 pips per overnight (Sunday\u2013Friday rolls); bid/ask spread assumed at market rates, not modeled as separate cost\",\n  \"news_policy\": \"Exclude entry signals 60 minutes before and 120 minutes after scheduled high-impact events (NFP, ECB decisions, BOE decisions, RBA decisions, FOMC minutes); no entry if any pair VIX proxy >25 at signal time; timestamped exclusion list maintained externally, baseline: FRED/Refinitiv event calendar Q4 2024\u2013Q1 2025\",\n  \"data_provenance\": \"OHLCV M15 bars from Refinitiv Eikon historical feed, bid/ask midpoint reconstruction via tick replay where available, volume field sourced from exchange tape; no synthetic or paper-traded fills; cutoff date for backtest: 2024-12-31 23:59 UTC\",\n  \"sample_split\": \"In-sample (IS): 2023-01-02 through 2024-06-30 (78 weeks); Out-of-sample (OOS): 2024-07-01 through 2024-12-31 (26 weeks); no optimization performed on OOS; parameter freeze: range length 3 M15 candles, volume threshold 1.5\u00d7, stop 25 pips, target 40 pips fixed before IS run\",\n  \"disqualifiers\": \"Reject if: (1) IS Sharpe ratio < 0.5; (2) maximum drawdown IS > 15%; (3) win rate < 45%; (4) any pair shows negative expectancy (avg win \u00d7 win% \u2212 avg loss \u00d7 loss%) in IS; (5) OOS cumulative return deviates >40% from IS return direction; (6) OOS maximum drawdown exceeds IS by >50%\",\n  \"independent_reproduction\": \"Hypothesis and cost assumptions frozen in this JSON; reproduction requires: (1) identical M15 OHLCV source (Refinitiv or Bloomberg equivalent), (2) execution of entry/exit rules as literal state machine (no discretion), (3) application of all swap, commission, slippage costs before P&L calculation, (4) reporting of IS and OOS results separately with max drawdown, Sharpe, win rate, and unit trades count; no live trading, paper account simulation only; results subject to audit by independent data analyst with same feed access\"\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 559,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 956,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  "artifact_validation": {
+    "valid": true,
+    "missing_fields": [],
+    "missing_literals": [],
+    "prohibited_literals": []
+  }
+}

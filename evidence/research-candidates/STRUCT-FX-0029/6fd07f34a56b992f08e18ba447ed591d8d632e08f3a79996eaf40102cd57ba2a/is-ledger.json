@@ -1,0 +1,83 @@
+[
+  {
+    "entry_utc": "2020-01-22T22:00:00Z",
+    "exit_utc": "2020-01-22T23:00:00Z",
+    "side": "long",
+    "entry": 0.6845899999999999,
+    "exit": 0.68405,
+    "net_pips": -6.6,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2020-02-10T22:00:00Z",
+    "exit_utc": "2020-02-10T23:00:00Z",
+    "side": "long",
+    "entry": 0.66882,
+    "exit": 0.6683100000000001,
+    "net_pips": -6.3,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2020-03-03T22:00:00Z",
+    "exit_utc": "2020-03-03T23:00:00Z",
+    "side": "short",
+    "entry": 0.6581100000000001,
+    "exit": 0.65852,
+    "net_pips": -5.3,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2020-03-05T22:00:00Z",
+    "exit_utc": "2020-03-05T23:00:00Z",
+    "side": "long",
+    "entry": 0.6618299999999999,
+    "exit": 0.66115,
+    "net_pips": -8.0,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2020-03-12T22:00:00Z",
+    "exit_utc": "2020-03-12T22:15:00Z",
+    "side": "long",
+    "entry": 0.6305499999999999,
+    "exit": 0.629,
+    "net_pips": -16.7,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2020-03-26T22:00:00Z",
+    "exit_utc": "2020-03-26T22:45:00Z",
+    "side": "short",
+    "entry": 0.6039800000000001,
+    "exit": 0.60537,
+    "net_pips": -15.1,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2020-03-31T22:00:00Z",
+    "exit_utc": "2020-03-31T22:15:00Z",
+    "side": "long",
+    "entry": 0.616,
+    "exit": 0.6125400000000001,
+    "net_pips": -35.8,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2020-10-14T22:00:00Z",
+    "exit_utc": "2020-10-14T22:30:00Z",
+    "side": "long",
+    "entry": 0.71709,
+    "exit": 0.71528,
+    "net_pips": -19.3,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2020-10-26T22:00:00Z",
+    "exit_utc": "2020-10-26T23:00:00Z",
+    "side": "short",
+    "entry": 0.7117300000000001,
+    "exit": 0.7120799999999999,
+    "net_pips": -4.7,
+    "exit_reason": "time_exit"
+  }
+]

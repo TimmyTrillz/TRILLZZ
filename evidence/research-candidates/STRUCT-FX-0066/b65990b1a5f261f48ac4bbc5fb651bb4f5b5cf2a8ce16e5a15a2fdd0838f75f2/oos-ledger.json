@@ -1,0 +1,1082 @@
+[
+  {
+    "entry_utc": "2021-01-05T16:00:00Z",
+    "exit_utc": "2021-01-05T17:15:00Z",
+    "side": "long",
+    "entry": 0.77288,
+    "exit": 0.77581,
+    "net_pips": 28.1,
+    "exit_reason": "target_at_open"
+  },
+  {
+    "entry_utc": "2021-01-06T16:00:00Z",
+    "exit_utc": "2021-01-06T17:00:00Z",
+    "side": "short",
+    "entry": 0.77705,
+    "exit": 0.77874,
+    "net_pips": -18.1,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-01-07T16:00:00Z",
+    "exit_utc": "2021-01-07T20:00:00Z",
+    "side": "long",
+    "entry": 0.77496,
+    "exit": 0.7758200000000001,
+    "net_pips": 7.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-01-08T16:00:00Z",
+    "exit_utc": "2021-01-08T16:15:00Z",
+    "side": "long",
+    "entry": 0.77833,
+    "exit": 0.7764800000000001,
+    "net_pips": -19.7,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-01-12T16:00:00Z",
+    "exit_utc": "2021-01-12T18:45:00Z",
+    "side": "long",
+    "entry": 0.77265,
+    "exit": 0.7754300000000001,
+    "net_pips": 26.6,
+    "exit_reason": "target_at_open"
+  },
+  {
+    "entry_utc": "2021-01-13T16:00:00Z",
+    "exit_utc": "2021-01-13T18:15:00Z",
+    "side": "short",
+    "entry": 0.7738400000000001,
+    "exit": 0.7755,
+    "net_pips": -17.8,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-01-14T16:00:00Z",
+    "exit_utc": "2021-01-14T18:00:00Z",
+    "side": "long",
+    "entry": 0.77715,
+    "exit": 0.77969,
+    "net_pips": 24.2,
+    "exit_reason": "target_at_open"
+  },
+  {
+    "entry_utc": "2021-01-15T16:00:00Z",
+    "exit_utc": "2021-01-15T20:00:00Z",
+    "side": "long",
+    "entry": 0.7704,
+    "exit": 0.77071,
+    "net_pips": 1.9,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-01-18T16:00:00Z",
+    "exit_utc": "2021-01-18T20:00:00Z",
+    "side": "long",
+    "entry": 0.7686,
+    "exit": 0.76796,
+    "net_pips": -7.6,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-01-21T16:00:00Z",
+    "exit_utc": "2021-01-21T20:00:00Z",
+    "side": "short",
+    "entry": 0.7763300000000001,
+    "exit": 0.77621,
+    "net_pips": 0.0,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-01-25T16:00:00Z",
+    "exit_utc": "2021-01-25T20:00:00Z",
+    "side": "short",
+    "entry": 0.77037,
+    "exit": 0.77039,
+    "net_pips": -1.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-01-27T16:00:00Z",
+    "exit_utc": "2021-01-27T20:00:00Z",
+    "side": "long",
+    "entry": 0.76884,
+    "exit": 0.7662100000000001,
+    "net_pips": -27.5,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-02-01T16:00:00Z",
+    "exit_utc": "2021-02-01T16:45:00Z",
+    "side": "short",
+    "entry": 0.76175,
+    "exit": 0.76303,
+    "net_pips": -14.0,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-02-02T16:00:00Z",
+    "exit_utc": "2021-02-02T17:15:00Z",
+    "side": "short",
+    "entry": 0.7577200000000001,
+    "exit": 0.75929,
+    "net_pips": -16.9,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-02-03T16:00:00Z",
+    "exit_utc": "2021-02-03T20:00:00Z",
+    "side": "long",
+    "entry": 0.76142,
+    "exit": 0.76215,
+    "net_pips": 6.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-02-04T16:00:00Z",
+    "exit_utc": "2021-02-04T20:00:00Z",
+    "side": "long",
+    "entry": 0.7599899999999999,
+    "exit": 0.75998,
+    "net_pips": -1.3,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-02-05T16:00:00Z",
+    "exit_utc": "2021-02-05T20:00:00Z",
+    "side": "long",
+    "entry": 0.7658999999999999,
+    "exit": 0.7666700000000001,
+    "net_pips": 6.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-02-09T16:00:00Z",
+    "exit_utc": "2021-02-09T20:00:00Z",
+    "side": "long",
+    "entry": 0.77267,
+    "exit": 0.7737,
+    "net_pips": 9.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-02-11T16:00:00Z",
+    "exit_utc": "2021-02-11T20:00:00Z",
+    "side": "short",
+    "entry": 0.77593,
+    "exit": 0.7750199999999999,
+    "net_pips": 7.9,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-02-12T16:00:00Z",
+    "exit_utc": "2021-02-12T20:00:00Z",
+    "side": "long",
+    "entry": 0.77506,
+    "exit": 0.77544,
+    "net_pips": 2.6,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-02-22T16:00:00Z",
+    "exit_utc": "2021-02-22T17:00:00Z",
+    "side": "short",
+    "entry": 0.7904100000000001,
+    "exit": 0.7917099999999999,
+    "net_pips": -14.2,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-02-25T16:00:00Z",
+    "exit_utc": "2021-02-25T17:45:00Z",
+    "side": "short",
+    "entry": 0.79566,
+    "exit": 0.7927299999999999,
+    "net_pips": 28.1,
+    "exit_reason": "target_at_open"
+  },
+  {
+    "entry_utc": "2021-03-01T16:00:00Z",
+    "exit_utc": "2021-03-01T18:00:00Z",
+    "side": "long",
+    "entry": 0.7784099999999999,
+    "exit": 0.77664,
+    "net_pips": -18.9,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-03-04T16:00:00Z",
+    "exit_utc": "2021-03-04T17:30:00Z",
+    "side": "long",
+    "entry": 0.7801,
+    "exit": 0.77749,
+    "net_pips": -27.3,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-03-08T16:00:00Z",
+    "exit_utc": "2021-03-08T18:15:00Z",
+    "side": "short",
+    "entry": 0.76665,
+    "exit": 0.7680699999999999,
+    "net_pips": -15.4,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-03-09T16:00:00Z",
+    "exit_utc": "2021-03-09T18:15:00Z",
+    "side": "short",
+    "entry": 0.76966,
+    "exit": 0.77127,
+    "net_pips": -17.3,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-03-10T16:00:00Z",
+    "exit_utc": "2021-03-10T20:00:00Z",
+    "side": "long",
+    "entry": 0.7713599999999999,
+    "exit": 0.77342,
+    "net_pips": 19.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-03-11T16:00:00Z",
+    "exit_utc": "2021-03-11T20:00:00Z",
+    "side": "long",
+    "entry": 0.77664,
+    "exit": 0.77862,
+    "net_pips": 18.6,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-03-12T16:00:00Z",
+    "exit_utc": "2021-03-12T20:00:00Z",
+    "side": "long",
+    "entry": 0.7750699999999999,
+    "exit": 0.77558,
+    "net_pips": 3.9,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-03-18T16:00:00Z",
+    "exit_utc": "2021-03-18T17:15:00Z",
+    "side": "long",
+    "entry": 0.77957,
+    "exit": 0.77818,
+    "net_pips": -15.1,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-03-24T16:00:00Z",
+    "exit_utc": "2021-03-24T17:15:00Z",
+    "side": "long",
+    "entry": 0.76234,
+    "exit": 0.7608400000000001,
+    "net_pips": -16.2,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-03-29T16:00:00Z",
+    "exit_utc": "2021-03-29T18:45:00Z",
+    "side": "long",
+    "entry": 0.76445,
+    "exit": 0.7629400000000001,
+    "net_pips": -16.3,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-04-02T16:00:00Z",
+    "exit_utc": "2021-04-02T20:00:00Z",
+    "side": "short",
+    "entry": 0.76005,
+    "exit": 0.76057,
+    "net_pips": -6.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-04-05T16:00:00Z",
+    "exit_utc": "2021-04-05T20:00:00Z",
+    "side": "long",
+    "entry": 0.76578,
+    "exit": 0.7650100000000001,
+    "net_pips": -8.9,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-04-08T16:00:00Z",
+    "exit_utc": "2021-04-08T20:00:00Z",
+    "side": "long",
+    "entry": 0.76406,
+    "exit": 0.7649900000000001,
+    "net_pips": 8.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-04-09T16:00:00Z",
+    "exit_utc": "2021-04-09T20:00:00Z",
+    "side": "long",
+    "entry": 0.76322,
+    "exit": 0.76253,
+    "net_pips": -8.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-04-12T16:00:00Z",
+    "exit_utc": "2021-04-12T20:00:00Z",
+    "side": "short",
+    "entry": 0.76181,
+    "exit": 0.76211,
+    "net_pips": -4.2,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-04-13T16:00:00Z",
+    "exit_utc": "2021-04-13T20:00:00Z",
+    "side": "long",
+    "entry": 0.76296,
+    "exit": 0.76465,
+    "net_pips": 15.7,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-04-14T16:00:00Z",
+    "exit_utc": "2021-04-14T20:00:00Z",
+    "side": "long",
+    "entry": 0.77316,
+    "exit": 0.77281,
+    "net_pips": -4.7,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-04-23T16:00:00Z",
+    "exit_utc": "2021-04-23T20:00:00Z",
+    "side": "long",
+    "entry": 0.77391,
+    "exit": 0.77554,
+    "net_pips": 15.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-04-26T16:00:00Z",
+    "exit_utc": "2021-04-26T20:00:00Z",
+    "side": "short",
+    "entry": 0.77998,
+    "exit": 0.7804099999999999,
+    "net_pips": -5.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-04-27T16:00:00Z",
+    "exit_utc": "2021-04-27T18:15:00Z",
+    "side": "long",
+    "entry": 0.77754,
+    "exit": 0.7760900000000001,
+    "net_pips": -15.7,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-04-28T16:00:00Z",
+    "exit_utc": "2021-04-28T18:45:00Z",
+    "side": "short",
+    "entry": 0.77664,
+    "exit": 0.77969,
+    "net_pips": -31.7,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-04-29T16:00:00Z",
+    "exit_utc": "2021-04-29T18:45:00Z",
+    "side": "short",
+    "entry": 0.77566,
+    "exit": 0.7773899999999999,
+    "net_pips": -18.5,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-04-30T16:00:00Z",
+    "exit_utc": "2021-04-30T19:00:00Z",
+    "side": "long",
+    "entry": 0.77165,
+    "exit": 0.7702600000000001,
+    "net_pips": -15.1,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-05-06T16:00:00Z",
+    "exit_utc": "2021-05-06T19:15:00Z",
+    "side": "short",
+    "entry": 0.7765500000000001,
+    "exit": 0.77799,
+    "net_pips": -15.6,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-05-07T16:00:00Z",
+    "exit_utc": "2021-05-07T16:15:00Z",
+    "side": "long",
+    "entry": 0.7861699999999999,
+    "exit": 0.7847200000000001,
+    "net_pips": -15.7,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-05-10T16:00:00Z",
+    "exit_utc": "2021-05-10T16:45:00Z",
+    "side": "long",
+    "entry": 0.78762,
+    "exit": 0.78612,
+    "net_pips": -16.2,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-05-17T16:00:00Z",
+    "exit_utc": "2021-05-17T20:00:00Z",
+    "side": "long",
+    "entry": 0.77667,
+    "exit": 0.77696,
+    "net_pips": 1.7,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-05-18T16:00:00Z",
+    "exit_utc": "2021-05-18T17:00:00Z",
+    "side": "short",
+    "entry": 0.778,
+    "exit": 0.7797799999999999,
+    "net_pips": -19.0,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-05-24T16:00:00Z",
+    "exit_utc": "2021-05-24T17:30:00Z",
+    "side": "short",
+    "entry": 0.7738900000000001,
+    "exit": 0.77526,
+    "net_pips": -14.9,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-05-26T16:00:00Z",
+    "exit_utc": "2021-05-26T20:00:00Z",
+    "side": "long",
+    "entry": 0.77445,
+    "exit": 0.77424,
+    "net_pips": -3.3,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-05-31T16:00:00Z",
+    "exit_utc": "2021-05-31T20:00:00Z",
+    "side": "long",
+    "entry": 0.7741199999999999,
+    "exit": 0.77312,
+    "net_pips": -11.2,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-06-02T16:00:00Z",
+    "exit_utc": "2021-06-02T20:00:00Z",
+    "side": "short",
+    "entry": 0.775,
+    "exit": 0.77548,
+    "net_pips": -6.0,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-06-03T16:00:00Z",
+    "exit_utc": "2021-06-03T20:00:00Z",
+    "side": "short",
+    "entry": 0.76503,
+    "exit": 0.76598,
+    "net_pips": -10.7,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-06-10T16:00:00Z",
+    "exit_utc": "2021-06-10T20:00:00Z",
+    "side": "long",
+    "entry": 0.7752899999999999,
+    "exit": 0.77517,
+    "net_pips": -2.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-06-14T16:00:00Z",
+    "exit_utc": "2021-06-14T20:00:00Z",
+    "side": "short",
+    "entry": 0.77152,
+    "exit": 0.77152,
+    "net_pips": -1.2,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-06-15T16:00:00Z",
+    "exit_utc": "2021-06-15T20:00:00Z",
+    "side": "short",
+    "entry": 0.76746,
+    "exit": 0.7686999999999999,
+    "net_pips": -13.6,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-06-16T16:00:00Z",
+    "exit_utc": "2021-06-16T18:15:00Z",
+    "side": "long",
+    "entry": 0.7712399999999999,
+    "exit": 0.76373,
+    "net_pips": -76.3,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-06-17T16:00:00Z",
+    "exit_utc": "2021-06-17T20:00:00Z",
+    "side": "short",
+    "entry": 0.75537,
+    "exit": 0.7548699999999999,
+    "net_pips": 3.8,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-06-18T16:00:00Z",
+    "exit_utc": "2021-06-18T20:00:00Z",
+    "side": "long",
+    "entry": 0.74998,
+    "exit": 0.74909,
+    "net_pips": -10.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-06-23T16:00:00Z",
+    "exit_utc": "2021-06-23T17:00:00Z",
+    "side": "long",
+    "entry": 0.75895,
+    "exit": 0.75761,
+    "net_pips": -14.6,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-06-25T16:00:00Z",
+    "exit_utc": "2021-06-25T20:00:00Z",
+    "side": "short",
+    "entry": 0.7593500000000001,
+    "exit": 0.75974,
+    "net_pips": -5.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-06-29T16:00:00Z",
+    "exit_utc": "2021-06-29T20:00:00Z",
+    "side": "short",
+    "entry": 0.75154,
+    "exit": 0.75134,
+    "net_pips": 0.8,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-07-05T16:00:00Z",
+    "exit_utc": "2021-07-05T20:00:00Z",
+    "side": "long",
+    "entry": 0.75334,
+    "exit": 0.7531,
+    "net_pips": -3.6,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-07-08T16:00:00Z",
+    "exit_utc": "2021-07-08T18:45:00Z",
+    "side": "long",
+    "entry": 0.74383,
+    "exit": 0.74236,
+    "net_pips": -15.9,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-07-13T16:00:00Z",
+    "exit_utc": "2021-07-13T17:15:00Z",
+    "side": "long",
+    "entry": 0.7473,
+    "exit": 0.74553,
+    "net_pips": -18.9,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-07-14T16:00:00Z",
+    "exit_utc": "2021-07-14T18:15:00Z",
+    "side": "short",
+    "entry": 0.74671,
+    "exit": 0.7479899999999999,
+    "net_pips": -14.0,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-07-19T16:00:00Z",
+    "exit_utc": "2021-07-19T16:45:00Z",
+    "side": "long",
+    "entry": 0.73448,
+    "exit": 0.73278,
+    "net_pips": -18.2,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-07-20T16:00:00Z",
+    "exit_utc": "2021-07-20T20:00:00Z",
+    "side": "long",
+    "entry": 0.7326199999999999,
+    "exit": 0.73295,
+    "net_pips": 2.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-07-21T16:00:00Z",
+    "exit_utc": "2021-07-21T20:00:00Z",
+    "side": "long",
+    "entry": 0.73569,
+    "exit": 0.73588,
+    "net_pips": 0.7,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-07-23T16:00:00Z",
+    "exit_utc": "2021-07-23T20:00:00Z",
+    "side": "short",
+    "entry": 0.7361800000000001,
+    "exit": 0.73688,
+    "net_pips": -8.2,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-07-28T16:00:00Z",
+    "exit_utc": "2021-07-28T19:30:00Z",
+    "side": "long",
+    "entry": 0.73491,
+    "exit": 0.7373200000000001,
+    "net_pips": 22.9,
+    "exit_reason": "target_at_open"
+  },
+  {
+    "entry_utc": "2021-07-30T16:00:00Z",
+    "exit_utc": "2021-07-30T17:30:00Z",
+    "side": "long",
+    "entry": 0.7352099999999999,
+    "exit": 0.7337,
+    "net_pips": -16.3,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-08-02T16:00:00Z",
+    "exit_utc": "2021-08-02T20:00:00Z",
+    "side": "short",
+    "entry": 0.73624,
+    "exit": 0.73617,
+    "net_pips": -0.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-08-04T16:00:00Z",
+    "exit_utc": "2021-08-04T20:00:00Z",
+    "side": "long",
+    "entry": 0.7380599999999999,
+    "exit": 0.7378,
+    "net_pips": -3.8,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-08-05T16:00:00Z",
+    "exit_utc": "2021-08-05T20:00:00Z",
+    "side": "short",
+    "entry": 0.7407400000000001,
+    "exit": 0.74058,
+    "net_pips": 0.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-08-06T16:00:00Z",
+    "exit_utc": "2021-08-06T20:00:00Z",
+    "side": "long",
+    "entry": 0.73571,
+    "exit": 0.7350800000000001,
+    "net_pips": -7.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-08-09T16:00:00Z",
+    "exit_utc": "2021-08-09T20:00:00Z",
+    "side": "short",
+    "entry": 0.73384,
+    "exit": 0.73307,
+    "net_pips": 6.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-08-17T16:00:00Z",
+    "exit_utc": "2021-08-17T20:00:00Z",
+    "side": "short",
+    "entry": 0.7252000000000001,
+    "exit": 0.72566,
+    "net_pips": -5.8,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-08-23T16:00:00Z",
+    "exit_utc": "2021-08-23T20:00:00Z",
+    "side": "long",
+    "entry": 0.72082,
+    "exit": 0.72138,
+    "net_pips": 4.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-08-24T16:00:00Z",
+    "exit_utc": "2021-08-24T20:00:00Z",
+    "side": "short",
+    "entry": 0.72523,
+    "exit": 0.72569,
+    "net_pips": -5.8,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-08-25T16:00:00Z",
+    "exit_utc": "2021-08-25T20:00:00Z",
+    "side": "long",
+    "entry": 0.72664,
+    "exit": 0.7275400000000001,
+    "net_pips": 7.8,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-08-27T16:00:00Z",
+    "exit_utc": "2021-08-27T20:00:00Z",
+    "side": "long",
+    "entry": 0.73092,
+    "exit": 0.7313500000000001,
+    "net_pips": 3.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-09-01T16:00:00Z",
+    "exit_utc": "2021-09-01T20:00:00Z",
+    "side": "long",
+    "entry": 0.73692,
+    "exit": 0.73651,
+    "net_pips": -5.3,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-09-02T16:00:00Z",
+    "exit_utc": "2021-09-02T20:00:00Z",
+    "side": "short",
+    "entry": 0.73987,
+    "exit": 0.74047,
+    "net_pips": -7.2,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-09-03T16:00:00Z",
+    "exit_utc": "2021-09-03T17:00:00Z",
+    "side": "short",
+    "entry": 0.7440300000000001,
+    "exit": 0.7454,
+    "net_pips": -14.9,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-09-09T16:00:00Z",
+    "exit_utc": "2021-09-09T18:45:00Z",
+    "side": "long",
+    "entry": 0.73813,
+    "exit": 0.7366400000000001,
+    "net_pips": -16.1,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-09-13T16:00:00Z",
+    "exit_utc": "2021-09-13T20:00:00Z",
+    "side": "short",
+    "entry": 0.73687,
+    "exit": 0.73671,
+    "net_pips": 0.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-09-16T16:00:00Z",
+    "exit_utc": "2021-09-16T20:00:00Z",
+    "side": "long",
+    "entry": 0.7288399999999999,
+    "exit": 0.72931,
+    "net_pips": 3.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-09-17T16:00:00Z",
+    "exit_utc": "2021-09-17T20:00:00Z",
+    "side": "long",
+    "entry": 0.72765,
+    "exit": 0.7271000000000001,
+    "net_pips": -6.7,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-09-20T16:00:00Z",
+    "exit_utc": "2021-09-20T20:00:00Z",
+    "side": "short",
+    "entry": 0.7245400000000001,
+    "exit": 0.72642,
+    "net_pips": -20.0,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-09-21T16:00:00Z",
+    "exit_utc": "2021-09-21T18:30:00Z",
+    "side": "long",
+    "entry": 0.72417,
+    "exit": 0.7226400000000001,
+    "net_pips": -16.5,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-09-24T16:00:00Z",
+    "exit_utc": "2021-09-24T20:00:00Z",
+    "side": "long",
+    "entry": 0.7258,
+    "exit": 0.72543,
+    "net_pips": -4.9,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-09-28T16:00:00Z",
+    "exit_utc": "2021-09-28T20:00:00Z",
+    "side": "short",
+    "entry": 0.72345,
+    "exit": 0.7241099999999999,
+    "net_pips": -7.8,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-09-30T16:00:00Z",
+    "exit_utc": "2021-09-30T20:00:00Z",
+    "side": "short",
+    "entry": 0.72272,
+    "exit": 0.7227899999999999,
+    "net_pips": -1.9,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-10-14T16:00:00Z",
+    "exit_utc": "2021-10-14T20:00:00Z",
+    "side": "long",
+    "entry": 0.74205,
+    "exit": 0.74141,
+    "net_pips": -7.6,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-10-15T16:00:00Z",
+    "exit_utc": "2021-10-15T20:00:00Z",
+    "side": "short",
+    "entry": 0.7413700000000001,
+    "exit": 0.74223,
+    "net_pips": -9.8,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-10-26T16:00:00Z",
+    "exit_utc": "2021-10-26T19:15:00Z",
+    "side": "short",
+    "entry": 0.74959,
+    "exit": 0.7510399999999999,
+    "net_pips": -15.7,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-11-01T16:00:00Z",
+    "exit_utc": "2021-11-01T17:45:00Z",
+    "side": "long",
+    "entry": 0.7535499999999999,
+    "exit": 0.75188,
+    "net_pips": -17.9,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-11-02T16:00:00Z",
+    "exit_utc": "2021-11-02T20:00:00Z",
+    "side": "short",
+    "entry": 0.7427400000000001,
+    "exit": 0.74337,
+    "net_pips": -7.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-11-04T16:00:00Z",
+    "exit_utc": "2021-11-04T20:00:00Z",
+    "side": "long",
+    "entry": 0.74035,
+    "exit": 0.74032,
+    "net_pips": -1.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-11-05T16:00:00Z",
+    "exit_utc": "2021-11-05T17:30:00Z",
+    "side": "long",
+    "entry": 0.74076,
+    "exit": 0.73939,
+    "net_pips": -14.9,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-11-10T16:00:00Z",
+    "exit_utc": "2021-11-10T20:00:00Z",
+    "side": "short",
+    "entry": 0.73572,
+    "exit": 0.7332799999999999,
+    "net_pips": 23.2,
+    "exit_reason": "target_at_open"
+  },
+  {
+    "entry_utc": "2021-11-11T16:00:00Z",
+    "exit_utc": "2021-11-11T17:15:00Z",
+    "side": "long",
+    "entry": 0.73086,
+    "exit": 0.7293700000000001,
+    "net_pips": -16.1,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-11-23T16:00:00Z",
+    "exit_utc": "2021-11-23T16:15:00Z",
+    "side": "long",
+    "entry": 0.7220099999999999,
+    "exit": 0.7206600000000001,
+    "net_pips": -14.7,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-11-24T16:00:00Z",
+    "exit_utc": "2021-11-24T20:00:00Z",
+    "side": "short",
+    "entry": 0.71901,
+    "exit": 0.7193299999999999,
+    "net_pips": -4.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-11-25T16:00:00Z",
+    "exit_utc": "2021-11-25T20:00:00Z",
+    "side": "short",
+    "entry": 0.71874,
+    "exit": 0.71907,
+    "net_pips": -4.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-11-26T16:00:00Z",
+    "exit_utc": "2021-11-26T20:00:00Z",
+    "side": "short",
+    "entry": 0.71253,
+    "exit": 0.7121,
+    "net_pips": 3.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-11-29T16:00:00Z",
+    "exit_utc": "2021-11-29T17:30:00Z",
+    "side": "short",
+    "entry": 0.71148,
+    "exit": 0.71299,
+    "net_pips": -16.3,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-11-30T16:00:00Z",
+    "exit_utc": "2021-11-30T18:30:00Z",
+    "side": "short",
+    "entry": 0.70913,
+    "exit": 0.7108,
+    "net_pips": -17.9,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-12-01T16:00:00Z",
+    "exit_utc": "2021-12-01T19:15:00Z",
+    "side": "short",
+    "entry": 0.7143900000000001,
+    "exit": 0.71148,
+    "net_pips": 27.9,
+    "exit_reason": "target_at_open"
+  },
+  {
+    "entry_utc": "2021-12-02T16:00:00Z",
+    "exit_utc": "2021-12-02T20:00:00Z",
+    "side": "short",
+    "entry": 0.70948,
+    "exit": 0.709,
+    "net_pips": 3.6,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-12-06T16:00:00Z",
+    "exit_utc": "2021-12-06T20:00:00Z",
+    "side": "short",
+    "entry": 0.7046,
+    "exit": 0.70433,
+    "net_pips": 1.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-12-13T16:00:00Z",
+    "exit_utc": "2021-12-13T17:30:00Z",
+    "side": "short",
+    "entry": 0.71129,
+    "exit": 0.71273,
+    "net_pips": -15.6,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-12-15T16:00:00Z",
+    "exit_utc": "2021-12-15T20:00:00Z",
+    "side": "long",
+    "entry": 0.71243,
+    "exit": 0.7142000000000001,
+    "net_pips": 16.5,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-12-17T16:00:00Z",
+    "exit_utc": "2021-12-17T18:45:00Z",
+    "side": "long",
+    "entry": 0.7152999999999999,
+    "exit": 0.71362,
+    "net_pips": -18.0,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-12-23T16:00:00Z",
+    "exit_utc": "2021-12-23T16:30:00Z",
+    "side": "long",
+    "entry": 0.7244499999999999,
+    "exit": 0.72306,
+    "net_pips": -15.1,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2021-12-30T16:00:00Z",
+    "exit_utc": "2021-12-30T20:00:00Z",
+    "side": "short",
+    "entry": 0.72534,
+    "exit": 0.7257199999999999,
+    "net_pips": -5.0,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2021-12-31T16:00:00Z",
+    "exit_utc": "2021-12-31T20:00:00Z",
+    "side": "long",
+    "entry": 0.72714,
+    "exit": 0.72692,
+    "net_pips": -3.4,
+    "exit_reason": "time_exit"
+  }
+]

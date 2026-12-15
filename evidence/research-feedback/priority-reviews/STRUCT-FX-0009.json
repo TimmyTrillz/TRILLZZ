@@ -1,0 +1,21 @@
+{
+  "candidate_id": "STRUCT-FX-0009",
+  "decision": "NO_GO",
+  "state": "DEVELOPMENT_LEDGER_REPRODUCED",
+  "spec_sha256": "4cf4bda536e6bb61c1674427f0d77ee3486af59a5f676d696bb472e414323ed1",
+  "development_data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "old_ledger_sha256": "9ca3f4de7d4e0ced1ee56459561929fd8b4be5eff84187fac93fa0da681a79ac",
+  "current_engine_sha256": "5e3b9526ff6a39df9e89b1879eb146795876aed47f4022a4729f7ab63f30aa6d",
+  "development_independent_proof_sha256": "1742e2e737d3eabd70a51ff499d983046e17a4f5a4a61bc20f8ea04709221774",
+  "review_engine_sha256": "6c8a4315fdd8f022ad857c0d6b82468440e3675f4fe7e31738a701722596819f",
+  "trades": 15,
+  "development_net_pips": "71.1",
+  "prior_ledger_matches_current_engine": true,
+  "development_independent_replay_current": true,
+  "limitations": [
+    "Reuses development data and prior independent proof; not independent market data or untouched validation.",
+    "Existing report remains immutable; its missing original engine hash is not retroactively proven.",
+    "Does not select or tune on the 2021 evaluation period.",
+    "Broker costs, news, sample size and funded rules remain unverified."
+  ]
+}

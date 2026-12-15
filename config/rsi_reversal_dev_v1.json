@@ -1,0 +1,20 @@
+{
+  "candidate_id": "TRZ-RSI-REV-DEV-001",
+  "family": "simple_rsi_extreme_reversal_v1",
+  "symbol": "AUDUSD",
+  "timeframe_minutes": 15,
+  "development_year": 2020,
+  "rsi_period": 14,
+  "oversold": 30,
+  "overbought": 70,
+  "entry_hour_utc": 8,
+  "holding_bars": 1,
+  "pip_size": 0.0001,
+  "slippage_pips_each_fill": 0.8,
+  "commission_pips_round_trip": 1.2,
+  "random_seed": 12641,
+  "random_controls": 100,
+  "rationale": "Explore whether extreme short-term close-to-close directional imbalance reverts by the next M15 bar at a fixed session hour.",
+  "failure_conditions": "Missing source provenance, noncontiguous lookback or exit, replay mismatch, insufficient trades, nonpositive net expectancy or failure of later independent validation.",
+  "risk_rules": "Research only; one trade at a time; fixed one-bar holding period; position sizing and funded-account risk remain unverified."
+}

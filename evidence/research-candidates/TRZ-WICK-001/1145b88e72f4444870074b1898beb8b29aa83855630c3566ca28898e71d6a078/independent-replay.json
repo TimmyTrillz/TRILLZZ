@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-12-15T09:09:18.270521+00:00",
+  "decision": "REPLAY_MISMATCH",
+  "spec_sha256": "1145b88e72f4444870074b1898beb8b29aa83855630c3566ca28898e71d6a078",
+  "replay_engine_sha256": "1be9a290b182ee82f5127631df4ee1ade16b56b0c448f99394c156f823ac4486",
+  "results": {
+    "is": {
+      "decision": "MATCH",
+      "trades": 45,
+      "mismatches": []
+    },
+    "oos": {
+      "decision": "MISMATCH",
+      "trades": 54,
+      "mismatches": [
+        "trade count differs: 54 versus 55",
+        "trade 27 differs"
+      ]
+    }
+  },
+  "limitations": [
+    "Separate implementation but same data and development environment; not a third-party audit.",
+    "A matching replay is not evidence of profitability."
+  ]
+}

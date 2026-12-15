@@ -21,6 +21,8 @@ def load(path: Path) -> dict:
 
 def write(path: Path, value: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
+    if path.name == 'heartbeat.json':
+        value['timestamp'] = utc_now()
     path.write_text(json.dumps(value, indent=2) + "\n", encoding="utf-8")
 
 
@@ -43,7 +45,55 @@ def run_once() -> int:
         state = {"day": today(), "calls": 0, "failures": 0}
     heartbeat = {"timestamp": utc_now(), "enabled": config["enabled"], "live_trading": False, "broker_access": False,
                  "demo_orders": False, "calls_today": state["calls"], "status": "idle"}
-    subprocess.run([sys.executable, str(ROOT / "workers" / "orchestrator.py")], cwd=ROOT, capture_output=True, text=True, timeout=30)
+    if config.get("enabled") is False:
+        if all(config.get(key) is False for key in ("live_trading", "broker_access", "demo_orders")):
+            try:
+                prepared = subprocess.run([sys.executable, "-B", str(ROOT / "workers" / "tradez_prepare.py")],
+                                          cwd=ROOT, capture_output=True, text=True, timeout=30, check=True)
+                receipt = json.loads(prepared.stdout)
+                if not isinstance(receipt, dict):
+                    raise ValueError("invalid preparation receipt")
+                heartbeat["offline_preparation"] = {"status": receipt.get("status", "UNKNOWN"),
+                                                    "market_backtests": 0}
+            except (OSError, ValueError, subprocess.SubprocessError):
+                heartbeat["offline_preparation"] = {"status": "PREPARATION_FAILED", "market_backtests": 0}
+        heartbeat["status"] = "offline_handoff_running"
+        write(RUNTIME / "heartbeat.json", heartbeat)
+        try:
+            handoff = subprocess.run([sys.executable, "-B", str(ROOT / "workers" / "offline_handoff.py")],
+                                     cwd=ROOT, capture_output=True, text=True, timeout=180)
+            if handoff.returncode:
+                heartbeat["offline_handoff"] = {"status": "FAILED", "error": handoff.stderr[-1000:]}
+            else:
+                heartbeat["offline_handoff"] = json.loads(handoff.stdout)
+        except (OSError, ValueError, subprocess.TimeoutExpired) as error:
+            heartbeat["offline_handoff"] = {"status": "FAILED", "error": str(error)}
+        write(RUNTIME / "heartbeat.json", heartbeat)
+        try:
+            subprocess.run([sys.executable, '-B', str(ROOT / 'workers' / 'control_room_sync.py')],
+                           cwd=ROOT, capture_output=True, text=True, timeout=30, check=True)
+        except (OSError, subprocess.SubprocessError):
+            heartbeat['dashboard_publish'] = 'FAILED'
+            write(RUNTIME / 'heartbeat.json', heartbeat)
+    heartbeat['status'] = 'orchestrating'
+    write(RUNTIME / 'heartbeat.json', heartbeat)
+    try:
+        orchestration = subprocess.run([sys.executable, str(ROOT / "workers" / "orchestrator.py")], cwd=ROOT, capture_output=True, text=True, timeout=30)
+        if orchestration.returncode:
+            heartbeat['orchestrator_warning'] = 'Orchestrator failed: ' + orchestration.stderr[-1000:]
+    except subprocess.TimeoutExpired:
+        heartbeat['orchestrator_warning'] = 'Orchestrator timed out; previously queued research may continue.'
+    heartbeat['status'] = 'testing_pipeline_running'
+    write(RUNTIME / 'heartbeat.json', heartbeat)
+    try:
+        pipeline = subprocess.run([sys.executable, str(ROOT / "workers" / "testing_pipeline.py")], cwd=ROOT, capture_output=True, text=True, timeout=180)
+        if pipeline.returncode:
+            heartbeat.update({"status": "testing_pipeline_failed", "error": pipeline.stderr[-2000:]})
+            write(RUNTIME / "heartbeat.json", heartbeat); write(state_path(), state); return 1
+    except subprocess.TimeoutExpired:
+        heartbeat.update({"status": "testing_pipeline_timed_out", "error": "Research pipeline exceeded 180 seconds."})
+        write(RUNTIME / "heartbeat.json", heartbeat); write(state_path(), state); return 1
+    heartbeat['status'] = 'idle'
     if not config["enabled"] or state["failures"] >= config["max_consecutive_failures"]:
         heartbeat["status"] = "circuit_breaker"
         write(RUNTIME / "heartbeat.json", heartbeat); write(state_path(), state); return 0
@@ -57,7 +107,7 @@ def run_once() -> int:
         if task.get("status") != "pending" or not task.get("autorun", False): continue
         if task.get("worker") not in config["allowed_workers"] or task.get("requires_live_action") or task.get("requires_spend"):
             continue
-        if task.get("worker") in {"claude_code", "reviewer"} and state["calls"] >= config["max_model_calls_per_day"]:
+        if task.get("worker") in {"claude_code", "reviewer"} and config.get("max_model_calls_per_day") is not None and state["calls"] >= config["max_model_calls_per_day"]:
             heartbeat.update({"status": "model_budget_reached", "calls_today": state["calls"]})
             continue
         heartbeat.update({"status": "dispatching", "task_id": task.get("task_id")})

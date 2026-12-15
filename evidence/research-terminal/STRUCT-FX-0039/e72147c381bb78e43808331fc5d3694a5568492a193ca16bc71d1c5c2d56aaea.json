@@ -1,0 +1,12 @@
+{
+  "candidate_id": "STRUCT-FX-0039",
+  "spec_sha256": "e72147c381bb78e43808331fc5d3694a5568492a193ca16bc71d1c5c2d56aaea",
+  "input_sha256": {
+    "is": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+    "oos": "272e0800bba1916565b402838e544a9e600c1c7eb590f124ae6678fc325adf45"
+  },
+  "engine_sha256": "5e3b9526ff6a39df9e89b1879eb146795876aed47f4022a4729f7ab63f30aa6d",
+  "decision": "BLOCKED_DATA_GAP",
+  "reason": "missing bar during open position",
+  "promotion": "NO_GO"
+}

@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-11-26T03:17:08.419119+00:00",
+  "decision": "EVTRADELABS_FILE_VALIDATED",
+  "symbol": "USDJPY",
+  "rows": 24992,
+  "sha256": "fed8eb785956439bd9e6d932a9dad89479f4f765e4bdca4831269632875d7d52",
+  "timezone": "UTC epoch seconds",
+  "schema": [
+    "ac",
+    "ah",
+    "al",
+    "ao",
+    "c",
+    "h",
+    "l",
+    "o",
+    "ts",
+    "v"
+  ],
+  "limitations": [
+    "M15 bar bid/ask OHLC, not raw tick execution",
+    "Require full multi-year coverage and independent replay before promotion"
+  ],
+  "live_trading": false
+}

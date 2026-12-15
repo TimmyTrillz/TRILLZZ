@@ -1,0 +1,57 @@
+{
+  "decision": "REAL_TICK_ACCOUNT_PROBE_RESEARCH_ONLY",
+  "source_tick_probe_sha256": "872754402b71f15d4a63b78a6eee3c7ebddee104f049dd4101ca6987d8dc9c2b",
+  "independent_tick_replay_sha256": "136bfee47c8ec62e7529ab384a29024d9ef77e579b80c6f6a629698978019773",
+  "tick_archive_sha256": "9a0dc6f9088016c0ca43d5a2652752910dc2cfca820efa306f18b29b2e44ecb3",
+  "engines_sha256": {
+    "netting_histdata_probe.py": "1c694b5f5d3d459ddb76489e84880c50b5a6ddd398ea4b952f50d9a40293389f",
+    "netting_portfolio_replay.py": "5defb3d76523f9ba3185f5ef7f1255598d454386412cfeb67f7c242befcd297b",
+    "netting_account.py": "b5518a639b63d5fa9adba510227885907774296992de48785631411b5cc26598",
+    "netting_book.py": "ffa4e93e6eb3b6344c3a4562d1b9ddec490baf516c5ba986cc956b40e22d20a0",
+    "financing_stress.py": "c39189237442c5c6c5ab41fc9b0b4fb44ccc4099913cd0db05f3a410019adacd",
+    "tick_execution.py": "9108cee2724594cf23593b002ce659d232ed5627dfef4beceaa006bda6e17104"
+  },
+  "results": [
+    {
+      "entry_utc": "2020-12-03T08:00:00.077000+00:00",
+      "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+      "final_cash_usd": "4992.500000",
+      "risk_checks": 6995,
+      "breaches": []
+    },
+    {
+      "entry_utc": "2020-12-10T08:00:00.103000+00:00",
+      "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+      "final_cash_usd": "5004.700000",
+      "risk_checks": 7153,
+      "breaches": []
+    },
+    {
+      "entry_utc": "2020-12-11T08:00:00.566000+00:00",
+      "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+      "final_cash_usd": "5022.000000",
+      "risk_checks": 6569,
+      "breaches": []
+    },
+    {
+      "entry_utc": "2020-12-21T08:00:00.085000+00:00",
+      "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+      "final_cash_usd": "4985.900000",
+      "risk_checks": 4603,
+      "breaches": []
+    },
+    {
+      "entry_utc": "2020-12-23T08:00:00.204000+00:00",
+      "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+      "final_cash_usd": "4986.000000",
+      "risk_checks": 2777,
+      "breaches": []
+    }
+  ],
+  "limitations": [
+    "Single candidate and isolated intraday windows; not a concurrent portfolio or overnight test.",
+    "Account limits, size, leverage and rollover schedule are synthetic assumptions, not verified FundedNext rules.",
+    "Signals came from EV bars and fills use hypothetical execution costs.",
+    "No funded deployment is authorized."
+  ]
+}

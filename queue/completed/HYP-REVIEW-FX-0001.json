@@ -1,0 +1,20 @@
+{
+  "task_id": "HYP-REVIEW-FX-0001",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Review HYP-FX-0001 and its independent review in the repository. Return ONLY a JSON object with keys corrected_entry, corrected_exit, corrected_sizing, corrected_daily_loss, explicit_gap_behavior, unresolved_risks. Resolve the conflicts: 2.5 standard deviations as the trigger and 2.0-standard-deviation band width; one explicit fixed research size; bar-open stops that may gap beyond 50 pips; daily loss measured from realized pips at an explicitly stated reset, not a count of losing trades. Specify completed bars only, next-open fills, and do not claim the edge is proven. No broker orders. This is a proposal for audit; do not mutate code or approve deployment.",
+  "response_contract": "json",
+  "required_fields": [
+    "corrected_entry",
+    "corrected_exit",
+    "corrected_sizing",
+    "corrected_daily_loss",
+    "explicit_gap_behavior",
+    "unresolved_risks"
+  ],
+  "max_output_tokens": 1200,
+  "status": "submitted_for_review",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

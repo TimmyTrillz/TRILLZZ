@@ -1,0 +1,10 @@
+{
+  "candidate_id": "LOR-CONT-M15-001",
+  "source_sha256": "b37a8dc1ceb5cbea28b21432ec86201649a8dae75d2bfe65fe6df7e023471dc1",
+  "timestamp": "2026-12-15T09:14:35.239365+00:00",
+  "decision": "BLOCKED",
+  "findings": [
+    "No machine-readable frozen parameters and execution rules; prose cannot safely drive deterministic execution."
+  ],
+  "live_trading": false
+}

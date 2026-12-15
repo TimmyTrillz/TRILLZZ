@@ -21,6 +21,8 @@ def main():
   if r.returncode:raise RuntimeError(r.stderr[-500:])
   r=subprocess.run([sys.executable,str(ROOT/'workers'/'evtradelabs_ingest.py'),str(out),'--symbol',job['symbol']],cwd=ROOT,capture_output=True,text=True,timeout=90)
   if r.returncode:raise RuntimeError(r.stderr[-500:])
+  r=subprocess.run([sys.executable,str(ROOT/'workers'/'ev_canonical_audit.py'),str(out),job['symbol'],str(job['year'])],cwd=ROOT,capture_output=True,text=True,timeout=180)
+  if r.returncode:raise RuntimeError('canonical audit failed: '+r.stderr[-500:])
   state['done'].append(job['key']);state['failures'].pop(job['key'],None);state['last']='validated '+job['key']
  except Exception as e:
   state['failures'][job['key']]=state['failures'].get(job['key'],0)+1;state['last']='retry '+job['key']+': '+str(e)

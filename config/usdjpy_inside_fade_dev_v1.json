@@ -1,0 +1,17 @@
+{
+  "candidate_id": "TRZ-JPY-INSIDE-FADE-DEV-001",
+  "family": "inside_bar_failed_break_fade_v1",
+  "symbol": "USDJPY",
+  "development_year": 2017,
+  "entry_hour_utc": 8,
+  "holding_bars": 4,
+  "pip_size": 0.01,
+  "slippage_pips_each_fill": 0.8,
+  "commission_pips_round_trip": 1.2,
+  "random_seed": 42913,
+  "random_controls": 100,
+  "rationale": "Explore reversion after a failed break of an inside-bar range. The hypothesis is unverified.",
+  "rules": "At 08:00 UTC examine three completed bid bars: mother, inside, and trigger. The inside bar must have strictly lower high and strictly higher low than the mother. Short if trigger high breaks inside high and trigger close finishes below inside high; long if trigger low breaks inside low and trigger close finishes above inside low. Skip simultaneous two-sided failures. Enter at next bid/ask open and exit four M15 bars later at bid/ask open. Require all lookback and holding bars contiguous and at most one trade per day.",
+  "risk_rules": "Exploratory pips only; no protective stop, account sizing, or live orders. Costs are hypothetical.",
+  "failure_conditions": "Nonpositive after-cost expectancy, insufficient sample, poor opportunity frequency, replay mismatch or failed independent validation."
+}

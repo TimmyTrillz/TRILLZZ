@@ -1,0 +1,16 @@
+{
+  "candidate_id": "STRUCT-FX-0025",
+  "adapter": "four_bar_trend_v1",
+  "purpose": "AI-proposed exploratory hypothesis; existing historical data may have been seen; never treated as preregistered",
+  "pair": "AUDUSD",
+  "entry_hour_utc": 2,
+  "direction": "reversal",
+  "is_year": 2020,
+  "oos_year": 2021,
+  "pip_size": 0.0001,
+  "commission_pips_round_trip": 1.2,
+  "slippage_pips_each_fill": 0.8,
+  "news_policy": "No news filter; exploratory research only",
+  "source_task": "STRUCT-FX-0025",
+  "created_utc": "2026-11-26T01:21:09.271872+00:00"
+}

@@ -1,0 +1,385 @@
+{
+  "decision": "SOURCE_EXCEPTION_DIAGNOSTIC_NOT_VALIDATION",
+  "ev_raw_sha256": "0cc0f2564f74da00235f4c6c4321956cda3b58028343e06183440e9e4bdfe2e1",
+  "truefx_sha256": "2c57aec891475f5d8e6e5ee12ecd4dfbf0de1e1ceeecf62bc68cdf9089212a8d",
+  "comparison_report_sha256": "398afd40cd636804a332b65667edc5644ed1aae7dd56c6fe24a5abf9bfcd7158",
+  "engine_sha256": "fc3add1966b66f9ae8fac18104df756c7fb4f939f4b0091801e977bd2b1238f9",
+  "exceptions": [
+    {
+      "entry_utc": "2025-12-24T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "long",
+      "signal_decision": "SIGNAL_MISMATCH"
+    },
+    {
+      "entry_utc": "2025-12-25T08:00:00+00:00",
+      "ev_signal": "MISSING_BARS",
+      "truefx_signal": "MISSING_BARS",
+      "signal_decision": "INSUFFICIENT_DATA"
+    }
+  ],
+  "exception_details": [
+    {
+      "entry_utc": "2025-12-24T08:00:00+00:00",
+      "decision": "SIGNAL_MISMATCH",
+      "ev_prior_low": "0.67114",
+      "ev_trigger_low": "0.67101",
+      "ev_trigger_close": "0.6711",
+      "truefx_prior_low": "0.67116",
+      "truefx_trigger_low": "0.67107",
+      "truefx_trigger_close": "0.67117",
+      "missing_ev_bars": [],
+      "missing_truefx_bars": []
+    },
+    {
+      "entry_utc": "2025-12-25T08:00:00+00:00",
+      "decision": "INSUFFICIENT_DATA",
+      "ev_prior_low": "0.66944",
+      "ev_trigger_low": "0.66933",
+      "ev_trigger_close": "0.66954",
+      "truefx_prior_low": "0.66961",
+      "truefx_trigger_low": "0.66898",
+      "truefx_trigger_close": "0.6696",
+      "missing_ev_bars": [
+        "2025-12-25T08:00:00+00:00",
+        "2025-12-25T08:15:00+00:00",
+        "2025-12-25T08:30:00+00:00",
+        "2025-12-25T08:45:00+00:00",
+        "2025-12-25T09:00:00+00:00"
+      ],
+      "missing_truefx_bars": [
+        "2025-12-25T08:15:00+00:00",
+        "2025-12-25T08:30:00+00:00",
+        "2025-12-25T08:45:00+00:00",
+        "2025-12-25T09:00:00+00:00"
+      ]
+    }
+  ],
+  "bars": [
+    {
+      "bar_utc": "2025-12-24T06:45:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67162",
+        "high": "0.67171",
+        "low": "0.67147",
+        "close": "0.6715"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67166",
+        "high": "0.67175",
+        "low": "0.67151",
+        "close": "0.67154",
+        "first": "2025-12-24T06:45:01.136000+00:00",
+        "last": "2025-12-24T06:59:55.883000+00:00",
+        "count": 238,
+        "max_internal_gap_seconds": 26.051
+      }
+    },
+    {
+      "bar_utc": "2025-12-24T07:00:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67153",
+        "high": "0.67162",
+        "low": "0.6713",
+        "close": "0.67143"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67155",
+        "high": "0.67165",
+        "low": "0.67135",
+        "close": "0.67145",
+        "first": "2025-12-24T07:00:00.889000+00:00",
+        "last": "2025-12-24T07:14:59.677000+00:00",
+        "count": 259,
+        "max_internal_gap_seconds": 22.036
+      }
+    },
+    {
+      "bar_utc": "2025-12-24T07:15:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67142",
+        "high": "0.67156",
+        "low": "0.67114",
+        "close": "0.67148"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67145",
+        "high": "0.67159",
+        "low": "0.67116",
+        "close": "0.67152",
+        "first": "2025-12-24T07:15:00.683000+00:00",
+        "last": "2025-12-24T07:29:59.736000+00:00",
+        "count": 205,
+        "max_internal_gap_seconds": 29.082
+      }
+    },
+    {
+      "bar_utc": "2025-12-24T07:30:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67147",
+        "high": "0.67163",
+        "low": "0.6714",
+        "close": "0.6716"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67151",
+        "high": "0.67165",
+        "low": "0.67145",
+        "close": "0.67165",
+        "first": "2025-12-24T07:30:01.737000+00:00",
+        "last": "2025-12-24T07:44:55.463000+00:00",
+        "count": 221,
+        "max_internal_gap_seconds": 32.051
+      }
+    },
+    {
+      "bar_utc": "2025-12-24T07:45:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67162",
+        "high": "0.67164",
+        "low": "0.67101",
+        "close": "0.6711"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67166",
+        "high": "0.67167",
+        "low": "0.67107",
+        "close": "0.67117",
+        "first": "2025-12-24T07:45:00.472000+00:00",
+        "last": "2025-12-24T07:59:59.381000+00:00",
+        "count": 282,
+        "max_internal_gap_seconds": 19.034
+      }
+    },
+    {
+      "bar_utc": "2025-12-24T08:00:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67112",
+        "high": "0.67138",
+        "low": "0.67064",
+        "close": "0.67077"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67115",
+        "high": "0.67141",
+        "low": "0.67068",
+        "close": "0.6708",
+        "first": "2025-12-24T08:00:00.385000+00:00",
+        "last": "2025-12-24T08:14:58.417000+00:00",
+        "count": 399,
+        "max_internal_gap_seconds": 17.082
+      }
+    },
+    {
+      "bar_utc": "2025-12-24T08:15:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67079",
+        "high": "0.67083",
+        "low": "0.67049",
+        "close": "0.67064"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67079",
+        "high": "0.67087",
+        "low": "0.67053",
+        "close": "0.67065",
+        "first": "2025-12-24T08:15:00.421000+00:00",
+        "last": "2025-12-24T08:29:58.985000+00:00",
+        "count": 310,
+        "max_internal_gap_seconds": 30.049
+      }
+    },
+    {
+      "bar_utc": "2025-12-24T08:30:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67063",
+        "high": "0.67086",
+        "low": "0.6706",
+        "close": "0.67074"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67067",
+        "high": "0.67089",
+        "low": "0.67062",
+        "close": "0.67076",
+        "first": "2025-12-24T08:30:00.990000+00:00",
+        "last": "2025-12-24T08:44:54.533000+00:00",
+        "count": 252,
+        "max_internal_gap_seconds": 35.074
+      }
+    },
+    {
+      "bar_utc": "2025-12-24T08:45:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67076",
+        "high": "0.67126",
+        "low": "0.6707",
+        "close": "0.67121"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67077",
+        "high": "0.67129",
+        "low": "0.67075",
+        "close": "0.67125",
+        "first": "2025-12-24T08:45:00.547000+00:00",
+        "last": "2025-12-24T08:59:56.205000+00:00",
+        "count": 247,
+        "max_internal_gap_seconds": 17.033
+      }
+    },
+    {
+      "bar_utc": "2025-12-24T09:00:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67121",
+        "high": "0.67129",
+        "low": "0.67094",
+        "close": "0.67102"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67125",
+        "high": "0.67134",
+        "low": "0.671",
+        "close": "0.67105",
+        "first": "2025-12-24T09:00:01.221000+00:00",
+        "last": "2025-12-24T09:14:58.818000+00:00",
+        "count": 275,
+        "max_internal_gap_seconds": 40.077
+      }
+    },
+    {
+      "bar_utc": "2025-12-25T06:45:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67038",
+        "high": "0.67038",
+        "low": "0.67016",
+        "close": "0.67016"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67051",
+        "high": "0.67054",
+        "low": "0.66994",
+        "close": "0.67026",
+        "first": "2025-12-25T06:45:14.031000+00:00",
+        "last": "2025-12-25T06:59:55.211000+00:00",
+        "count": 46,
+        "max_internal_gap_seconds": 90.102
+      }
+    },
+    {
+      "bar_utc": "2025-12-25T07:00:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.67012",
+        "high": "0.67013",
+        "low": "0.66973",
+        "close": "0.66973"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.67023",
+        "high": "0.67058",
+        "low": "0.66977",
+        "close": "0.66979",
+        "first": "2025-12-25T07:00:04.242000+00:00",
+        "last": "2025-12-25T07:14:14.465000+00:00",
+        "count": 32,
+        "max_internal_gap_seconds": 110.182
+      }
+    },
+    {
+      "bar_utc": "2025-12-25T07:15:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.66973",
+        "high": "0.66973",
+        "low": "0.66972",
+        "close": "0.66972"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.66982",
+        "high": "0.67035",
+        "low": "0.66977",
+        "close": "0.67033",
+        "first": "2025-12-25T07:15:04.526000+00:00",
+        "last": "2025-12-25T07:29:34.667000+00:00",
+        "count": 37,
+        "max_internal_gap_seconds": 120.211
+      }
+    },
+    {
+      "bar_utc": "2025-12-25T07:30:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.66973",
+        "high": "0.67059",
+        "low": "0.66944",
+        "close": "0.66945"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.66977",
+        "high": "0.6713",
+        "low": "0.66961",
+        "close": "0.66966",
+        "first": "2025-12-25T07:30:00.694000+00:00",
+        "last": "2025-12-25T07:44:34.936000+00:00",
+        "count": 48,
+        "max_internal_gap_seconds": 90.168
+      }
+    },
+    {
+      "bar_utc": "2025-12-25T07:45:00+00:00",
+      "ev_raw_bid": {
+        "open": "0.66976",
+        "high": "0.66976",
+        "low": "0.66933",
+        "close": "0.66954"
+      },
+      "truefx_raw_ticks": {
+        "open": "0.66971",
+        "high": "0.67037",
+        "low": "0.66898",
+        "close": "0.6696",
+        "first": "2025-12-25T07:45:24.995000+00:00",
+        "last": "2025-12-25T07:59:45.141000+00:00",
+        "count": 55,
+        "max_internal_gap_seconds": 141.182
+      }
+    },
+    {
+      "bar_utc": "2025-12-25T08:00:00+00:00",
+      "ev_raw_bid": null,
+      "truefx_raw_ticks": {
+        "open": "0.669",
+        "high": "0.669",
+        "low": "0.669",
+        "close": "0.669",
+        "first": "2025-12-25T08:00:00.161000+00:00",
+        "last": "2025-12-25T08:00:00.161000+00:00",
+        "count": 1,
+        "max_internal_gap_seconds": 0.0
+      }
+    },
+    {
+      "bar_utc": "2025-12-25T08:15:00+00:00",
+      "ev_raw_bid": null,
+      "truefx_raw_ticks": null
+    },
+    {
+      "bar_utc": "2025-12-25T08:30:00+00:00",
+      "ev_raw_bid": null,
+      "truefx_raw_ticks": null
+    },
+    {
+      "bar_utc": "2025-12-25T08:45:00+00:00",
+      "ev_raw_bid": null,
+      "truefx_raw_ticks": null
+    },
+    {
+      "bar_utc": "2025-12-25T09:00:00+00:00",
+      "ev_raw_bid": null,
+      "truefx_raw_ticks": null
+    }
+  ],
+  "limitations": [
+    "Raw EV M15 bars are not tick-level quotes.",
+    "Observed quote absence does not establish a market closure.",
+    "Feed differences and incomplete within-bar tick coverage do not establish which provider is correct.",
+    "TrueFX source identity, tick completeness and broker parity remain unverified."
+  ]
+}

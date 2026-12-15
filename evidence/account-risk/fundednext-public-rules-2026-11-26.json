@@ -1,0 +1,27 @@
+{
+  "decision": "PUBLIC_REFERENCE_ONLY_ACCOUNT_NOT_SELECTED",
+  "checked_date": "2026-11-26",
+  "account_model": "Stellar 2-Step, illustrative only",
+  "phase_1_target_percent": 8,
+  "phase_2_target_percent": 5,
+  "daily_loss_limit_percent_initial": 5,
+  "maximum_loss_limit_percent_initial": 10,
+  "minimum_trading_days_per_phase": 5,
+  "quick_strike_limit_percent": 30,
+  "quick_strike_description": "Profit from positions closed within 30 seconds, as a percentage of total recorded profit per cycle; consult source and account terms for exact calculation.",
+  "public_server_reset": "00:00 server time; source describes GMT+2 in standard time and GMT+3 during daylight saving, without establishing exact historical transition dates in this record.",
+  "public_listed_account_sizes_usd": [6000, 15000, 25000, 50000, 100000, 200000],
+  "expert_advisor_addon": "Public challenge article describes an EA add-on and availability restrictions; verify actual checkout and account terms.",
+  "sources": [
+    "https://help.fundednext.com/en/articles/17255124-stellar-2-step-challenge",
+    "https://help.fundednext.com/en/articles/9941519-daily-loss-limit-vs-maximum-loss-limit",
+    "https://help.fundednext.com/en/articles/8019672-what-is-fundednext-s-server-time",
+    "https://help.fundednext.com/en/articles/10701368-what-are-the-commission-charges-for-stellar-challenges-and-fundednext-accounts"
+  ],
+  "limitations": [
+    "The user has not selected or purchased this account; no account-specific approval is implied.",
+    "The current public article lists a smallest 6000 USD Stellar 2-Step account, not 5000 USD; offerings and eligibility must be verified at checkout.",
+    "The source's symbol-specific commission rates are in an image not independently read in this record; AUDUSD commission, spread, swap and slippage remain unverified.",
+    "Replay is not yet a full implementation of Quick Strike, news trading, account-specific rules or all internal restrictions."
+  ]
+}

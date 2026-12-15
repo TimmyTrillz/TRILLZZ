@@ -1,0 +1,14 @@
+{
+  "decision": "RESEARCH_CANONICALIZED",
+  "symbol": "EURUSD",
+  "year": 2017,
+  "rows": 24898,
+  "source_sha256": "fb1d81a91503616b80666226491d256c260634bc7dd03efd8b95124b94e3a28e",
+  "canonical_sha256": "45d8b1f3c3e12c06a90ff323da1db8f46a063a3f64ea16b0b3eee789983ffc01",
+  "first_utc": "2017-01-01T22:00:00+00:00",
+  "last_utc": "2017-12-29T21:45:00+00:00",
+  "limitations": [
+    "Bar data cannot establish intrabar execution order; missing-session completeness and broker parity remain unverified."
+  ],
+  "file": "data\\evtradelabs\\canonical\\EURUSD_2017_M15.csv"
+}

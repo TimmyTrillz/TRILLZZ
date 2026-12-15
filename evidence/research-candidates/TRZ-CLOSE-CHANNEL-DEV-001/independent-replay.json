@@ -1,0 +1,16 @@
+{
+  "decision": "REPLAY_MATCH",
+  "trade_match": true,
+  "controls_match": true,
+  "trades": 73,
+  "controls": 100,
+  "spec_sha256": "399b5943b6a7f2b44a6fae68222a83b8c990cb77b0d3d58fc4bf5a9fff5ab731",
+  "data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "ledger_sha256": "6ebfdd4a4da545bc764e696ca54e8a6b76b84325510711a6f4742b805ff3bc31",
+  "report_sha256": "69aa650ebef89609565e341e8341b23358e4be6a20663867282489ae29f63ede",
+  "replay_engine_sha256": "a23478597c797f351d8ad59ad95796529ce7d49920081b4bd6d888499b24e698",
+  "limitations": [
+    "Separate implementation on the same machine and source; controls use the same pseudorandom generator.",
+    "The source has unresolved coverage gaps and broker costs are hypothetical."
+  ]
+}

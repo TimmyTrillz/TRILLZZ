@@ -1,0 +1,10 @@
+{
+  "candidate_id": "DISC-AUTO-FX-0002-LIQ-SWEEP-REV-001",
+  "source_sha256": "0691da07831a2eb8a35935d2f3469b7eb187396ab818792fdecb9e575c6e34c1",
+  "timestamp": "2026-12-15T09:14:35.217267+00:00",
+  "decision": "BLOCKED",
+  "findings": [
+    "No machine-readable frozen parameters and execution rules; prose cannot safely drive deterministic execution."
+  ],
+  "live_trading": false
+}

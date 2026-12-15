@@ -11,6 +11,12 @@
       "verdict": "rejected_as_task_output",
       "reason": "Incomplete at the response limit and materially out of the current FX/MT5 EA scope (equity allocation and equities proposals). It supplies no empirical trading evidence.",
       "reopen_only_if": "A complete, pre-registered, FX-only mechanism is returned with required data, costs, disqualifiers and independent reproduction steps."
+    },
+    {
+      "name": "AUD/USD prior-announced Treasury-bill calendar, 12:00–16:00 London",
+      "verdict": "rejected",
+      "reason": "The frozen replay lost $12.90 and $26.75 at base costs in the two development years. At stressed fill times the 144-trade sample lost 1.05 pips per trade at observed bid/ask before fees, and stressed tick drawdown was $65.72 against a $30 cap. See 2026-11-26/go-x20-2/outputs/audusd-tbill-calendar-results.json.",
+      "reopen_only_if": "A documented material data or execution defect invalidates the frozen replay."
     }
   ]
 }

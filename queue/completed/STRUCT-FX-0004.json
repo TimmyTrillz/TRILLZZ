@@ -1,0 +1,17 @@
+{
+  "task_id": "STRUCT-FX-0004",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Return ONLY JSON with exactly adapter, direction, entry_hour_utc. adapter is one_bar_direction_v1, four_bar_breakout_v1, four_bar_mean_reversion_v1, or two_bar_reversal_v1. direction is continuation or reversal (mean reversion must be reversal). entry_hour_utc is an integer 0-23. Previously attempted triples: [('four_bar_breakout_v1', 'continuation', 8), ('one_bar_direction_v1', 'continuation', 14), ('one_bar_direction_v1', 'reversal', 9)]. Select a different triple. Rules use completed M15 bars, entry at next open, exit one bar later. Exploratory research only; do not claim profitability.",
+  "response_contract": "json",
+  "required_fields": [
+    "adapter",
+    "direction",
+    "entry_hour_utc"
+  ],
+  "max_output_tokens": 250,
+  "status": "submitted_for_review",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

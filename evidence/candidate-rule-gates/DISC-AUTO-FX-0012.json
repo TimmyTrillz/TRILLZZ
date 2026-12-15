@@ -1,0 +1,10 @@
+{
+  "candidate_id": "DISC-AUTO-FX-0012-LNO-V1",
+  "source_sha256": "8264329b042ec05ff857dad1a0c6d10e908a6296ebc4024dddba72ff5e3ef3d0",
+  "timestamp": "2026-12-15T09:14:35.228276+00:00",
+  "decision": "BLOCKED",
+  "findings": [
+    "No machine-readable frozen parameters and execution rules; prose cannot safely drive deterministic execution."
+  ],
+  "live_trading": false
+}

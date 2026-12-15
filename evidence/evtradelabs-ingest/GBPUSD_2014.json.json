@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-11-26T01:52:08.752920+00:00",
+  "decision": "EVTRADELABS_FILE_VALIDATED",
+  "symbol": "GBPUSD",
+  "rows": 24902,
+  "sha256": "d62364f27f2b482e7dcadeb8704d2141540159624ba7fc2be66ac66537a6facc",
+  "timezone": "UTC epoch seconds",
+  "schema": [
+    "ac",
+    "ah",
+    "al",
+    "ao",
+    "c",
+    "h",
+    "l",
+    "o",
+    "ts",
+    "v"
+  ],
+  "limitations": [
+    "M15 bar bid/ask OHLC, not raw tick execution",
+    "Require full multi-year coverage and independent replay before promotion"
+  ],
+  "live_trading": false
+}

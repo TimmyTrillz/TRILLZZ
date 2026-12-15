@@ -1,0 +1,16 @@
+{
+  "task_id": "STRUCT-FX-0002",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Return ONLY a JSON object with exactly direction and entry_hour_utc. direction must be continuation or reversal; entry_hour_utc must be an integer from 0 to 23. Previously attempted direction/hour pairs: [('continuation', 14)]. Select a different pair and do not claim profitability. The known executor enters on the next M15 open in the chosen direction relative to the prior bid candle and exits at the following open. This is exploratory research, not profit evidence.",
+  "response_contract": "json",
+  "required_fields": [
+    "direction",
+    "entry_hour_utc"
+  ],
+  "max_output_tokens": 250,
+  "status": "submitted_for_review",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

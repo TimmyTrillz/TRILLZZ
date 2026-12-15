@@ -1,0 +1,11 @@
+{
+  "candidate_id": "TRZ-JPY-INSIDE-FADE-2016-DEV-001",
+  "parent_candidate": "TRZ-JPY-INSIDE-FADE-DEV-001",
+  "parent_spec_sha256": "1e8b4082e7782d787d2d388a5bf7ac4ab41f8f282746b575facaec48f35fde87",
+  "symbol": "USDJPY",
+  "development_year": 2016,
+  "random_seed": 42914,
+  "random_controls": 100,
+  "evaluation_label": "Exploratory transfer after observing the 2017 result; not an untouched holdout.",
+  "rules": "Identical entry, four-bar exit and cost assumptions to the frozen parent specification. Only the development year and random seed differ."
+}

@@ -1,0 +1,10 @@
+{
+  "candidate_id": "DISC-AUTO-FX-0015-GAP-CONT-M15-V1",
+  "source_sha256": "a09b9e1dd848b70ec58db8c2b372f277204d576b589f23d917d2f4dd3832ebd9",
+  "timestamp": "2026-12-15T09:14:35.235280+00:00",
+  "decision": "BLOCKED",
+  "findings": [
+    "No machine-readable frozen parameters and execution rules; prose cannot safely drive deterministic execution."
+  ],
+  "live_trading": false
+}

@@ -1,0 +1,4537 @@
+{
+  "receipt_id": "5984467515bc41271ab1517289c211c53c0921d1b71fc8f0caaa81391fe360f6",
+  "job": {
+    "mechanism_id": "LOCAL-YEN-SAFE-HAVEN-VOLATILITY-CURVE-COMPRESSION",
+    "rationale": "Test whether the yen strengthens against USD when short-dated equity volatility rises versus three-month volatility. Calculate VIXCLS/VXVCLS on common US observation dates. When its five-observation change first reaches +0.05 from below, short USD/JPY the next weekday from 13:00 to 17:00 UTC or until a 30-pip protective stop. Each threshold crossing accounts for one scheduled trade. This tests yen demand against USD after a new acceleration in front-end volatility, whereas the earlier AUD/USD VIX backwardation test used a level threshold and a different currency exposure. Use reused 2023\u20132024 data, with 2022 volatility observations only as warm-up. The archive is latest-vintage and consumed with a next-weekday lag. No financing. Use a $14 USD round-trip commission per standard lot, risk-based sizing with the $100 entry buffer, at least 95% complete execution windows, at least ten trades per year, positive after-cost performance in each year, and a $300 marked drawdown limit.",
+    "signal_archives": {
+      "VIXCLS": {
+        "path": "C:/Users/joshp/Downloads/workspace-01a1fae7-9df0-745d-99b4-d6786a0e1f6a/trillzz_factory/engine/macro_data/VIXCLS.csv",
+        "sha256": "915501304faeea892d72de419ed235189dc1535d83ce48b38d1a2d8cec61d0bd"
+      },
+      "VXVCLS": {
+        "path": "C:/Users/joshp/Downloads/workspace-01a1fae7-9df0-745d-99b4-d6786a0e1f6a/trillzz_factory/engine/macro_data/VXVCLS.csv",
+        "sha256": "4f24671721488a583f15a6ca8c605ff06a718bb4c219ee8ef81a5cebd0bd5070"
+      }
+    },
+    "development_years": [
+      2023,
+      2024
+    ],
+    "min_trades_per_year": 10,
+    "commission_usd_per_standard_lot": 14,
+    "max_drawdown_usd": 300,
+    "stress_extra_slippage_each_fill": 1.0,
+    "spec": {
+      "candidate_id": "OFFLINE-JPY-VOL-STRESS-001",
+      "adapter": "usdjpy_volatility_curve_compression_v1",
+      "pair": "USDJPY",
+      "direction": "continuation",
+      "entry_hour_utc": 13,
+      "max_hold_bars": 16,
+      "stop_pips": 30,
+      "pip_size": 0.01,
+      "slippage_pips_each_fill": 0.8
+    }
+  },
+  "job_sha256": "bf06f597290dc2d74249294ef8a95fa39ea9a10b46c9fa2e3f680dd0ee45ba12",
+  "input_sha256": {
+    "2023": [
+      "e63677365a49837f81cb053bbe067de31a22c662a0d6c6975a06ac95e744cb8d",
+      "f5b1cbcafad26816a15ad71061c15d1501fff9307d26453b0195269d2bf4312f"
+    ],
+    "2024": [
+      "275271578b6e5d0ccb787474455d3b47f60061f5202b99aeb63339daa1d75d19",
+      "894f6eda5518e55dcf6dc157b4cb11e5f22f777205f33e6d8e591608781405f7"
+    ],
+    "signal_archives": {
+      "VIXCLS": "915501304faeea892d72de419ed235189dc1535d83ce48b38d1a2d8cec61d0bd",
+      "VXVCLS": "4f24671721488a583f15a6ca8c605ff06a718bb4c219ee8ef81a5cebd0bd5070"
+    },
+    "peer_prices": {},
+    "risk_profile_sha256": "e391dacc681d4f96e230b3b0a8d6ab64cb8abeff795c2349f82fba85d69c1e07"
+  },
+  "engine_sha256": "b99a4ee5216c3d020a2d223bd83db5d2f91061a59a0c3a17399f79e3e34bee99",
+  "runner_sha256": "f51dc844b584139de11d29e2fb81c422e2603d031bf1db79c5ac82b50b319245",
+  "first_failure": "AFTER_COST_LOSS",
+  "next_action": "Keep this stopped rule research-only. Review the annual economics and the cost-adjusted stop exits.",
+  "result": {
+    "coverage": {
+      "2023": {
+        "signals": 11,
+        "complete": 11,
+        "missing_execution_dates": []
+      },
+      "2024": {
+        "signals": 21,
+        "complete": 21,
+        "missing_execution_dates": []
+      }
+    },
+    "account_replays": {
+      "phase1_base": {
+        "trades": [
+          {
+            "entry_utc": "2023-01-04T13:00:00+00:00",
+            "exit_utc": "2023-01-04T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.213276",
+            "stop": "131.132",
+            "entry": "130.824",
+            "exit": "131.140",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.85916624",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-01-03",
+              "vix_to_vix3m": "0.9316517493897477624084621644",
+              "five_observation_ratio_change": "0.0667532827507092211734849576"
+            },
+            "exit_conversion_bid": "130.94",
+            "exit_conversion_ask": "131.133"
+          },
+          {
+            "entry_utc": "2023-02-22T13:00:00+00:00",
+            "exit_utc": "2023-02-22T16:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.942980",
+            "stop": "134.78",
+            "entry": "134.472",
+            "exit": "134.788",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "289.776724",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.57908396",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-02-21",
+              "vix_to_vix3m": "0.9781864841745081266039349872",
+              "five_observation_ratio_change": "0.0523785642837479991574170081"
+            },
+            "exit_conversion_bid": "134.712",
+            "exit_conversion_ask": "134.791"
+          },
+          {
+            "entry_utc": "2023-02-28T13:00:00+00:00",
+            "exit_utc": "2023-02-28T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "16.133240",
+            "stop": "136.987",
+            "entry": "136.679",
+            "exit": "136.111",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "279.833744",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.41691340",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-02-27",
+              "vix_to_vix3m": "0.9703566465956461324687355257",
+              "five_observation_ratio_change": "0.0507424986856782868095715386"
+            },
+            "exit_conversion_bid": "136.097",
+            "exit_conversion_ask": "136.103"
+          },
+          {
+            "entry_utc": "2023-03-13T13:00:00+00:00",
+            "exit_utc": "2023-03-13T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.097103",
+            "stop": "132.839",
+            "entry": "132.531",
+            "exit": "132.847",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "295.966984",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.72618384",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-03-10",
+              "vix_to_vix3m": "0.9767625049231981094919259551",
+              "five_observation_ratio_change": "0.0513370794977726840665005297"
+            },
+            "exit_conversion_bid": "132.535",
+            "exit_conversion_ask": "132.909"
+          },
+          {
+            "entry_utc": "2023-04-27T13:00:00+00:00",
+            "exit_utc": "2023-04-27T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-3.903433",
+            "stop": "134.203",
+            "entry": "133.895",
+            "exit": "134.007",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "285.869881",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.62236572",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-04-26",
+              "vix_to_vix3m": "0.8746518105849582172701949861",
+              "five_observation_ratio_change": "0.0524739884071360394480171639"
+            },
+            "exit_conversion_bid": "133.994",
+            "exit_conversion_ask": "133.999"
+          },
+          {
+            "entry_utc": "2023-05-25T13:00:00+00:00",
+            "exit_utc": "2023-05-25T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-6.963247",
+            "stop": "140.025",
+            "entry": "139.717",
+            "exit": "139.941",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "281.966448",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.20208080",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-05-24",
+              "vix_to_vix3m": "0.9096276112624886466848319709",
+              "five_observation_ratio_change": "0.0682311025343090955626374572"
+            },
+            "exit_conversion_bid": "139.929",
+            "exit_conversion_ask": "139.933"
+          },
+          {
+            "entry_utc": "2023-06-29T13:00:00+00:00",
+            "exit_utc": "2023-06-29T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-2.796874",
+            "stop": "145.084",
+            "entry": "144.776",
+            "exit": "144.857",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "275.003201",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.86438636",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-06-28",
+              "vix_to_vix3m": "0.8446540880503144654088050314",
+              "five_observation_ratio_change": "0.0631265569668331154976149781"
+            },
+            "exit_conversion_bid": "144.845",
+            "exit_conversion_ask": "144.849"
+          },
+          {
+            "entry_utc": "2023-08-03T13:00:00+00:00",
+            "exit_utc": "2023-08-03T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "4.463962",
+            "stop": "143.012",
+            "entry": "142.704",
+            "exit": "142.525",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "272.206327",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.99979324",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-02",
+              "vix_to_vix3m": "0.8958797327394209354120267261",
+              "five_observation_ratio_change": "0.0605409107001555775906207730"
+            },
+            "exit_conversion_bid": "142.512",
+            "exit_conversion_ask": "142.517"
+          },
+          {
+            "entry_utc": "2023-08-07T13:00:00+00:00",
+            "exit_utc": "2023-08-07T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.453016",
+            "stop": "142.312",
+            "entry": "142.004",
+            "exit": "142.320",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "276.670289",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.04643384",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-04",
+              "vix_to_vix3m": "0.9188608275120902740462117141",
+              "five_observation_ratio_change": "0.0815492697231455504281212618"
+            },
+            "exit_conversion_bid": "142.134",
+            "exit_conversion_ask": "142.362"
+          },
+          {
+            "entry_utc": "2023-08-21T13:00:00+00:00",
+            "exit_utc": "2023-08-21T15:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.199486",
+            "stop": "146.39",
+            "entry": "146.082",
+            "exit": "146.398",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "267.217273",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.78101624",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-18",
+              "vix_to_vix3m": "0.8991683991683991683991683992",
+              "five_observation_ratio_change": "0.0540658934736383483536103126"
+            },
+            "exit_conversion_bid": "146.305",
+            "exit_conversion_ask": "146.407"
+          },
+          {
+            "entry_utc": "2023-09-21T13:00:00+00:00",
+            "exit_utc": "2023-09-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "11.072794",
+            "stop": "148.259",
+            "entry": "147.951",
+            "exit": "147.522",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.017787",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.66427236",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-09-20",
+              "vix_to_vix3m": "0.9006543723973825104104699584",
+              "five_observation_ratio_change": "0.0539207040556739676969021192"
+            },
+            "exit_conversion_bid": "147.509",
+            "exit_conversion_ask": "147.514"
+          },
+          {
+            "entry_utc": "2024-01-04T13:00:00+00:00",
+            "exit_utc": "2024-01-04T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.321350",
+            "stop": "144.516",
+            "entry": "144.208",
+            "exit": "144.524",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "269.090581",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.90111760",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-01-03",
+              "vix_to_vix3m": "0.8753117206982543640897755611",
+              "five_observation_ratio_change": "0.0573016451315037343668536467"
+            },
+            "exit_conversion_bid": "144.27",
+            "exit_conversion_ask": "144.522"
+          },
+          {
+            "entry_utc": "2024-02-14T13:00:00+00:00",
+            "exit_utc": "2024-02-14T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "1.592752",
+            "stop": "150.902",
+            "entry": "150.594",
+            "exit": "150.513",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "259.769231",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.50413908",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-02-13",
+              "vix_to_vix3m": "0.9423305588585017835909631391",
+              "five_observation_ratio_change": "0.0710830605262803026036382558"
+            },
+            "exit_conversion_bid": "150.5",
+            "exit_conversion_ask": "150.505"
+          },
+          {
+            "entry_utc": "2024-02-21T13:00:00+00:00",
+            "exit_utc": "2024-02-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.305181",
+            "stop": "150.317",
+            "entry": "150.009",
+            "exit": "150.300",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "261.361983",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.53909556",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-02-20",
+              "vix_to_vix3m": "0.9396709323583180987202925046",
+              "five_observation_ratio_change": "0.0507111365701879136532854848"
+            },
+            "exit_conversion_bid": "150.287",
+            "exit_conversion_ask": "150.292"
+          },
+          {
+            "entry_utc": "2024-04-03T13:00:00+00:00",
+            "exit_utc": "2024-04-03T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "4.187712",
+            "stop": "152.148",
+            "entry": "151.840",
+            "exit": "151.660",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "253.056802",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.43058452",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-02",
+              "vix_to_vix3m": "0.9080174021131137352392790553",
+              "five_observation_ratio_change": "0.0504101199284583386202933596"
+            },
+            "exit_conversion_bid": "151.65",
+            "exit_conversion_ask": "151.652"
+          },
+          {
+            "entry_utc": "2024-04-05T13:00:00+00:00",
+            "exit_utc": "2024-04-05T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "0.917729",
+            "stop": "151.956",
+            "entry": "151.648",
+            "exit": "151.592",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "257.244514",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.44183980",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-04",
+              "vix_to_vix3m": "0.9527972027972027972027972028",
+              "five_observation_ratio_change": "0.1013648243828123908070610269"
+            },
+            "exit_conversion_bid": "151.578",
+            "exit_conversion_ask": "151.584"
+          },
+          {
+            "entry_utc": "2024-04-16T13:00:00+00:00",
+            "exit_utc": "2024-04-16T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "0.578540",
+            "stop": "154.944",
+            "entry": "154.636",
+            "exit": "154.592",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.162243",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.26985304",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-15",
+              "vix_to_vix3m": "0.9836317135549872122762148338",
+              "five_observation_ratio_change": "0.0663611821540210287013356067"
+            },
+            "exit_conversion_bid": "154.58",
+            "exit_conversion_ask": "154.584"
+          },
+          {
+            "entry_utc": "2024-04-19T13:00:00+00:00",
+            "exit_utc": "2024-04-19T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-2.267876",
+            "stop": "154.833",
+            "entry": "154.525",
+            "exit": "154.591",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.740783",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.27612288",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-18",
+              "vix_to_vix3m": "0.9646302250803858520900321543",
+              "five_observation_ratio_change": "0.0604458709263531049705658111"
+            },
+            "exit_conversion_bid": "154.578",
+            "exit_conversion_ask": "154.583"
+          },
+          {
+            "entry_utc": "2024-05-30T13:00:00+00:00",
+            "exit_utc": "2024-05-30T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-2.372427",
+            "stop": "156.946",
+            "entry": "156.638",
+            "exit": "156.709",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "256.472907",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.15829824",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-05-29",
+              "vix_to_vix3m": "0.9242718446601941747572815534",
+              "five_observation_ratio_change": "0.0740926331906601245780700839"
+            },
+            "exit_conversion_bid": "156.696",
+            "exit_conversion_ask": "156.701"
+          },
+          {
+            "entry_utc": "2024-07-19T13:00:00+00:00",
+            "exit_utc": "2024-07-19T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "5.563862",
+            "stop": "157.974",
+            "entry": "157.666",
+            "exit": "157.425",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "254.100480",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.10211952",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-18",
+              "vix_to_vix3m": "0.9619565217391304347826086957",
+              "five_observation_ratio_change": "0.0812475919504460448712249193"
+            },
+            "exit_conversion_bid": "157.411",
+            "exit_conversion_ask": "157.417"
+          },
+          {
+            "entry_utc": "2024-07-25T13:00:00+00:00",
+            "exit_utc": "2024-07-25T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.799144",
+            "stop": "153.82",
+            "entry": "153.512",
+            "exit": "153.828",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "259.664342",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.33376228",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-24",
+              "vix_to_vix3m": "0.9788388497015735214324470971",
+              "five_observation_ratio_change": "0.0618027509048667449916617899"
+            },
+            "exit_conversion_bid": "153.414",
+            "exit_conversion_ask": "154.162"
+          },
+          {
+            "entry_utc": "2024-07-31T13:00:00+00:00",
+            "exit_utc": "2024-07-31T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.964702",
+            "stop": "150.632",
+            "entry": "150.324",
+            "exit": "150.640",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "250.865198",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.52023892",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-30",
+              "vix_to_vix3m": "0.9822320932815102720710716269",
+              "five_observation_ratio_change": "0.0628067341309793538949317143"
+            },
+            "exit_conversion_bid": "150.392",
+            "exit_conversion_ask": "150.683"
+          },
+          {
+            "entry_utc": "2024-08-05T13:00:00+00:00",
+            "exit_utc": "2024-08-05T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.447951",
+            "stop": "142.55",
+            "entry": "142.242",
+            "exit": "142.558",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "241.900496",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.03052440",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-02",
+              "vix_to_vix3m": "1.002142245072836332476435304",
+              "five_observation_ratio_change": "0.0514461893883815760959248632"
+            },
+            "exit_conversion_bid": "142.215",
+            "exit_conversion_ask": "142.725"
+          },
+          {
+            "entry_utc": "2024-08-23T13:00:00+00:00",
+            "exit_utc": "2024-08-23T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.205868",
+            "stop": "146.291",
+            "entry": "145.983",
+            "exit": "146.299",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "232.452545",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.78728364",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-22",
+              "vix_to_vix3m": "0.9065082644628099173553719008",
+              "five_observation_ratio_change": "0.0547185552905504095253942722"
+            },
+            "exit_conversion_bid": "146.197",
+            "exit_conversion_ask": "146.4"
+          },
+          {
+            "entry_utc": "2024-08-27T13:00:00+00:00",
+            "exit_utc": "2024-08-27T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "5.628299",
+            "stop": "144.682",
+            "entry": "144.374",
+            "exit": "144.151",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "223.246677",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.89035280",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-26",
+              "vix_to_vix3m": "0.8849315068493150684931506849",
+              "five_observation_ratio_change": "0.0520719275428909638882615433"
+            },
+            "exit_conversion_bid": "144.135",
+            "exit_conversion_ask": "144.143"
+          },
+          {
+            "entry_utc": "2024-09-04T13:00:00+00:00",
+            "exit_utc": "2024-09-04T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "27.346783",
+            "stop": "145.372",
+            "entry": "145.064",
+            "exit": "144.059",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "228.874976",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.84587220",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-09-03",
+              "vix_to_vix3m": "0.9548387096774193548387096774",
+              "five_observation_ratio_change": "0.0699072028281042863455589925"
+            },
+            "exit_conversion_bid": "144.047",
+            "exit_conversion_ask": "144.051"
+          },
+          {
+            "entry_utc": "2024-09-09T13:00:00+00:00",
+            "exit_utc": "2024-09-09T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "8.650075",
+            "stop": "143.532",
+            "entry": "143.224",
+            "exit": "142.895",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "256.221759",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.96544172",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-09-06",
+              "vix_to_vix3m": "0.9841688654353562005277044855",
+              "five_observation_ratio_change": "0.1147244209909117560832600411"
+            },
+            "exit_conversion_bid": "142.88",
+            "exit_conversion_ask": "142.887"
+          },
+          {
+            "entry_utc": "2024-10-02T13:00:00+00:00",
+            "exit_utc": "2024-10-02T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.253021",
+            "stop": "145.669",
+            "entry": "145.361",
+            "exit": "145.677",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "264.871834",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.82685652",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-01",
+              "vix_to_vix3m": "0.9219722355193872666347534706",
+              "five_observation_ratio_change": "0.0887291386054728107603625664"
+            },
+            "exit_conversion_bid": "145.404",
+            "exit_conversion_ask": "145.687"
+          },
+          {
+            "entry_utc": "2024-10-14T13:00:00+00:00",
+            "exit_utc": "2024-10-14T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-6.242500",
+            "stop": "150.042",
+            "entry": "149.734",
+            "exit": "149.947",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "255.618813",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.55562268",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-11",
+              "vix_to_vix3m": "0.9850746268656716417910447761",
+              "five_observation_ratio_change": "0.0548082830400057822268801272"
+            },
+            "exit_conversion_bid": "149.934",
+            "exit_conversion_ask": "149.939"
+          },
+          {
+            "entry_utc": "2024-11-01T13:00:00+00:00",
+            "exit_utc": "2024-11-01T13:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.875352",
+            "stop": "152.336",
+            "entry": "152.028",
+            "exit": "152.344",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "249.376313",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.41959128",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-31",
+              "vix_to_vix3m": "1.022968197879858657243816254",
+              "five_observation_ratio_change": "0.0617591298697830904931865311"
+            },
+            "exit_conversion_bid": "152.008",
+            "exit_conversion_ask": "152.348"
+          },
+          {
+            "entry_utc": "2024-11-21T13:00:00+00:00",
+            "exit_utc": "2024-11-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-6.664027",
+            "stop": "154.74",
+            "entry": "154.432",
+            "exit": "154.668",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "240.500961",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.28138296",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-11-20",
+              "vix_to_vix3m": "0.9397590361445783132530120482",
+              "five_observation_ratio_change": "0.0905767223953354301518612305"
+            },
+            "exit_conversion_bid": "154.652",
+            "exit_conversion_ask": "154.66"
+          },
+          {
+            "entry_utc": "2024-12-19T13:00:00+00:00",
+            "exit_utc": "2024-12-19T14:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.605626",
+            "stop": "157.241",
+            "entry": "156.933",
+            "exit": "157.249",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "233.836934",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.14210148",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-12-18",
+              "vix_to_vix3m": "1.139438943894389438943894389",
+              "five_observation_ratio_change": "0.3349365742261429934462640572"
+            },
+            "exit_conversion_bid": "157.104",
+            "exit_conversion_ask": "157.318"
+          }
+        ],
+        "rejections": [],
+        "breaches": [],
+        "brake_signal_checks": {
+          "drawdown_brake": 0,
+          "finish_line_brake": 0,
+          "phase_entry_lock": 0
+        },
+        "years": {
+          "2023": {
+            "trades": 11,
+            "net_usd": "-30.899419"
+          },
+          "2024": {
+            "trades": 21,
+            "net_usd": "-43.859273"
+          }
+        },
+        "net_usd": "-74.758692",
+        "max_marked_drawdown_usd": "83.319633",
+        "max_daily_loss_usd": "10.213276",
+        "max_total_loss_usd": "81.156567",
+        "max_funded_risk_proxy_usd": null,
+        "stop_exits": 13
+      },
+      "phase1_stress": {
+        "trades": [
+          {
+            "entry_utc": "2023-01-04T13:00:00+00:00",
+            "exit_utc": "2023-01-04T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.854792",
+            "stop": "131.132",
+            "entry": "130.814",
+            "exit": "131.151",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.85916624",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-01-03",
+              "vix_to_vix3m": "0.9316517493897477624084621644",
+              "five_observation_ratio_change": "0.0667532827507092211734849576"
+            },
+            "exit_conversion_bid": "130.94",
+            "exit_conversion_ask": "131.133"
+          },
+          {
+            "entry_utc": "2023-02-22T13:00:00+00:00",
+            "exit_utc": "2023-02-22T16:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.863462",
+            "stop": "134.78",
+            "entry": "134.462",
+            "exit": "134.809",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "289.135208",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.57908396",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-02-21",
+              "vix_to_vix3m": "0.9781864841745081266039349872",
+              "five_observation_ratio_change": "0.0523785642837479991574170081"
+            },
+            "exit_conversion_bid": "134.712",
+            "exit_conversion_ask": "134.791"
+          },
+          {
+            "entry_utc": "2023-02-28T13:00:00+00:00",
+            "exit_utc": "2023-02-28T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "15.545450",
+            "stop": "136.987",
+            "entry": "136.669",
+            "exit": "136.121",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "278.271746",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.41691340",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-02-27",
+              "vix_to_vix3m": "0.9703566465956461324687355257",
+              "five_observation_ratio_change": "0.0507424986856782868095715386"
+            },
+            "exit_conversion_bid": "136.097",
+            "exit_conversion_ask": "136.103"
+          },
+          {
+            "entry_utc": "2023-03-13T13:00:00+00:00",
+            "exit_utc": "2023-03-13T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-12.813367",
+            "stop": "132.839",
+            "entry": "132.521",
+            "exit": "132.927",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "293.817196",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.72618384",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-03-10",
+              "vix_to_vix3m": "0.9767625049231981094919259551",
+              "five_observation_ratio_change": "0.0513370794977726840665005297"
+            },
+            "exit_conversion_bid": "132.535",
+            "exit_conversion_ask": "132.909"
+          },
+          {
+            "entry_utc": "2023-04-27T13:00:00+00:00",
+            "exit_utc": "2023-04-27T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-4.500475",
+            "stop": "134.203",
+            "entry": "133.885",
+            "exit": "134.017",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "281.003829",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.62236572",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-04-26",
+              "vix_to_vix3m": "0.8746518105849582172701949861",
+              "five_observation_ratio_change": "0.0524739884071360394480171639"
+            },
+            "exit_conversion_bid": "133.994",
+            "exit_conversion_ask": "133.999"
+          },
+          {
+            "entry_utc": "2023-05-25T13:00:00+00:00",
+            "exit_utc": "2023-05-25T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-7.534966",
+            "stop": "140.025",
+            "entry": "139.707",
+            "exit": "139.951",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "276.503354",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.20208080",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-05-24",
+              "vix_to_vix3m": "0.9096276112624886466848319709",
+              "five_observation_ratio_change": "0.0682311025343090955626374572"
+            },
+            "exit_conversion_bid": "139.929",
+            "exit_conversion_ask": "139.933"
+          },
+          {
+            "entry_utc": "2023-06-29T13:00:00+00:00",
+            "exit_utc": "2023-06-29T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-3.349188",
+            "stop": "145.084",
+            "entry": "144.766",
+            "exit": "144.867",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "268.968388",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.86438636",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-06-28",
+              "vix_to_vix3m": "0.8446540880503144654088050314",
+              "five_observation_ratio_change": "0.0631265569668331154976149781"
+            },
+            "exit_conversion_bid": "144.845",
+            "exit_conversion_ask": "144.849"
+          },
+          {
+            "entry_utc": "2023-08-03T13:00:00+00:00",
+            "exit_utc": "2023-08-03T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "3.902626",
+            "stop": "143.012",
+            "entry": "142.694",
+            "exit": "142.535",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "265.619200",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.99979324",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-02",
+              "vix_to_vix3m": "0.8958797327394209354120267261",
+              "five_observation_ratio_change": "0.0605409107001555775906207730"
+            },
+            "exit_conversion_bid": "142.512",
+            "exit_conversion_ask": "142.517"
+          },
+          {
+            "entry_utc": "2023-08-07T13:00:00+00:00",
+            "exit_utc": "2023-08-07T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-11.422988",
+            "stop": "142.312",
+            "entry": "141.994",
+            "exit": "142.380",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "269.521826",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.04643384",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-04",
+              "vix_to_vix3m": "0.9188608275120902740462117141",
+              "five_observation_ratio_change": "0.0815492697231455504281212618"
+            },
+            "exit_conversion_bid": "142.134",
+            "exit_conversion_ask": "142.362"
+          },
+          {
+            "entry_utc": "2023-08-21T13:00:00+00:00",
+            "exit_utc": "2023-08-21T15:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.211071",
+            "stop": "146.39",
+            "entry": "146.072",
+            "exit": "146.425",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.098838",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.78101624",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-18",
+              "vix_to_vix3m": "0.8991683991683991683991683992",
+              "five_observation_ratio_change": "0.0540658934736383483536103126"
+            },
+            "exit_conversion_bid": "146.305",
+            "exit_conversion_ask": "146.407"
+          },
+          {
+            "entry_utc": "2023-09-21T13:00:00+00:00",
+            "exit_utc": "2023-09-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "10.530473",
+            "stop": "148.259",
+            "entry": "147.941",
+            "exit": "147.532",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "247.887767",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.66427236",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-09-20",
+              "vix_to_vix3m": "0.9006543723973825104104699584",
+              "five_observation_ratio_change": "0.0539207040556739676969021192"
+            },
+            "exit_conversion_bid": "147.509",
+            "exit_conversion_ask": "147.514"
+          },
+          {
+            "entry_utc": "2024-01-04T13:00:00+00:00",
+            "exit_utc": "2024-01-04T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.042221",
+            "stop": "144.516",
+            "entry": "144.198",
+            "exit": "144.540",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.418240",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.90111760",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-01-03",
+              "vix_to_vix3m": "0.8753117206982543640897755611",
+              "five_observation_ratio_change": "0.0573016451315037343668536467"
+            },
+            "exit_conversion_bid": "144.27",
+            "exit_conversion_ask": "144.522"
+          },
+          {
+            "entry_utc": "2024-02-14T13:00:00+00:00",
+            "exit_utc": "2024-02-14T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "1.061209",
+            "stop": "150.902",
+            "entry": "150.584",
+            "exit": "150.523",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "248.376019",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.50413908",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-02-13",
+              "vix_to_vix3m": "0.9423305588585017835909631391",
+              "five_observation_ratio_change": "0.0710830605262803026036382558"
+            },
+            "exit_conversion_bid": "150.5",
+            "exit_conversion_ask": "150.505"
+          },
+          {
+            "entry_utc": "2024-02-21T13:00:00+00:00",
+            "exit_utc": "2024-02-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.837496",
+            "stop": "150.317",
+            "entry": "149.999",
+            "exit": "150.310",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "249.437228",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.53909556",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-02-20",
+              "vix_to_vix3m": "0.9396709323583180987202925046",
+              "five_observation_ratio_change": "0.0507111365701879136532854848"
+            },
+            "exit_conversion_bid": "150.287",
+            "exit_conversion_ask": "150.292"
+          },
+          {
+            "entry_utc": "2024-04-03T13:00:00+00:00",
+            "exit_utc": "2024-04-03T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "3.660188",
+            "stop": "152.148",
+            "entry": "151.830",
+            "exit": "151.670",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "240.599732",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.43058452",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-02",
+              "vix_to_vix3m": "0.9080174021131137352392790553",
+              "five_observation_ratio_change": "0.0504101199284583386202933596"
+            },
+            "exit_conversion_bid": "151.65",
+            "exit_conversion_ask": "151.652"
+          },
+          {
+            "entry_utc": "2024-04-05T13:00:00+00:00",
+            "exit_utc": "2024-04-05T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "0.389968",
+            "stop": "151.956",
+            "entry": "151.638",
+            "exit": "151.602",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.259920",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.44183980",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-04",
+              "vix_to_vix3m": "0.9527972027972027972027972028",
+              "five_observation_ratio_change": "0.1013648243828123908070610269"
+            },
+            "exit_conversion_bid": "151.578",
+            "exit_conversion_ask": "151.584"
+          },
+          {
+            "entry_utc": "2024-04-16T13:00:00+00:00",
+            "exit_utc": "2024-04-16T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "0.061022",
+            "stop": "154.944",
+            "entry": "154.626",
+            "exit": "154.602",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.649888",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.26985304",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-15",
+              "vix_to_vix3m": "0.9836317135549872122762148338",
+              "five_observation_ratio_change": "0.0663611821540210287013356067"
+            },
+            "exit_conversion_bid": "154.58",
+            "exit_conversion_ask": "154.584"
+          },
+          {
+            "entry_utc": "2024-04-19T13:00:00+00:00",
+            "exit_utc": "2024-04-19T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-2.785414",
+            "stop": "154.833",
+            "entry": "154.515",
+            "exit": "154.601",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.710910",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.27612288",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-18",
+              "vix_to_vix3m": "0.9646302250803858520900321543",
+              "five_observation_ratio_change": "0.0604458709263531049705658111"
+            },
+            "exit_conversion_bid": "154.578",
+            "exit_conversion_ask": "154.583"
+          },
+          {
+            "entry_utc": "2024-05-30T13:00:00+00:00",
+            "exit_utc": "2024-05-30T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-2.882969",
+            "stop": "156.946",
+            "entry": "156.628",
+            "exit": "156.719",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "241.925496",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.15829824",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-05-29",
+              "vix_to_vix3m": "0.9242718446601941747572815534",
+              "five_observation_ratio_change": "0.0740926331906601245780700839"
+            },
+            "exit_conversion_bid": "156.696",
+            "exit_conversion_ask": "156.701"
+          },
+          {
+            "entry_utc": "2024-07-19T13:00:00+00:00",
+            "exit_utc": "2024-07-19T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "5.055658",
+            "stop": "157.974",
+            "entry": "157.656",
+            "exit": "157.435",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "239.042527",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.10211952",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-18",
+              "vix_to_vix3m": "0.9619565217391304347826086957",
+              "five_observation_ratio_change": "0.0812475919504460448712249193"
+            },
+            "exit_conversion_bid": "157.411",
+            "exit_conversion_ask": "157.417"
+          },
+          {
+            "entry_utc": "2024-07-25T13:00:00+00:00",
+            "exit_utc": "2024-07-25T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-18.237657",
+            "stop": "153.82",
+            "entry": "153.502",
+            "exit": "154.180",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.098185",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.33376228",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-24",
+              "vix_to_vix3m": "0.9788388497015735214324470971",
+              "five_observation_ratio_change": "0.0618027509048667449916617899"
+            },
+            "exit_conversion_bid": "153.414",
+            "exit_conversion_ask": "154.162"
+          },
+          {
+            "entry_utc": "2024-07-31T13:00:00+00:00",
+            "exit_utc": "2024-07-31T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.853101",
+            "stop": "150.632",
+            "entry": "150.314",
+            "exit": "150.701",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "225.860528",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.52023892",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-30",
+              "vix_to_vix3m": "0.9822320932815102720710716269",
+              "five_observation_ratio_change": "0.0628067341309793538949317143"
+            },
+            "exit_conversion_bid": "150.392",
+            "exit_conversion_ask": "150.683"
+          },
+          {
+            "entry_utc": "2024-08-05T13:00:00+00:00",
+            "exit_utc": "2024-08-05T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-14.932605",
+            "stop": "142.55",
+            "entry": "142.232",
+            "exit": "142.743",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "215.007427",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.03052440",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-02",
+              "vix_to_vix3m": "1.002142245072836332476435304",
+              "five_observation_ratio_change": "0.0514461893883815760959248632"
+            },
+            "exit_conversion_bid": "142.215",
+            "exit_conversion_ask": "142.725"
+          },
+          {
+            "entry_utc": "2024-08-23T13:00:00+00:00",
+            "exit_utc": "2024-08-23T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-12.735352",
+            "stop": "146.291",
+            "entry": "145.973",
+            "exit": "146.418",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "200.074822",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.78728364",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-22",
+              "vix_to_vix3m": "0.9065082644628099173553719008",
+              "five_observation_ratio_change": "0.0547185552905504095253942722"
+            },
+            "exit_conversion_bid": "146.197",
+            "exit_conversion_ask": "146.4"
+          },
+          {
+            "entry_utc": "2024-08-27T13:00:00+00:00",
+            "exit_utc": "2024-08-27T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "5.073295",
+            "stop": "144.682",
+            "entry": "144.364",
+            "exit": "144.161",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "187.339470",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.89035280",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-26",
+              "vix_to_vix3m": "0.8849315068493150684931506849",
+              "five_observation_ratio_change": "0.0520719275428909638882615433"
+            },
+            "exit_conversion_bid": "144.135",
+            "exit_conversion_ask": "144.143"
+          },
+          {
+            "entry_utc": "2024-09-04T13:00:00+00:00",
+            "exit_utc": "2024-09-04T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "26.791424",
+            "stop": "145.372",
+            "entry": "145.054",
+            "exit": "144.069",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "192.412765",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.84587220",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-09-03",
+              "vix_to_vix3m": "0.9548387096774193548387096774",
+              "five_observation_ratio_change": "0.0699072028281042863455589925"
+            },
+            "exit_conversion_bid": "144.047",
+            "exit_conversion_ask": "144.051"
+          },
+          {
+            "entry_utc": "2024-09-09T13:00:00+00:00",
+            "exit_utc": "2024-09-09T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "8.090192",
+            "stop": "143.532",
+            "entry": "143.214",
+            "exit": "142.905",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "219.204189",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.96544172",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-09-06",
+              "vix_to_vix3m": "0.9841688654353562005277044855",
+              "five_observation_ratio_change": "0.1147244209909117560832600411"
+            },
+            "exit_conversion_bid": "142.88",
+            "exit_conversion_ask": "142.887"
+          },
+          {
+            "entry_utc": "2024-10-02T13:00:00+00:00",
+            "exit_utc": "2024-10-02T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.298384",
+            "stop": "145.669",
+            "entry": "145.351",
+            "exit": "145.705",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "227.294381",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.82685652",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-01",
+              "vix_to_vix3m": "0.9219722355193872666347534706",
+              "five_observation_ratio_change": "0.0887291386054728107603625664"
+            },
+            "exit_conversion_bid": "145.404",
+            "exit_conversion_ask": "145.687"
+          },
+          {
+            "entry_utc": "2024-10-14T13:00:00+00:00",
+            "exit_utc": "2024-10-14T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-6.776068",
+            "stop": "150.042",
+            "entry": "149.724",
+            "exit": "149.957",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "216.995997",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.55562268",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-11",
+              "vix_to_vix3m": "0.9850746268656716417910447761",
+              "five_observation_ratio_change": "0.0548082830400057822268801272"
+            },
+            "exit_conversion_bid": "149.934",
+            "exit_conversion_ask": "149.939"
+          },
+          {
+            "entry_utc": "2024-11-01T13:00:00+00:00",
+            "exit_utc": "2024-11-01T13:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.717413",
+            "stop": "152.336",
+            "entry": "152.018",
+            "exit": "152.366",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "210.219929",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.41959128",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-31",
+              "vix_to_vix3m": "1.022968197879858657243816254",
+              "five_observation_ratio_change": "0.0617591298697830904931865311"
+            },
+            "exit_conversion_bid": "152.008",
+            "exit_conversion_ask": "152.348"
+          },
+          {
+            "entry_utc": "2024-11-21T13:00:00+00:00",
+            "exit_utc": "2024-11-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-7.181318",
+            "stop": "154.74",
+            "entry": "154.422",
+            "exit": "154.678",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "200.502516",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.28138296",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-11-20",
+              "vix_to_vix3m": "0.9397590361445783132530120482",
+              "five_observation_ratio_change": "0.0905767223953354301518612305"
+            },
+            "exit_conversion_bid": "154.652",
+            "exit_conversion_ask": "154.66"
+          },
+          {
+            "entry_utc": "2024-12-19T13:00:00+00:00",
+            "exit_utc": "2024-12-19T14:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-11.075327",
+            "stop": "157.241",
+            "entry": "156.923",
+            "exit": "157.336",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "193.321198",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.14210148",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-12-18",
+              "vix_to_vix3m": "1.139438943894389438943894389",
+              "five_observation_ratio_change": "0.3349365742261429934462640572"
+            },
+            "exit_conversion_bid": "157.104",
+            "exit_conversion_ask": "157.318"
+          }
+        ],
+        "rejections": [],
+        "breaches": [],
+        "brake_signal_checks": {
+          "drawdown_brake": 0,
+          "finish_line_brake": 0,
+          "phase_entry_lock": 0
+        },
+        "years": {
+          "2023": {
+            "trades": 11,
+            "net_usd": "-41.571760"
+          },
+          "2024": {
+            "trades": 21,
+            "net_usd": "-76.172369"
+          }
+        },
+        "net_usd": "-117.744129",
+        "max_marked_drawdown_usd": "119.601232",
+        "max_daily_loss_usd": "18.237657",
+        "max_total_loss_usd": "117.744129",
+        "max_funded_risk_proxy_usd": null,
+        "stop_exits": 13
+      },
+      "funded_base": {
+        "trades": [
+          {
+            "entry_utc": "2023-01-04T13:00:00+00:00",
+            "exit_utc": "2023-01-04T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.213276",
+            "stop": "131.132",
+            "entry": "130.824",
+            "exit": "131.140",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.85916624",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-01-03",
+              "vix_to_vix3m": "0.9316517493897477624084621644",
+              "five_observation_ratio_change": "0.0667532827507092211734849576"
+            },
+            "exit_conversion_bid": "130.94",
+            "exit_conversion_ask": "131.133"
+          },
+          {
+            "entry_utc": "2023-02-22T13:00:00+00:00",
+            "exit_utc": "2023-02-22T16:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.942980",
+            "stop": "134.78",
+            "entry": "134.472",
+            "exit": "134.788",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "289.776724",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.57908396",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-02-21",
+              "vix_to_vix3m": "0.9781864841745081266039349872",
+              "five_observation_ratio_change": "0.0523785642837479991574170081"
+            },
+            "exit_conversion_bid": "134.712",
+            "exit_conversion_ask": "134.791"
+          },
+          {
+            "entry_utc": "2023-02-28T13:00:00+00:00",
+            "exit_utc": "2023-02-28T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "16.133240",
+            "stop": "136.987",
+            "entry": "136.679",
+            "exit": "136.111",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "279.833744",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.41691340",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-02-27",
+              "vix_to_vix3m": "0.9703566465956461324687355257",
+              "five_observation_ratio_change": "0.0507424986856782868095715386"
+            },
+            "exit_conversion_bid": "136.097",
+            "exit_conversion_ask": "136.103"
+          },
+          {
+            "entry_utc": "2023-03-13T13:00:00+00:00",
+            "exit_utc": "2023-03-13T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.097103",
+            "stop": "132.839",
+            "entry": "132.531",
+            "exit": "132.847",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "295.966984",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.72618384",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-03-10",
+              "vix_to_vix3m": "0.9767625049231981094919259551",
+              "five_observation_ratio_change": "0.0513370794977726840665005297"
+            },
+            "exit_conversion_bid": "132.535",
+            "exit_conversion_ask": "132.909"
+          },
+          {
+            "entry_utc": "2023-04-27T13:00:00+00:00",
+            "exit_utc": "2023-04-27T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-3.903433",
+            "stop": "134.203",
+            "entry": "133.895",
+            "exit": "134.007",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "285.869881",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.62236572",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-04-26",
+              "vix_to_vix3m": "0.8746518105849582172701949861",
+              "five_observation_ratio_change": "0.0524739884071360394480171639"
+            },
+            "exit_conversion_bid": "133.994",
+            "exit_conversion_ask": "133.999"
+          },
+          {
+            "entry_utc": "2023-05-25T13:00:00+00:00",
+            "exit_utc": "2023-05-25T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-6.963247",
+            "stop": "140.025",
+            "entry": "139.717",
+            "exit": "139.941",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "281.966448",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.20208080",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-05-24",
+              "vix_to_vix3m": "0.9096276112624886466848319709",
+              "five_observation_ratio_change": "0.0682311025343090955626374572"
+            },
+            "exit_conversion_bid": "139.929",
+            "exit_conversion_ask": "139.933"
+          },
+          {
+            "entry_utc": "2023-06-29T13:00:00+00:00",
+            "exit_utc": "2023-06-29T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-2.796874",
+            "stop": "145.084",
+            "entry": "144.776",
+            "exit": "144.857",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "275.003201",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.86438636",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-06-28",
+              "vix_to_vix3m": "0.8446540880503144654088050314",
+              "five_observation_ratio_change": "0.0631265569668331154976149781"
+            },
+            "exit_conversion_bid": "144.845",
+            "exit_conversion_ask": "144.849"
+          },
+          {
+            "entry_utc": "2023-08-03T13:00:00+00:00",
+            "exit_utc": "2023-08-03T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "4.463962",
+            "stop": "143.012",
+            "entry": "142.704",
+            "exit": "142.525",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "272.206327",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.99979324",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-02",
+              "vix_to_vix3m": "0.8958797327394209354120267261",
+              "five_observation_ratio_change": "0.0605409107001555775906207730"
+            },
+            "exit_conversion_bid": "142.512",
+            "exit_conversion_ask": "142.517"
+          },
+          {
+            "entry_utc": "2023-08-07T13:00:00+00:00",
+            "exit_utc": "2023-08-07T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.453016",
+            "stop": "142.312",
+            "entry": "142.004",
+            "exit": "142.320",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "276.670289",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.04643384",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-04",
+              "vix_to_vix3m": "0.9188608275120902740462117141",
+              "five_observation_ratio_change": "0.0815492697231455504281212618"
+            },
+            "exit_conversion_bid": "142.134",
+            "exit_conversion_ask": "142.362"
+          },
+          {
+            "entry_utc": "2023-08-21T13:00:00+00:00",
+            "exit_utc": "2023-08-21T15:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.199486",
+            "stop": "146.39",
+            "entry": "146.082",
+            "exit": "146.398",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "267.217273",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.78101624",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-18",
+              "vix_to_vix3m": "0.8991683991683991683991683992",
+              "five_observation_ratio_change": "0.0540658934736383483536103126"
+            },
+            "exit_conversion_bid": "146.305",
+            "exit_conversion_ask": "146.407"
+          },
+          {
+            "entry_utc": "2023-09-21T13:00:00+00:00",
+            "exit_utc": "2023-09-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "11.072794",
+            "stop": "148.259",
+            "entry": "147.951",
+            "exit": "147.522",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.017787",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.66427236",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-09-20",
+              "vix_to_vix3m": "0.9006543723973825104104699584",
+              "five_observation_ratio_change": "0.0539207040556739676969021192"
+            },
+            "exit_conversion_bid": "147.509",
+            "exit_conversion_ask": "147.514"
+          },
+          {
+            "entry_utc": "2024-01-04T13:00:00+00:00",
+            "exit_utc": "2024-01-04T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.321350",
+            "stop": "144.516",
+            "entry": "144.208",
+            "exit": "144.524",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "269.090581",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.90111760",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-01-03",
+              "vix_to_vix3m": "0.8753117206982543640897755611",
+              "five_observation_ratio_change": "0.0573016451315037343668536467"
+            },
+            "exit_conversion_bid": "144.27",
+            "exit_conversion_ask": "144.522"
+          },
+          {
+            "entry_utc": "2024-02-14T13:00:00+00:00",
+            "exit_utc": "2024-02-14T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "1.592752",
+            "stop": "150.902",
+            "entry": "150.594",
+            "exit": "150.513",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "259.769231",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.50413908",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-02-13",
+              "vix_to_vix3m": "0.9423305588585017835909631391",
+              "five_observation_ratio_change": "0.0710830605262803026036382558"
+            },
+            "exit_conversion_bid": "150.5",
+            "exit_conversion_ask": "150.505"
+          },
+          {
+            "entry_utc": "2024-02-21T13:00:00+00:00",
+            "exit_utc": "2024-02-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.305181",
+            "stop": "150.317",
+            "entry": "150.009",
+            "exit": "150.300",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "261.361983",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.53909556",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-02-20",
+              "vix_to_vix3m": "0.9396709323583180987202925046",
+              "five_observation_ratio_change": "0.0507111365701879136532854848"
+            },
+            "exit_conversion_bid": "150.287",
+            "exit_conversion_ask": "150.292"
+          },
+          {
+            "entry_utc": "2024-04-03T13:00:00+00:00",
+            "exit_utc": "2024-04-03T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "4.187712",
+            "stop": "152.148",
+            "entry": "151.840",
+            "exit": "151.660",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "253.056802",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.43058452",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-02",
+              "vix_to_vix3m": "0.9080174021131137352392790553",
+              "five_observation_ratio_change": "0.0504101199284583386202933596"
+            },
+            "exit_conversion_bid": "151.65",
+            "exit_conversion_ask": "151.652"
+          },
+          {
+            "entry_utc": "2024-04-05T13:00:00+00:00",
+            "exit_utc": "2024-04-05T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "0.917729",
+            "stop": "151.956",
+            "entry": "151.648",
+            "exit": "151.592",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "257.244514",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.44183980",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-04",
+              "vix_to_vix3m": "0.9527972027972027972027972028",
+              "five_observation_ratio_change": "0.1013648243828123908070610269"
+            },
+            "exit_conversion_bid": "151.578",
+            "exit_conversion_ask": "151.584"
+          },
+          {
+            "entry_utc": "2024-04-16T13:00:00+00:00",
+            "exit_utc": "2024-04-16T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "0.578540",
+            "stop": "154.944",
+            "entry": "154.636",
+            "exit": "154.592",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.162243",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.26985304",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-15",
+              "vix_to_vix3m": "0.9836317135549872122762148338",
+              "five_observation_ratio_change": "0.0663611821540210287013356067"
+            },
+            "exit_conversion_bid": "154.58",
+            "exit_conversion_ask": "154.584"
+          },
+          {
+            "entry_utc": "2024-04-19T13:00:00+00:00",
+            "exit_utc": "2024-04-19T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-2.267876",
+            "stop": "154.833",
+            "entry": "154.525",
+            "exit": "154.591",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.740783",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.27612288",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-18",
+              "vix_to_vix3m": "0.9646302250803858520900321543",
+              "five_observation_ratio_change": "0.0604458709263531049705658111"
+            },
+            "exit_conversion_bid": "154.578",
+            "exit_conversion_ask": "154.583"
+          },
+          {
+            "entry_utc": "2024-05-30T13:00:00+00:00",
+            "exit_utc": "2024-05-30T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-2.372427",
+            "stop": "156.946",
+            "entry": "156.638",
+            "exit": "156.709",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "256.472907",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.15829824",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-05-29",
+              "vix_to_vix3m": "0.9242718446601941747572815534",
+              "five_observation_ratio_change": "0.0740926331906601245780700839"
+            },
+            "exit_conversion_bid": "156.696",
+            "exit_conversion_ask": "156.701"
+          },
+          {
+            "entry_utc": "2024-07-19T13:00:00+00:00",
+            "exit_utc": "2024-07-19T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "5.563862",
+            "stop": "157.974",
+            "entry": "157.666",
+            "exit": "157.425",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "254.100480",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.10211952",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-18",
+              "vix_to_vix3m": "0.9619565217391304347826086957",
+              "five_observation_ratio_change": "0.0812475919504460448712249193"
+            },
+            "exit_conversion_bid": "157.411",
+            "exit_conversion_ask": "157.417"
+          },
+          {
+            "entry_utc": "2024-07-25T13:00:00+00:00",
+            "exit_utc": "2024-07-25T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.799144",
+            "stop": "153.82",
+            "entry": "153.512",
+            "exit": "153.828",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "259.664342",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.33376228",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-24",
+              "vix_to_vix3m": "0.9788388497015735214324470971",
+              "five_observation_ratio_change": "0.0618027509048667449916617899"
+            },
+            "exit_conversion_bid": "153.414",
+            "exit_conversion_ask": "154.162"
+          },
+          {
+            "entry_utc": "2024-07-31T13:00:00+00:00",
+            "exit_utc": "2024-07-31T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.964702",
+            "stop": "150.632",
+            "entry": "150.324",
+            "exit": "150.640",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "250.865198",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.52023892",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-30",
+              "vix_to_vix3m": "0.9822320932815102720710716269",
+              "five_observation_ratio_change": "0.0628067341309793538949317143"
+            },
+            "exit_conversion_bid": "150.392",
+            "exit_conversion_ask": "150.683"
+          },
+          {
+            "entry_utc": "2024-08-05T13:00:00+00:00",
+            "exit_utc": "2024-08-05T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.447951",
+            "stop": "142.55",
+            "entry": "142.242",
+            "exit": "142.558",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "241.900496",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.03052440",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-02",
+              "vix_to_vix3m": "1.002142245072836332476435304",
+              "five_observation_ratio_change": "0.0514461893883815760959248632"
+            },
+            "exit_conversion_bid": "142.215",
+            "exit_conversion_ask": "142.725"
+          },
+          {
+            "entry_utc": "2024-08-23T13:00:00+00:00",
+            "exit_utc": "2024-08-23T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.205868",
+            "stop": "146.291",
+            "entry": "145.983",
+            "exit": "146.299",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "232.452545",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.78728364",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-22",
+              "vix_to_vix3m": "0.9065082644628099173553719008",
+              "five_observation_ratio_change": "0.0547185552905504095253942722"
+            },
+            "exit_conversion_bid": "146.197",
+            "exit_conversion_ask": "146.4"
+          },
+          {
+            "entry_utc": "2024-08-27T13:00:00+00:00",
+            "exit_utc": "2024-08-27T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "5.628299",
+            "stop": "144.682",
+            "entry": "144.374",
+            "exit": "144.151",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "223.246677",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.89035280",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-26",
+              "vix_to_vix3m": "0.8849315068493150684931506849",
+              "five_observation_ratio_change": "0.0520719275428909638882615433"
+            },
+            "exit_conversion_bid": "144.135",
+            "exit_conversion_ask": "144.143"
+          },
+          {
+            "entry_utc": "2024-09-04T13:00:00+00:00",
+            "exit_utc": "2024-09-04T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "27.346783",
+            "stop": "145.372",
+            "entry": "145.064",
+            "exit": "144.059",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "228.874976",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.84587220",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-09-03",
+              "vix_to_vix3m": "0.9548387096774193548387096774",
+              "five_observation_ratio_change": "0.0699072028281042863455589925"
+            },
+            "exit_conversion_bid": "144.047",
+            "exit_conversion_ask": "144.051"
+          },
+          {
+            "entry_utc": "2024-09-09T13:00:00+00:00",
+            "exit_utc": "2024-09-09T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "8.650075",
+            "stop": "143.532",
+            "entry": "143.224",
+            "exit": "142.895",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "256.221759",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.96544172",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-09-06",
+              "vix_to_vix3m": "0.9841688654353562005277044855",
+              "five_observation_ratio_change": "0.1147244209909117560832600411"
+            },
+            "exit_conversion_bid": "142.88",
+            "exit_conversion_ask": "142.887"
+          },
+          {
+            "entry_utc": "2024-10-02T13:00:00+00:00",
+            "exit_utc": "2024-10-02T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.253021",
+            "stop": "145.669",
+            "entry": "145.361",
+            "exit": "145.677",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "264.871834",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.82685652",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-01",
+              "vix_to_vix3m": "0.9219722355193872666347534706",
+              "five_observation_ratio_change": "0.0887291386054728107603625664"
+            },
+            "exit_conversion_bid": "145.404",
+            "exit_conversion_ask": "145.687"
+          },
+          {
+            "entry_utc": "2024-10-14T13:00:00+00:00",
+            "exit_utc": "2024-10-14T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-6.242500",
+            "stop": "150.042",
+            "entry": "149.734",
+            "exit": "149.947",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "255.618813",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.55562268",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-11",
+              "vix_to_vix3m": "0.9850746268656716417910447761",
+              "five_observation_ratio_change": "0.0548082830400057822268801272"
+            },
+            "exit_conversion_bid": "149.934",
+            "exit_conversion_ask": "149.939"
+          },
+          {
+            "entry_utc": "2024-11-01T13:00:00+00:00",
+            "exit_utc": "2024-11-01T13:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.875352",
+            "stop": "152.336",
+            "entry": "152.028",
+            "exit": "152.344",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "249.376313",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.41959128",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-31",
+              "vix_to_vix3m": "1.022968197879858657243816254",
+              "five_observation_ratio_change": "0.0617591298697830904931865311"
+            },
+            "exit_conversion_bid": "152.008",
+            "exit_conversion_ask": "152.348"
+          },
+          {
+            "entry_utc": "2024-11-21T13:00:00+00:00",
+            "exit_utc": "2024-11-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-6.664027",
+            "stop": "154.74",
+            "entry": "154.432",
+            "exit": "154.668",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "240.500961",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.28138296",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-11-20",
+              "vix_to_vix3m": "0.9397590361445783132530120482",
+              "five_observation_ratio_change": "0.0905767223953354301518612305"
+            },
+            "exit_conversion_bid": "154.652",
+            "exit_conversion_ask": "154.66"
+          },
+          {
+            "entry_utc": "2024-12-19T13:00:00+00:00",
+            "exit_utc": "2024-12-19T14:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.605626",
+            "stop": "157.241",
+            "entry": "156.933",
+            "exit": "157.249",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "233.836934",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.14210148",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-12-18",
+              "vix_to_vix3m": "1.139438943894389438943894389",
+              "five_observation_ratio_change": "0.3349365742261429934462640572"
+            },
+            "exit_conversion_bid": "157.104",
+            "exit_conversion_ask": "157.318"
+          }
+        ],
+        "rejections": [],
+        "breaches": [],
+        "brake_signal_checks": {
+          "drawdown_brake": 0,
+          "finish_line_brake": 0,
+          "phase_entry_lock": 0
+        },
+        "years": {
+          "2023": {
+            "trades": 11,
+            "net_usd": "-30.899419"
+          },
+          "2024": {
+            "trades": 21,
+            "net_usd": "-43.859273"
+          }
+        },
+        "net_usd": "-74.758692",
+        "max_marked_drawdown_usd": "83.319633",
+        "max_daily_loss_usd": "10.213276",
+        "max_total_loss_usd": "81.156567",
+        "max_funded_risk_proxy_usd": "9.434757",
+        "stop_exits": 13
+      },
+      "funded_stress": {
+        "trades": [
+          {
+            "entry_utc": "2023-01-04T13:00:00+00:00",
+            "exit_utc": "2023-01-04T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.854792",
+            "stop": "131.132",
+            "entry": "130.814",
+            "exit": "131.151",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.85916624",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-01-03",
+              "vix_to_vix3m": "0.9316517493897477624084621644",
+              "five_observation_ratio_change": "0.0667532827507092211734849576"
+            },
+            "exit_conversion_bid": "130.94",
+            "exit_conversion_ask": "131.133"
+          },
+          {
+            "entry_utc": "2023-02-22T13:00:00+00:00",
+            "exit_utc": "2023-02-22T16:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.863462",
+            "stop": "134.78",
+            "entry": "134.462",
+            "exit": "134.809",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "289.135208",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.57908396",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-02-21",
+              "vix_to_vix3m": "0.9781864841745081266039349872",
+              "five_observation_ratio_change": "0.0523785642837479991574170081"
+            },
+            "exit_conversion_bid": "134.712",
+            "exit_conversion_ask": "134.791"
+          },
+          {
+            "entry_utc": "2023-02-28T13:00:00+00:00",
+            "exit_utc": "2023-02-28T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "15.545450",
+            "stop": "136.987",
+            "entry": "136.669",
+            "exit": "136.121",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "278.271746",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.41691340",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-02-27",
+              "vix_to_vix3m": "0.9703566465956461324687355257",
+              "five_observation_ratio_change": "0.0507424986856782868095715386"
+            },
+            "exit_conversion_bid": "136.097",
+            "exit_conversion_ask": "136.103"
+          },
+          {
+            "entry_utc": "2023-03-13T13:00:00+00:00",
+            "exit_utc": "2023-03-13T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-12.813367",
+            "stop": "132.839",
+            "entry": "132.521",
+            "exit": "132.927",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "293.817196",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.72618384",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-03-10",
+              "vix_to_vix3m": "0.9767625049231981094919259551",
+              "five_observation_ratio_change": "0.0513370794977726840665005297"
+            },
+            "exit_conversion_bid": "132.535",
+            "exit_conversion_ask": "132.909"
+          },
+          {
+            "entry_utc": "2023-04-27T13:00:00+00:00",
+            "exit_utc": "2023-04-27T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-4.500475",
+            "stop": "134.203",
+            "entry": "133.885",
+            "exit": "134.017",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "281.003829",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.62236572",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-04-26",
+              "vix_to_vix3m": "0.8746518105849582172701949861",
+              "five_observation_ratio_change": "0.0524739884071360394480171639"
+            },
+            "exit_conversion_bid": "133.994",
+            "exit_conversion_ask": "133.999"
+          },
+          {
+            "entry_utc": "2023-05-25T13:00:00+00:00",
+            "exit_utc": "2023-05-25T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-7.534966",
+            "stop": "140.025",
+            "entry": "139.707",
+            "exit": "139.951",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "276.503354",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.20208080",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-05-24",
+              "vix_to_vix3m": "0.9096276112624886466848319709",
+              "five_observation_ratio_change": "0.0682311025343090955626374572"
+            },
+            "exit_conversion_bid": "139.929",
+            "exit_conversion_ask": "139.933"
+          },
+          {
+            "entry_utc": "2023-06-29T13:00:00+00:00",
+            "exit_utc": "2023-06-29T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-3.349188",
+            "stop": "145.084",
+            "entry": "144.766",
+            "exit": "144.867",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "268.968388",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.86438636",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-06-28",
+              "vix_to_vix3m": "0.8446540880503144654088050314",
+              "five_observation_ratio_change": "0.0631265569668331154976149781"
+            },
+            "exit_conversion_bid": "144.845",
+            "exit_conversion_ask": "144.849"
+          },
+          {
+            "entry_utc": "2023-08-03T13:00:00+00:00",
+            "exit_utc": "2023-08-03T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "3.902626",
+            "stop": "143.012",
+            "entry": "142.694",
+            "exit": "142.535",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "265.619200",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.99979324",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-02",
+              "vix_to_vix3m": "0.8958797327394209354120267261",
+              "five_observation_ratio_change": "0.0605409107001555775906207730"
+            },
+            "exit_conversion_bid": "142.512",
+            "exit_conversion_ask": "142.517"
+          },
+          {
+            "entry_utc": "2023-08-07T13:00:00+00:00",
+            "exit_utc": "2023-08-07T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-11.422988",
+            "stop": "142.312",
+            "entry": "141.994",
+            "exit": "142.380",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "269.521826",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.04643384",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-04",
+              "vix_to_vix3m": "0.9188608275120902740462117141",
+              "five_observation_ratio_change": "0.0815492697231455504281212618"
+            },
+            "exit_conversion_bid": "142.134",
+            "exit_conversion_ask": "142.362"
+          },
+          {
+            "entry_utc": "2023-08-21T13:00:00+00:00",
+            "exit_utc": "2023-08-21T15:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.211071",
+            "stop": "146.39",
+            "entry": "146.072",
+            "exit": "146.425",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.098838",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.78101624",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-08-18",
+              "vix_to_vix3m": "0.8991683991683991683991683992",
+              "five_observation_ratio_change": "0.0540658934736383483536103126"
+            },
+            "exit_conversion_bid": "146.305",
+            "exit_conversion_ask": "146.407"
+          },
+          {
+            "entry_utc": "2023-09-21T13:00:00+00:00",
+            "exit_utc": "2023-09-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "10.530473",
+            "stop": "148.259",
+            "entry": "147.941",
+            "exit": "147.532",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "247.887767",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.66427236",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2023-09-20",
+              "vix_to_vix3m": "0.9006543723973825104104699584",
+              "five_observation_ratio_change": "0.0539207040556739676969021192"
+            },
+            "exit_conversion_bid": "147.509",
+            "exit_conversion_ask": "147.514"
+          },
+          {
+            "entry_utc": "2024-01-04T13:00:00+00:00",
+            "exit_utc": "2024-01-04T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.042221",
+            "stop": "144.516",
+            "entry": "144.198",
+            "exit": "144.540",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.418240",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.90111760",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-01-03",
+              "vix_to_vix3m": "0.8753117206982543640897755611",
+              "five_observation_ratio_change": "0.0573016451315037343668536467"
+            },
+            "exit_conversion_bid": "144.27",
+            "exit_conversion_ask": "144.522"
+          },
+          {
+            "entry_utc": "2024-02-14T13:00:00+00:00",
+            "exit_utc": "2024-02-14T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "1.061209",
+            "stop": "150.902",
+            "entry": "150.584",
+            "exit": "150.523",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "248.376019",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.50413908",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-02-13",
+              "vix_to_vix3m": "0.9423305588585017835909631391",
+              "five_observation_ratio_change": "0.0710830605262803026036382558"
+            },
+            "exit_conversion_bid": "150.5",
+            "exit_conversion_ask": "150.505"
+          },
+          {
+            "entry_utc": "2024-02-21T13:00:00+00:00",
+            "exit_utc": "2024-02-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-8.837496",
+            "stop": "150.317",
+            "entry": "149.999",
+            "exit": "150.310",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "249.437228",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.53909556",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-02-20",
+              "vix_to_vix3m": "0.9396709323583180987202925046",
+              "five_observation_ratio_change": "0.0507111365701879136532854848"
+            },
+            "exit_conversion_bid": "150.287",
+            "exit_conversion_ask": "150.292"
+          },
+          {
+            "entry_utc": "2024-04-03T13:00:00+00:00",
+            "exit_utc": "2024-04-03T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "3.660188",
+            "stop": "152.148",
+            "entry": "151.830",
+            "exit": "151.670",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "240.599732",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.43058452",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-02",
+              "vix_to_vix3m": "0.9080174021131137352392790553",
+              "five_observation_ratio_change": "0.0504101199284583386202933596"
+            },
+            "exit_conversion_bid": "151.65",
+            "exit_conversion_ask": "151.652"
+          },
+          {
+            "entry_utc": "2024-04-05T13:00:00+00:00",
+            "exit_utc": "2024-04-05T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "0.389968",
+            "stop": "151.956",
+            "entry": "151.638",
+            "exit": "151.602",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.259920",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.44183980",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-04",
+              "vix_to_vix3m": "0.9527972027972027972027972028",
+              "five_observation_ratio_change": "0.1013648243828123908070610269"
+            },
+            "exit_conversion_bid": "151.578",
+            "exit_conversion_ask": "151.584"
+          },
+          {
+            "entry_utc": "2024-04-16T13:00:00+00:00",
+            "exit_utc": "2024-04-16T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "0.061022",
+            "stop": "154.944",
+            "entry": "154.626",
+            "exit": "154.602",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.649888",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.26985304",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-15",
+              "vix_to_vix3m": "0.9836317135549872122762148338",
+              "five_observation_ratio_change": "0.0663611821540210287013356067"
+            },
+            "exit_conversion_bid": "154.58",
+            "exit_conversion_ask": "154.584"
+          },
+          {
+            "entry_utc": "2024-04-19T13:00:00+00:00",
+            "exit_utc": "2024-04-19T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-2.785414",
+            "stop": "154.833",
+            "entry": "154.515",
+            "exit": "154.601",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.710910",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.27612288",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-04-18",
+              "vix_to_vix3m": "0.9646302250803858520900321543",
+              "five_observation_ratio_change": "0.0604458709263531049705658111"
+            },
+            "exit_conversion_bid": "154.578",
+            "exit_conversion_ask": "154.583"
+          },
+          {
+            "entry_utc": "2024-05-30T13:00:00+00:00",
+            "exit_utc": "2024-05-30T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-2.882969",
+            "stop": "156.946",
+            "entry": "156.628",
+            "exit": "156.719",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "241.925496",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.15829824",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-05-29",
+              "vix_to_vix3m": "0.9242718446601941747572815534",
+              "five_observation_ratio_change": "0.0740926331906601245780700839"
+            },
+            "exit_conversion_bid": "156.696",
+            "exit_conversion_ask": "156.701"
+          },
+          {
+            "entry_utc": "2024-07-19T13:00:00+00:00",
+            "exit_utc": "2024-07-19T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "5.055658",
+            "stop": "157.974",
+            "entry": "157.656",
+            "exit": "157.435",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "239.042527",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.10211952",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-18",
+              "vix_to_vix3m": "0.9619565217391304347826086957",
+              "five_observation_ratio_change": "0.0812475919504460448712249193"
+            },
+            "exit_conversion_bid": "157.411",
+            "exit_conversion_ask": "157.417"
+          },
+          {
+            "entry_utc": "2024-07-25T13:00:00+00:00",
+            "exit_utc": "2024-07-25T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-18.237657",
+            "stop": "153.82",
+            "entry": "153.502",
+            "exit": "154.180",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.098185",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.33376228",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-24",
+              "vix_to_vix3m": "0.9788388497015735214324470971",
+              "five_observation_ratio_change": "0.0618027509048667449916617899"
+            },
+            "exit_conversion_bid": "153.414",
+            "exit_conversion_ask": "154.162"
+          },
+          {
+            "entry_utc": "2024-07-31T13:00:00+00:00",
+            "exit_utc": "2024-07-31T14:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.853101",
+            "stop": "150.632",
+            "entry": "150.314",
+            "exit": "150.701",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "225.860528",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.52023892",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-07-30",
+              "vix_to_vix3m": "0.9822320932815102720710716269",
+              "five_observation_ratio_change": "0.0628067341309793538949317143"
+            },
+            "exit_conversion_bid": "150.392",
+            "exit_conversion_ask": "150.683"
+          },
+          {
+            "entry_utc": "2024-08-05T13:00:00+00:00",
+            "exit_utc": "2024-08-05T13:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-14.932605",
+            "stop": "142.55",
+            "entry": "142.232",
+            "exit": "142.743",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "215.007427",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "10.03052440",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-02",
+              "vix_to_vix3m": "1.002142245072836332476435304",
+              "five_observation_ratio_change": "0.0514461893883815760959248632"
+            },
+            "exit_conversion_bid": "142.215",
+            "exit_conversion_ask": "142.725"
+          },
+          {
+            "entry_utc": "2024-08-23T13:00:00+00:00",
+            "exit_utc": "2024-08-23T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-12.735352",
+            "stop": "146.291",
+            "entry": "145.973",
+            "exit": "146.418",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "200.074822",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.78728364",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-22",
+              "vix_to_vix3m": "0.9065082644628099173553719008",
+              "five_observation_ratio_change": "0.0547185552905504095253942722"
+            },
+            "exit_conversion_bid": "146.197",
+            "exit_conversion_ask": "146.4"
+          },
+          {
+            "entry_utc": "2024-08-27T13:00:00+00:00",
+            "exit_utc": "2024-08-27T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "5.073295",
+            "stop": "144.682",
+            "entry": "144.364",
+            "exit": "144.161",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "187.339470",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.89035280",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-08-26",
+              "vix_to_vix3m": "0.8849315068493150684931506849",
+              "five_observation_ratio_change": "0.0520719275428909638882615433"
+            },
+            "exit_conversion_bid": "144.135",
+            "exit_conversion_ask": "144.143"
+          },
+          {
+            "entry_utc": "2024-09-04T13:00:00+00:00",
+            "exit_utc": "2024-09-04T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "26.791424",
+            "stop": "145.372",
+            "entry": "145.054",
+            "exit": "144.069",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "192.412765",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.84587220",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-09-03",
+              "vix_to_vix3m": "0.9548387096774193548387096774",
+              "five_observation_ratio_change": "0.0699072028281042863455589925"
+            },
+            "exit_conversion_bid": "144.047",
+            "exit_conversion_ask": "144.051"
+          },
+          {
+            "entry_utc": "2024-09-09T13:00:00+00:00",
+            "exit_utc": "2024-09-09T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "8.090192",
+            "stop": "143.532",
+            "entry": "143.214",
+            "exit": "142.905",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "219.204189",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.96544172",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-09-06",
+              "vix_to_vix3m": "0.9841688654353562005277044855",
+              "five_observation_ratio_change": "0.1147244209909117560832600411"
+            },
+            "exit_conversion_bid": "142.88",
+            "exit_conversion_ask": "142.887"
+          },
+          {
+            "entry_utc": "2024-10-02T13:00:00+00:00",
+            "exit_utc": "2024-10-02T13:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-10.298384",
+            "stop": "145.669",
+            "entry": "145.351",
+            "exit": "145.705",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "227.294381",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.82685652",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-01",
+              "vix_to_vix3m": "0.9219722355193872666347534706",
+              "five_observation_ratio_change": "0.0887291386054728107603625664"
+            },
+            "exit_conversion_bid": "145.404",
+            "exit_conversion_ask": "145.687"
+          },
+          {
+            "entry_utc": "2024-10-14T13:00:00+00:00",
+            "exit_utc": "2024-10-14T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-6.776068",
+            "stop": "150.042",
+            "entry": "149.724",
+            "exit": "149.957",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "216.995997",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.55562268",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-11",
+              "vix_to_vix3m": "0.9850746268656716417910447761",
+              "five_observation_ratio_change": "0.0548082830400057822268801272"
+            },
+            "exit_conversion_bid": "149.934",
+            "exit_conversion_ask": "149.939"
+          },
+          {
+            "entry_utc": "2024-11-01T13:00:00+00:00",
+            "exit_utc": "2024-11-01T13:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-9.717413",
+            "stop": "152.336",
+            "entry": "152.018",
+            "exit": "152.366",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "210.219929",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.41959128",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-10-31",
+              "vix_to_vix3m": "1.022968197879858657243816254",
+              "five_observation_ratio_change": "0.0617591298697830904931865311"
+            },
+            "exit_conversion_bid": "152.008",
+            "exit_conversion_ask": "152.348"
+          },
+          {
+            "entry_utc": "2024-11-21T13:00:00+00:00",
+            "exit_utc": "2024-11-21T17:00:00+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-7.181318",
+            "stop": "154.74",
+            "entry": "154.422",
+            "exit": "154.678",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "200.502516",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.28138296",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-11-20",
+              "vix_to_vix3m": "0.9397590361445783132530120482",
+              "five_observation_ratio_change": "0.0905767223953354301518612305"
+            },
+            "exit_conversion_bid": "154.652",
+            "exit_conversion_ask": "154.66"
+          },
+          {
+            "entry_utc": "2024-12-19T13:00:00+00:00",
+            "exit_utc": "2024-12-19T14:44:59.999999+00:00",
+            "side": "short",
+            "lots": "0.04",
+            "net_usd": "-11.075327",
+            "stop": "157.241",
+            "entry": "156.923",
+            "exit": "157.336",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.56",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "193.321198",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.049",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.04",
+              "stressed_stop_loss_usd": "9.14210148",
+              "gross_notional_usd": "4000.00"
+            },
+            "signal": {
+              "source_close_date": "2024-12-18",
+              "vix_to_vix3m": "1.139438943894389438943894389",
+              "five_observation_ratio_change": "0.3349365742261429934462640572"
+            },
+            "exit_conversion_bid": "157.104",
+            "exit_conversion_ask": "157.318"
+          }
+        ],
+        "rejections": [],
+        "breaches": [],
+        "brake_signal_checks": {
+          "drawdown_brake": 0,
+          "finish_line_brake": 0,
+          "phase_entry_lock": 0
+        },
+        "years": {
+          "2023": {
+            "trades": 11,
+            "net_usd": "-41.571760"
+          },
+          "2024": {
+            "trades": 21,
+            "net_usd": "-76.172369"
+          }
+        },
+        "net_usd": "-117.744129",
+        "max_marked_drawdown_usd": "119.601232",
+        "max_daily_loss_usd": "18.237657",
+        "max_total_loss_usd": "117.744129",
+        "max_funded_risk_proxy_usd": "17.208338",
+        "stop_exits": 13
+      }
+    }
+  },
+  "promotion": "NO_GO",
+  "scope": "Reused development M15 bars and modeled costs. One position; phase 1 and funded account simulations. M15 extrema approximate intrabar exposure. Archived volatility values are latest-vintage, not independently verified point-in-time vintages. USD conversion uses recorded bid/ask or conservative bar bounds.",
+  "signal_adapter_sha256": "8719f5c8a0d92fdab3eaa7e30a651859ac225aef8f860ba038d90a993471902f",
+  "risk_policy_sha256": "b6c1280d0fa6b50a9e6db0997ce993bfb02fd00afdeda37aa14cf2a4a71a1182"
+}

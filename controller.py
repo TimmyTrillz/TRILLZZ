@@ -154,7 +154,7 @@ def dispatch(task_path: Path, allow_api: bool) -> int:
                     text = text.strip()[7:-3].strip()
                 try:
                     artifact = json.loads(text)
-                    missing = [field for field in task.get("required_fields", []) if not artifact.get(field)]
+                    missing = [field for field in task.get("required_fields", []) if field not in artifact or artifact[field] is None or artifact[field] == ""]
                     rendered = json.dumps(artifact).lower()
                     missing_literals = [literal for literal in task.get("required_literals", []) if not re.search(rf"\b{re.escape(literal.lower())}\b", rendered)]
                     prohibited_literals = [literal for literal in task.get("prohibited_literals", []) if re.search(rf"\b{re.escape(literal.lower())}\b", rendered)]

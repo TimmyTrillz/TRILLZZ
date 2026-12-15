@@ -1,0 +1,20 @@
+{
+  "candidate_id": "HYP-FX-0001-FORMAL-V1",
+  "parent": "HYP-FX-0001",
+  "decision": "NO_GO",
+  "state": "DEVELOPMENT_RESEARCH_ONLY",
+  "period": "2020 only",
+  "spec_sha256": "9933034fec61d7ef7bbc03c21f00116a86d8eba3d7850cb507f9b3c54bfb830d",
+  "data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "engine_sha256": "c89717547c9aff2289dc49d152febc6c2b877243e05a0d64e63eb5d047c90742",
+  "ledger_sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f",
+  "trades": 0,
+  "net_pips": "0",
+  "expectancy_pips": null,
+  "limitations": [
+    "This is a separately formalised research variant, not proof that the model approved the corrections.",
+    "2020 source completeness, broker costs, tick execution, news and funded rules remain unverified.",
+    "Stops are sampled at bar opens; losses can exceed 50 pips.",
+    "No untouched holdout or preregistration established."
+  ]
+}

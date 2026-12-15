@@ -1,0 +1,20 @@
+{
+  "candidate_id": "HYP-FX-0007",
+  "owner": "claude_code",
+  "proposal": {
+    "name": "AUDUSD M15 Counter-Trend Pullback on Session Overlap",
+    "family": "session_overlap_pullback_continuation",
+    "market_rationale": "AUDUSD exhibits predictable pullback behaviour during Sydney-Tokyo session overlap (22:00-02:00 UTC) when price retraces 38-50% of the prior 4-bar trend before resuming direction. This occurs because retail Asian traders exit positions into London open liquidity while institutional flows stabilize. The pattern avoids the failed continuation strategies tested; it instead targets reversal-of-reversal setups during defined liquidity windows.",
+    "entry_rules": "Entry occurs on close of bar N if: (1) bars N-4 to N-1 form a unidirectional trend (all closes higher or all lower, minimum 20 pips cumulative); (2) bar N close retraces 38\u201350% of that 4-bar range measured from bar N-1 close; (3) current UTC hour is 22, 23, 00, or 01; (4) RSI(14) on bar N-1 close is between 40\u201360 (neutral zone); (5) no major economic data release in prior 60 minutes. Entry price is bar N close. Position size: 1 micro-lot per $1,000 account equity (fractional allowed). Assumed spread: 1.2 pips. Stop loss: 1.5\u00d7 the retracement distance below entry (e.g., if retracement was 15 pips, SL = 22.5 pips below entry).",
+    "exit_rules": "Close position on first occurrence of: (1) price crosses 1.618\u00d7 retracement distance above entry (take-profit); (2) stop loss triggered; (3) bar closes after 04:00 UTC (session overlap end); (4) 8 bars elapsed since entry without reaching either target. Exit price is market close or stop-trigger price, whichever occurs first on completed bar.",
+    "holding_period": "Maximum 8 M15 bars (120 minutes). Typical hold 2\u20135 bars (30\u201375 minutes) during 22:00\u201304:00 UTC session overlap window.",
+    "risk_rules": "Maximum loss per trade: 2% of account. Position sizing enforced by micro-lot allocation. No pyramiding. No entry if account drawdown exceeds 5% month-to-date. All entries require completed-bar confirmation; no pending orders mid-bar.",
+    "failure_conditions": "Hypothesis invalidated if: (1) win rate falls below 42% on 50+ independent trades; (2) net pips including 1.2 pips assumed commission per round-turn is negative; (3) Sharpe ratio < 0.5 over 30-trade sample; (4) entry conditions fire but price fails to reach take-profit target in 90% of cases; (5) session overlap volatility regime changes (ATR(14) > 80 pips sustained).",
+    "data_requirements": "AUDUSD M15 OHLC data, minimum 24 months historical (2022\u20132024, non-overlapping with 2021 prior tests); UTC timestamps; RSI(14) calculation library; session time markers (Sydney open 21:00 UTC, Tokyo close 02:00 UTC); economic calendar for data-release filtering; bid-ask spread empirics (1.2 pips assumed, verify against broker microstructure). No machine learning. No live order placement permitted without independent formal audit."
+  },
+  "source_dispatch_sha256": "1271709bbaba064c29fc71fdcebd3cecb1545f59e48913f88bdfd05162678eaa",
+  "decision": "NO_GO",
+  "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+  "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+  "created_utc": "2026-11-26T17:31:45.179996+00:00"
+}

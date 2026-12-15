@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-26T15:57:59.062928+00:00",
+  "task_id": "HYP-FX-0004",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\HYP-FX-0004.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "MODEL_RESPONSE_CAPTURED",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChRpETUhJN1WXT5MyD89E",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"name\": \"AUDUSD M15 London Close Liquidity Squeeze\",\n  \"family\": \"intraday_liquidity_imbalance\",\n  \"market_rationale\": \"AUDUSD exhibits reduced mid-session volatility (10:00\u201314:00 UTC) during London morning overlap, followed by sharp directional acceleration into London close (16:00\u201317:00 UTC) as portfolio rebalancing and Asian positioning unwind. This family targets liquidity exhaustion zones where order flow asymmetry precedes breakouts, distinct from prior mean-reversion and compression hypotheses.\",\n  \"entry_rules\": \"On completed M15 bar at or after 15:45 UTC: enter long if (a) prior 4-bar average true range < 10 pips AND (b) close of bar at 15:45 exceeds open by >6 pips AND (c) volume(15:45 bar) > 120% of 20-bar median volume. Enter short if conditions reverse (close < open by >6 pips, volume elevated). Position entry at market open of next bar. Completed-bar rule: signal generated only after 15:45 bar closes; entry execution begins at 16:00 UTC bar open.\",\n  \"exit_rules\": \"Profit target: +18 pips from entry. Hard stop-loss: entry price \u00b1 12 pips opposite direction. Time-based exit: if position remains open at 17:15 UTC bar close (end of London overlap volatility window), close at market. No trailing stops; fixed targets only.\",\n  \"holding_period\": \"Maximum 30 minutes (two M15 bars). Typical hold 8\u201315 minutes if target or stop triggered. All positions closed by 17:30 UTC regardless of P&L.\",\n  \"risk_rules\": \"Position size: 1 micro-lot per 100 USD account equity (1:100 leverage cap). Max loss per trade: 12 pips \u00d7 position size. Max daily loss limit: 5 consecutive losing trades triggers 24-hour trading pause. Correlation filter: do not enter if AUD/JPY M15 RSI(14) > 70 or < 30 (indicates regime stress).\",\n  \"failure_conditions\": \"Hypothesis invalidated if: (a) win rate < 35% over 100+ trades in independent forward period, (b) net P&L including assumed 1.2 pip round-trip commission < 0 over sample, (c) entry signal generates >70 trades/week (overfitting to noise), (d) London close hour (16:00\u201317:00 UTC) ceases to show statistically higher volatility than 10:00\u201314:00 UTC window.\",\n  \"data_requirements\": \"M15 OHLCV bars (open, high, low, close, volume) for AUDUSD and AUD/JPY; UTC timestamps; tick volume or real volume if available; bid-ask spread data for 15:45\u201317:30 UTC London close window; minimum 6 months independent out-of-sample daily data; calendar of UK/Australian bank holidays and ECB/Fed events to exclude regime shifts.\"\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1419,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 744,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  "artifact_validation": {
+    "valid": true,
+    "missing_fields": [],
+    "missing_literals": [],
+    "prohibited_literals": []
+  }
+}

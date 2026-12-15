@@ -1,0 +1,12 @@
+{
+  "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
+  "source_sha256": "adf3b36be7238dd538cd4db4caa213068300c83801de138c22f74ef4cfba1c75",
+  "timestamp": "2026-12-15T09:14:35.220265+00:00",
+  "decision": "BLOCKED",
+  "findings": [
+    "Conflicting news exclusion windows: 60/60 versus 60/30 minutes.",
+    "Rules reportedly frozen after in-sample analysis; preregistration timing must be independently established.",
+    "No machine-readable frozen parameters and execution rules; prose cannot safely drive deterministic execution."
+  ],
+  "live_trading": false
+}

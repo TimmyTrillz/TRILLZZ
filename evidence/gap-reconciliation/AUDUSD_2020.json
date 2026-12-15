@@ -1,0 +1,18 @@
+{
+  "symbol": "AUDUSD",
+  "year": 2020,
+  "timestamp": "2026-12-15T09:09:21.816591+00:00",
+  "source_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "gaps": [
+    {
+      "timestamp_utc": "2020-12-24T22:30:00+00:00",
+      "classification": "UNRESOLVED",
+      "alternate_observations": []
+    }
+  ],
+  "decision": "UNRESOLVED_REQUIRES_REVIEW",
+  "limitations": [
+    "Same-day audit does not establish complete market coverage.",
+    "Different providers must not be silently merged."
+  ]
+}

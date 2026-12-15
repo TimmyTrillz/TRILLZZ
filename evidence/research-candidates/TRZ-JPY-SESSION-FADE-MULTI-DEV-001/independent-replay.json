@@ -1,0 +1,34 @@
+{
+  "decision": "REPLAY_MATCH",
+  "trade_match": true,
+  "years": {
+    "2017": {
+      "controls_match": true,
+      "trades": 97,
+      "controls": 100
+    },
+    "2018": {
+      "controls_match": true,
+      "trades": 85,
+      "controls": 100
+    },
+    "2019": {
+      "controls_match": true,
+      "trades": 63,
+      "controls": 100
+    }
+  },
+  "spec_sha256": "2b524a4783c67d45356599219f5ed9c9c19624324af8528a41bfbc1ff1027acb",
+  "data_sha256": {
+    "2017": "f72ce017506dec72e06dd4a063247afd5652590e93d253973179a7fe16d20cab",
+    "2018": "a15faf6a73180e1e7480b508b0f2a3051459f31d66ad318776b311f3085b7b7a",
+    "2019": "19802cf0e388b0e509a9ed444412a37fa0f21decf882c76176c3da0dd9db8502"
+  },
+  "ledger_sha256": "8fc2cb5acb8b2c8f97974732082fd196842410ec3c6c413a7cd64ed69d2c93b2",
+  "report_sha256": "e7da589e095d500136e47062b079f6f27ae0e369f470f1db1b8ea4c9766a2027",
+  "replay_engine_sha256": "c542f9b673a27376f40a1e1b081981b8b53457ca5213b48f1eabda2eb892aeb1",
+  "limitations": [
+    "Separate implementation uses same market data, machine and random generator.",
+    "Match is not proof of profitability or broker/account parity."
+  ]
+}

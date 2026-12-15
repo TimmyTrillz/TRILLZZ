@@ -1,0 +1,21 @@
+{
+  "timestamp": "2026-11-26T00:13:58.053960+00:00",
+  "archive": "TickData_download_200918_to_210329.zip",
+  "md5": "0534e0970717f4ca0bbc234666ae7bbe",
+  "source": "https://zenodo.org/records/7411148",
+  "audusd_members": [
+    {
+      "name": "TickData_download_200918_to_210329/audusd.txt",
+      "bytes": 259407454
+    }
+  ],
+  "archive_date": "12/24/2020",
+  "observations_21_to_23_archive_time": 505,
+  "first_archive_time": "21:00:06",
+  "last_archive_time": "22:57:47",
+  "decision": "ARCHIVE_INSPECTED_RESEARCH_ONLY",
+  "limitations": [
+    "Price type and timezone require independent confirmation.",
+    "Single-price archive is not an executable bid/ask replacement."
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "decision": "RESEARCH_CANONICALIZED",
+  "symbol": "AUDUSD",
+  "year": 2018,
+  "rows": 24904,
+  "source_sha256": "728efd108d6af9b517d37f1aa6946e6bcf63def447e64944d8cdf3ffde297519",
+  "canonical_sha256": "33e74294e6276749a1ab420f33d0e25d1596d57ed7fa093fea7661b56480ef13",
+  "first_utc": "2018-01-01T22:00:00+00:00",
+  "last_utc": "2018-12-31T21:45:00+00:00",
+  "limitations": [
+    "Bar data cannot establish intrabar execution order; missing-session completeness and broker parity remain unverified."
+  ],
+  "file": "data\\evtradelabs\\canonical\\AUDUSD_2018_M15.csv"
+}

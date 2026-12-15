@@ -1,0 +1,1000 @@
+{
+  "decision": "REGISTER_AUDIT_NO_PROMOTIONS",
+  "registered_strategies": [
+    {
+      "candidate_id": "QS09",
+      "existing_decision": "NO-GO \u00e2\u20ac\u201d research only",
+      "audit_decision": "NO_GO",
+      "reason": "Preserve existing rejection; current strategy-wide promotion evidence not established."
+    }
+  ],
+  "research_reports": [
+    {
+      "candidate_id": "HYP-FX-0001-FORMAL-V1",
+      "report": "evidence\\research-candidates\\HYP-FX-0001-FORMAL-V1\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0001",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0001\\9b65212221f24339582192e3898a8d0aeadd0d057917acf625eb3f4b3ac86005\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0002",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0002\\10cf5ae7f017d0473cc80621afa87aa3896a7a27cdc0563d3096f1893aa2d5b1\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0003",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0003\\0123310f1a4e65e750f6a78c70a29e5e4633c4c71d02d6372b21a61021bb96cb\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0004",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0004\\4390493fa66248eec3a6245d57306a0b0f621ac85e6dd9e91469300341d02c6c\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0005",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0005\\bfaefc8636dd29ce040c7571c35cd6788934e4a81078032aa0b00e70f4a161ca\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale",
+        "independent replay missing or mismatch"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0006",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0006\\012a5b952faaa1263dcbc16ae4f253502c7f7faa9a71648a1852c24117ac67de\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0007",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0007\\cfcca9b97c4a995d88cf8d59247e1aaabee4905238c3cf783693d19b0a0910ce\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0008",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0008\\dfd5b51ced89b598a5513d4594a244604b9107ba71e0a29bca953c8a1e30f993\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0009",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0009\\4cf4bda536e6bb61c1674427f0d77ee3486af59a5f676d696bb472e414323ed1\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0009-TRANSFER-2015-2019",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0009-TRANSFER-2015-2019\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale",
+        "parent specification stale",
+        "2015 data missing or stale",
+        "2016 data missing or stale",
+        "2017 data missing or stale",
+        "2018 data missing or stale",
+        "2019 data missing or stale",
+        "replay engine hash missing or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0010",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0010\\ce95f334637bad5e6ef2dad57547b06485bcc85a0efad6c986d109ce651bee05\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0011",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0011\\b133ec003d872ff31e2f3ba7c05c7813fb1042008fc4b88f752353a66fe11161\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0012",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0012\\6b6892e93e6c0f0d7e364b37c379ca06036d182e6e06036bf87540da1982bb22\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0013",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0013\\9a15227ea78434394698b6fcc56300df6dc1c915a3cc339c48998d7baf4bd485\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0014",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0014\\49af5f7b02e8268f9a8505a7a67835dcb91fe6d53bd8e848bb81f68f743ef2b6\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0015",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0015\\128769b6a05571fb66e1e821be487c2830b2794aa41a1247a929cc1282e04ae4\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0016",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0016\\fcd561b2698c735ab11281dd8b3b66f131252c8f9f557c144fb7e3b72ec43203\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0017",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0017\\4f9a45274cee4b4ef69da7aa589533c5a588c6aa68313ce9cfb2c0b5838173a3\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0018",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0018\\4f7bd6d6f6ddded048207594319ea030f0ddd0f2f3c86f7a7326ebbed40271b3\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0019",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0019\\6a0474e511d0be9f0b6c14798bcf05af70dd7bee85e2c32dca930392af77fba7\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0020",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0020\\b00d73658a52097da0ddd750ac19cfec1b987f0c582a188495f158468698252c\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0021",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0021\\8a3b94e1a2b907ef8dabac638eeacee9dac3b331c9ab61a2e2f0812a7f895bcb\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0022",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0022\\d0f7a7b0a4ab71ee6bd06a08866cbbba98a15d471dae43c84e7be1a780ae5a55\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0023",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0023\\3ea029e751372cd5b8897fe07529896e932d2737417e7be362519ed6d04de93d\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0024",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0024\\14aca6432633a88bda0e3792caf0d85289dbd127cfdac316a1e98e8f9ecedf0b\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0025",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0025\\f075cc0128fbf5f5c51f9f71864ba9b242533a0f702e7d13a7a13444e659e20c\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0026",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0026\\8a273d2c0c7c93e69bc7e35844f91618268c7d273e18b88a0fd513e7bc022efa\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0027",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0027\\249606b0a1350c595336074c3598ed26d5c035c62e515309ec2931cff2ac50bc\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0028",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0028\\8c9ba32c590838ae084a272b543fe2cc310496cfa7311b2972755aab5522b30a\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0029",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0029\\6fd07f34a56b992f08e18ba447ed591d8d632e08f3a79996eaf40102cd57ba2a\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0030",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0030\\96f93df8778430c6c6e7d048c9943c8f98acb2fcc26003e50eabf704438e42e1\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0031",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0031\\7aa30c31cb0eef7188cb4b95b3c980fbfe13e33380c8e52f1f565663b53bf271\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0032",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0032\\edebe8dcbb5bf568e4ba2c42ba64055a1fbd10a802879ba0d720a423aede229f\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0033",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0033\\8242ac7315422c67d7d48d5234b71a82dc20698a9b3569e3c59c667598f6c298\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0034",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0034\\e98a0e23dda8904df7414356228d19423f85a44abc734ec6a83bc9915447c234\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0035",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0035\\a9c725fb1f91ba200f4a276667901ed7af2c5555f299086966518dc3fca5e8e0\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0036",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0036\\a68c3e7d3119c8d1b26a14dca72be113f29ca5ebb651680f11f293b7c70a405b\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0037",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0037\\3741db20ae54a3d683c4b36ac49a69029a423f45dd99d5dc15b16b42258a2f76\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0038",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0038\\23798ac446c70e97cf78947ba5f1505611741b4b301c9aff9a3851a7e310c4d1\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0041",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0041\\720c2b7a5a1c3a4d4e673a12c10f53b38df22a3ccf776c9a7537c9a9afdd95ff\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0042",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0042\\072da170b2753371f4fa7c2e5023448ff42c0e45c4521b7d433c56b45384f2df\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0043",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0043\\28029d9c731c0171070e10b4377f56e46b840f7c0f8c9da011ab2ab14c7a577c\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0044",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0044\\b9be1090b16fcca703f8a32586fb658b6729a9a5f0131dbc20fa7138dad2a639\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0045",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0045\\daac05896667a23da2fa9ca49dccfd7e7eaf2a43652951cdea4656b082bb3e17\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0046",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0046\\bebdcf27a06cbd89adf914842a5e0981710a395989fd2edb2e31f77356b7939e\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0048",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0048\\4aa2c586d047e28d9767fa2dbc4235fb0fabad46fcb0d62aa224bda949db51fb\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0049",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0049\\5ba58f0836af83b682621f3d4e41cc3bf2f4edff6c1cfbde1e5ff1d2e969900f\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0050",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0050\\62eba1e14c347403cfa740836a026ef93e60062f1839e70053061bc94475f626\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0051",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0051\\9369241b715f12fba2b055a57022e668217d68b52561c852309ffc3210860438\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0052",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0052\\16a4fd0e238e3d75f06393ac7d28845c31ce797bf6d170d2255c6dd80be58f44\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0053",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0053\\3b92d6da0bdf7e6d2b58bfa342560cd5538efd9fe0eafbc8bd1bc630b6e21a5e\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0054",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0054\\9ea444aa422f6f2cfc36fe3d64f6b06562bac5d937b9aeb62643e3e14d9a7864\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "independent replay missing or mismatch"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0055",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0055\\9545d889f93ade0213f7040959f5d49fb8d0f49c99ef06677d4e8ab69ef22ce7\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0056",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0056\\4f4cb32136752b112b55ead0ea1b68aae5df1652796ad0c6184f6730e46288ce\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0057",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0057\\385c6aa82395212171698e3d0bcca342afa9de87f412d21b16735fcd70d44a99\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0058",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0058\\d4010491d759242c3370b61e111d6a9e59e2ab71e2a7a87d865526815375c3c3\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0059",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0059\\184142b726cc9bbafd05546b880e4e881dba73a1c0e5bd510a61a13a7d61efcf\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0060",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0060\\f17ab1b27914dfff83a1c1df6861815740935bf6e01b94159ae43f348a3c5b2b\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0061",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0061\\b87203a24a9f6c0e1b9c89cda6d4238df2226e8c2d5a2eb8288517318da52d99\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0062",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0062\\ac38c7405e21e123c9311b506e503a67b2fbde8c6f4245b246dd27ea4c5c379c\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0063",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0063\\5095ffa13245181fd5e309a44583b37eab808305aff1b9e4aad5bc63623fef37\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0064",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0064\\4958b57f94d44ccaf26c80593212152522971c1f8e701ee61e7cbef9c1c7e508\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0065",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0065\\1986323cc1a4efae47dbf414a1f3893be463f3269bf1f9047896b6839da78889\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0066",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0066\\b65990b1a5f261f48ac4bbc5fb651bb4f5b5cf2a8ce16e5a15a2fdd0838f75f2\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0068",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0068\\e1f93a6e7aef87115cc5ad9117f67d9ef6874bfce34e7962040a4ca642253dc7\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0069",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0069\\d46f2555dd489d0d89f73a23c3779f25887ab70a83081db891f5915088eb6c81\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "independent replay missing or mismatch"
+      ]
+    },
+    {
+      "candidate_id": "STRUCT-FX-0070",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0070\\75266d864f9a727df02782c374f9189143d9db69e5511926ef67d9105375ca8a\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0071",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0071\\59fa8614fe73357749fb7946905d2a518016f9b4012b776fad90b3d84bfbfe84\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0072",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0072\\da98ddc714abd5b9b491c1ad1d6feb4116655848fe4eb222e6401b54b9616f4a\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0074",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0074\\85a88c0b408bfcb046b032406d714091ebf9ff82c678602d356ecc0c00039e15\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0075",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0075\\baa542a432a7e0c47d37474c83810113eae2f7a07f1db47f3dba8891c594141f\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0076",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0076\\fd1736fe4621ed44f802dfe34584f888eec0717157e7bbd04993f22eb91733b3\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0077",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0077\\3401262fee1c2314436cdf9425594d2e05462d2410143ed6209c386b780e567a\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0078",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0078\\07f8b5c2d5f34aa198a3621d797cbf0253e86c5d06007527c81a7ac9cf40d583\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0079",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0079\\bb672d456807673eb85475273532570034145525bbbe58e5dbedd52197696491\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "STRUCT-FX-0080",
+      "report": "evidence\\research-candidates\\STRUCT-FX-0080\\bd82aa47af02ee2dfcb700b71a91200292f3a759ed5dbcb231895fccbb70e6be\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-ACCEL-001",
+      "report": "evidence\\research-candidates\\TRZ-ACCEL-001\\00709953d5de2688525ea6a1829421dfee11d90f8b96e93be75af707e04ce646\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-CLOSE-CHANNEL-DEV-001",
+      "report": "evidence\\research-candidates\\TRZ-CLOSE-CHANNEL-DEV-001\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-CONTRACTION-001",
+      "report": "evidence\\research-candidates\\TRZ-CONTRACTION-001\\bbf706bdaf8cc4990d80798726a16412e1daa9bc26036593a332b9e9bc7a756a\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-ENGULF-001",
+      "report": "evidence\\research-candidates\\TRZ-ENGULF-001\\4476f48f65fd306e33b2cc396af40e104a14f769bba8399ba1e8a90870a77fb7\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-EUR-MA-CROSS-DEV-001",
+      "report": "evidence\\research-candidates\\TRZ-EUR-MA-CROSS-DEV-001\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-FAILED-BREAK-DEV-001",
+      "report": "evidence\\research-candidates\\TRZ-FAILED-BREAK-DEV-001\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-FOURBAR-BREAK-001",
+      "report": "evidence\\research-candidates\\TRZ-FOURBAR-BREAK-001\\55ad8eab348c025f61b5b8965a2ea0b3220cbbf42214c15fd4351736c807ba0b\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-FOURBAR-MEAN-001",
+      "report": "evidence\\research-candidates\\TRZ-FOURBAR-MEAN-001\\cf2ec85ac095847b29f45cfc521c6d0df868d7edcb5c1c137595f886cf1573e0\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-FOURBAR-TREND-001",
+      "report": "evidence\\research-candidates\\TRZ-FOURBAR-TREND-001\\8fef392b64e7ca9086110538dd033535bad1f523a331d553cf234995927503d2\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-GBP-PULLBACK-DEV-001",
+      "report": "evidence\\research-candidates\\TRZ-GBP-PULLBACK-DEV-001\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-HOLD4-001",
+      "report": "evidence\\research-candidates\\TRZ-HOLD4-001\\19f461a57cdc8e2693149545e296f0dbb8c5c0ae061e0f16637148d7c4a2ddc6\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-HOLD8-001",
+      "report": "evidence\\research-candidates\\TRZ-HOLD8-001\\729d3f297316875c24f6ca8dceebc7420a76ff03a44ba9d39ba84172d2cbeddc\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-INSIDEBAR-001",
+      "report": "evidence\\research-candidates\\TRZ-INSIDEBAR-001\\46751cb50a182d1ee048b021b289686fac8f0511cc291e3ec064d47a292b373b\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-JPY-INSIDE-FADE-2016-DEV-001",
+      "report": "evidence\\research-candidates\\TRZ-JPY-INSIDE-FADE-2016-DEV-001\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-JPY-INSIDE-FADE-DEV-001",
+      "report": "evidence\\research-candidates\\TRZ-JPY-INSIDE-FADE-DEV-001\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-JPY-SESSION-FADE-MULTI-DEV-001",
+      "report": "evidence\\research-candidates\\TRZ-JPY-SESSION-FADE-MULTI-DEV-001\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-ONEBAR-REV-001",
+      "report": "evidence\\research-candidates\\TRZ-ONEBAR-REV-001\\6df3d41b53453da165acd89b38d8b6e06b6cc28e616cd5d44188dfa1f756d296\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-PREV-DAY-001",
+      "report": "evidence\\research-candidates\\TRZ-PREV-DAY-001\\624d903854ab55b6e9e6453575086a31b4d047af012bd4cbab66f5c867894483\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-RSI-REV-DEV-001",
+      "report": "evidence\\research-candidates\\TRZ-RSI-REV-DEV-001\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "HASHES_CURRENT_NOT_VALIDATED",
+      "issues": []
+    },
+    {
+      "candidate_id": "TRZ-TRUEFX-OVERLAP-FADE-2025-001",
+      "report": "evidence\\research-candidates\\TRZ-TRUEFX-OVERLAP-FADE-2025-001\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale",
+        "data hashes unavailable",
+        "independent replay missing or mismatch"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-TWOBAR-MOM-001",
+      "report": "evidence\\research-candidates\\TRZ-TWOBAR-MOM-001\\caed8d09101856c19d63cf8560346a1602481d0112b616ae49cc022966fae430\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-TWOBAR-REV-001",
+      "report": "evidence\\research-candidates\\TRZ-TWOBAR-REV-001\\7185da321e01a92bb8d6e89e5e5eace3fea5121ea695b93e5cecd25677a5bda4\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-WICK-001",
+      "report": "evidence\\research-candidates\\TRZ-WICK-001\\1145b88e72f4444870074b1898beb8b29aa83855630c3566ca28898e71d6a078\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale",
+        "independent replay missing or mismatch"
+      ]
+    },
+    {
+      "candidate_id": "TRZ-WICK-002",
+      "report": "evidence\\research-candidates\\TRZ-WICK-002\\87240e0796a951273eafa704e7ce58142a3dd771e12819e5040d5ad0b076f52e\\report.json",
+      "decision": "NO_GO",
+      "evidence_status": "STALE_OR_INCOMPLETE",
+      "issues": [
+        "research engine hash missing, unknown, or stale"
+      ]
+    }
+  ],
+  "board_without_research_report": [
+    {
+      "candidate_id": "HYP-FX-0001",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0002",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0003",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0004",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0005",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0006",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0007",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-REVIEW-FX-0001",
+      "decision": "NO_GO",
+      "state": "REJECTED_INCONSISTENT_CORRECTION",
+      "reason": "The correction changes the requested 50-pip sampled stop into a 2-standard-deviation stop and changes the requested profit target and daily loss limit.; It specifies a positive 2.5-deviation entry without a complete symmetric long and short rule.; It introduces a manual exit, omits a maximum holding period and does not specify the standard deviation calculation or price side.; Calling a bar-open check a hard stop does not establish intrabar execution or a maximum loss."
+    },
+    {
+      "candidate_id": "HYP-REVIEW-FX-0002",
+      "decision": "NO_GO",
+      "state": "REJECTED_INCONSISTENT_CORRECTION",
+      "reason": "The requested width below 40 pips became a minimum of 40 pips, changing the signal.; It allows one position per direction instead of one shared position and changes the cooldown to same-direction entries.; The mean-cross rule and trigger-to-fill timing are ambiguous, and no explicit completed-bar calculation is given for the mean.; The loss halt uses strictly below minus 150 rather than at or below minus 150, and costs remain unspecified."
+    }
+  ],
+  "specs_without_report": [
+    {
+      "candidate_id": "STRUCT-FX-0039",
+      "spec": "queue\\research-specs\\STRUCT-FX-0039.json",
+      "spec_sha256": "e72147c381bb78e43808331fc5d3694a5568492a193ca16bc71d1c5c2d56aaea",
+      "decision": "NO_GO",
+      "reason": "No local research report found for candidate ID."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0040",
+      "spec": "queue\\research-specs\\STRUCT-FX-0040.json",
+      "spec_sha256": "0e75d5abaf8af61cd5ab4e397011bab0a179ad3ee3a2647b662cf507675d8596",
+      "decision": "NO_GO",
+      "reason": "No local research report found for candidate ID."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0047",
+      "spec": "queue\\research-specs\\STRUCT-FX-0047.json",
+      "spec_sha256": "a295193b47e3195c2b05a91cc5e1797c0239c7fb10312aae2273f669298beeeb",
+      "decision": "NO_GO",
+      "reason": "No local research report found for candidate ID."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0067",
+      "spec": "queue\\research-specs\\STRUCT-FX-0067.json",
+      "spec_sha256": "ef8dd0b5975e0c6da9288267d861a5bf7e99aef140c2ba64f4fa428eaee53901",
+      "decision": "NO_GO",
+      "reason": "No local research report found for candidate ID."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0073",
+      "spec": "queue\\research-specs\\STRUCT-FX-0073.json",
+      "spec_sha256": "7447aea4598351d341bc6a051cc90f0ffae96d523ef483674eeb91bf00568bbc",
+      "decision": "NO_GO",
+      "reason": "No local research report found for candidate ID."
+    },
+    {
+      "candidate_id": "TRZ-RESEARCH-BASELINE-001",
+      "spec": "config\\research_baseline_v1.json",
+      "spec_sha256": "59b6dae5adb612ad311e5dc21dc24a34a51191b516af8e2750621478d403aa63",
+      "decision": "NO_GO",
+      "reason": "No local research report found for candidate ID."
+    }
+  ],
+  "portfolio_routes_without_report": [
+    {
+      "candidate_id": "DISC-AUTO-FX-0001-NYC-M15-PB-001",
+      "state": "NO_GO_REVIEW",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0002-LIQ-SWEEP-REV-001",
+      "state": "NO_GO_REVIEW",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
+      "state": "REVIEWED",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0004-DRC-M15-V1",
+      "state": "NO_GO_REVIEW",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0010-PDH-REV-M15-20250110",
+      "state": "NO_GO_REVIEW",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0011-ABRK-V1",
+      "state": "NO_GO_REVIEW",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0012-LNO-V1",
+      "state": "NO_GO_REVIEW",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0013-WOR-20250115",
+      "state": "NO_GO_REVIEW",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0014-CP-RS-M15-V1",
+      "state": "NO_GO_REVIEW",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "DISC-AUTO-FX-0015-GAP-CONT-M15-V1",
+      "state": "NO_GO_REVIEW",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "LOR-CONT-M15-001",
+      "state": "NO_GO_LOGIC",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    },
+    {
+      "candidate_id": "NYPB-M15-001",
+      "state": "NO_GO_REVIEW",
+      "decision": "NO_GO",
+      "reason": "Portfolio route has no local candidate research report."
+    }
+  ],
+  "counts": {
+    "HASHES_CURRENT_NOT_VALIDATED": 58,
+    "STALE_OR_INCOMPLETE": 43
+  },
+  "limitations": [
+    "Audits evidence and code hashes; hash currency is not independent profitability, completeness, or account-rule validation.",
+    "A report can be current yet still fail data, sample, costs, news or untouched-holdout gates.",
+    "External and unregistered conversations cannot be enumerated from local files."
+  ]
+}

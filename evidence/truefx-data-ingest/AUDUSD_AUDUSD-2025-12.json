@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-11-26T00:38:39.172355+00:00",
+  "decision": "CANONICALIZED_FOR_PROVENANCE_REVIEW",
+  "source": "TrueFX user-downloaded archive",
+  "source_sha256": "2c57aec891475f5d8e6e5ee12ecd4dfbf0de1e1ceeecf62bc68cdf9089212a8d",
+  "symbol": "AUDUSD",
+  "ticks": 672293,
+  "bars": 2147,
+  "timezone": "GMT/UTC declared by source",
+  "output": "data\\truefx\\canonical\\AUDUSD_AUDUSD-2025-12_M15.csv",
+  "limitations": [
+    "The ingestion worker did not log in or download; it only read the local archive",
+    "Indicative source; broker-parity and full-coverage audits remain required"
+  ],
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

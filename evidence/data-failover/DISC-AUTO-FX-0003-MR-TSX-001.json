@@ -1,10 +1,15 @@
 {
-  "timestamp": "2026-11-25T21:03:11.408662+00:00",
+  "timestamp": "2026-12-15T09:14:34.255998+00:00",
   "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
   "state": "SOURCE_ROTATION_ACTIVE",
   "validated_price_routes_found": [],
   "validated_calendar_routes_found": [],
   "price_coverage": {
+    "evtradelabs_m15_bid_ask": {
+      "ready": false,
+      "reason": "not a local canonical package",
+      "pairs": {}
+    },
     "dukascopy_pilot_canonical_bid_ask": {
       "ready": false,
       "reason": "folder missing",
@@ -17,13 +22,29 @@
     },
     "histdata_generic_ascii_tick": {
       "ready": false,
-      "reason": "not a local canonical package",
-      "pairs": {}
+      "reason": "coverage below required multi-year span",
+      "pairs": {
+        "AUDUSD": {
+          "first_utc": "2020-12-01T05:00:00+00:00",
+          "last_utc": "2021-04-30T21:45:00+00:00",
+          "years": 0.411
+        },
+        "USDJPY": {
+          "first_utc": "2024-01-01T22:00:00+00:00",
+          "last_utc": "2024-10-01T04:45:00+00:00",
+          "years": 0.747
+        }
+      }
     },
     "truefx_downloaded_tick_archive": {
       "ready": false,
       "reason": "coverage below required multi-year span",
       "pairs": {
+        "AUDUSD": {
+          "first_utc": "2025-12-01T00:00:00+00:00",
+          "last_utc": "2025-12-31T22:15:00+00:00",
+          "years": 0.082
+        },
         "EURUSD": {
           "first_utc": "2026-01-01T18:00:00+00:00",
           "last_utc": "2026-01-30T21:45:00+00:00",
@@ -33,7 +54,7 @@
     },
     "mt5_existing_history_export": {
       "ready": false,
-      "reason": "folder missing",
+      "reason": "coverage below required multi-year span",
       "pairs": {}
     }
   },
@@ -43,11 +64,25 @@
     "histdata_generic_ascii_tick": "SOURCE_ROUTE_FAILED"
   },
   "next_free_price_route": {
-    "id": "truefx_downloaded_tick_archive",
-    "kind": "local_watch",
-    "path": "data/truefx/canonical",
-    "cost": "free_registration_download",
-    "requires_bid_ask": true
+    "id": "evtradelabs_m15_bid_ask",
+    "kind": "public_bid_ask_ohlc",
+    "catalog": "https://evtradelabs.com/data",
+    "cost": "free_with_attribution",
+    "requires_bid_ask": true,
+    "schema": [
+      "ts",
+      "o",
+      "h",
+      "l",
+      "c",
+      "ao",
+      "ah",
+      "al",
+      "ac",
+      "v"
+    ],
+    "timezone": "UTC",
+    "minimum_timeframe": "M15"
   },
   "next_free_calendar_route": {
     "id": "local_timestamped_calendar",

@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-26T16:57:26.329561+00:00",
+  "task_id": "HYP-FX-0006",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\HYP-FX-0006.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "MODEL_RESPONSE_CAPTURED",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChRtmPdbnCb2m8zwXZCeZ",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"name\": \"AUDUSD M15 Counter-Trend Liquidity Cluster Reversion\",\n  \"family\": \"liquidity_cluster_mean_reversion\",\n  \"market_rationale\": \"AUDUSD on M15 exhibits predictable mean-reversion behavior around intraday liquidity clusters (prior session high/low, round numbers, Fibonacci levels). Price rejection from these levels within 60-90 minutes of Asian/London session opens suggests temporary imbalance correction within 4-8 bars. This hypothesis targets reversal rather than continuation, exploiting overshoot beyond cluster zones.\",\n  \"entry_rules\": \"Entry occurs on completed M15 bar close only. (1) Identify prior 5-day session high and low, plus 50/100-pips round number clusters. (2) Price must close beyond cluster boundary by >8 pips in one direction. (3) Within next 2 bars, price closes back through cluster boundary (reversal signal). (4) RSI(14) on M15 must be >70 or <30 at entry bar close. (5) Entry executed at open of bar following reversal close confirmation.\",\n  \"exit_rules\": \"Exit on completed bar close: (1) Take-profit: price closes within cluster zone (5-15 pips from boundary). (2) Stop-loss: price closes >12 pips beyond cluster boundary without reversal within 4 bars. (3) Time-based: force close at bar 8 if neither TP nor SL triggered. (4) Intrabar spike beyond stop-loss level voids trade; exit at next bar open.\",\n  \"holding_period\": \"4 to 8 M15 bars maximum (60\u2013120 minutes). Typical hold 2\u20134 bars.\",\n  \"risk_rules\": \"Position size: 2% account risk per trade. Stop-loss width: 12 pips. Risk/reward ratio minimum 1:1.5 (TP distance \u226518 pips). Max 5 concurrent trades. Max 3 trades per UTC hour (avoid news overlap). Drawdown limit: 8% monthly.\",\n  \"failure_conditions\": \"Hypothesis invalidated if: (1) Win rate falls below 45% over 100+ trades. (2) Consecutive 5+ losing trades. (3) Net drawdown exceeds 10% in single week. (4) RSI signal produces false reversals (>60% false entry rate). (5) Cluster boundary identification produces whipsaws on trending days.\",\n  \"data_requirements\": \"M15 OHLCV bars (minimum 1 year); session open/close times (Asia, London, US UTC); prior 5-day high/low levels; RSI(14) calculation; tick-level data for intrabar spike detection; bid/ask spread profile by hour; news event calendar (minimum 24-hour lookback).\"\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1530,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 679,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  "artifact_validation": {
+    "valid": true,
+    "missing_fields": [],
+    "missing_literals": [],
+    "prohibited_literals": []
+  }
+}

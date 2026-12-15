@@ -1,5 +1,5 @@
 {
-  "timestamp": "2026-11-25T19:45:54.037763+00:00",
+  "timestamp": "2026-12-15T09:14:33.324259+00:00",
   "policy": "Legacy tasks are never deleted or auto-run until explicitly adopted; duplicate and superseded records stay preserved.",
   "entries": [
     {
@@ -7,13 +7,6 @@
       "task_id": "AUDIT-DISC-FX-0101",
       "classification": "superseded_preserved",
       "autorun": false,
-      "worker": "windows_local"
-    },
-    {
-      "file": "DECISION-DISC-AUTO-FX-0010.json",
-      "task_id": "DECISION-DISC-AUTO-FX-0010",
-      "classification": "managed_lifecycle",
-      "autorun": true,
       "worker": "windows_local"
     },
     {
@@ -66,27 +59,6 @@
       "worker": "claude_code"
     },
     {
-      "file": "DISC-AUTO-FX-0011.json",
-      "task_id": "DISC-AUTO-FX-0011",
-      "classification": "managed_lifecycle",
-      "autorun": true,
-      "worker": "claude_code"
-    },
-    {
-      "file": "DISC-AUTO-FX-0012.json",
-      "task_id": "DISC-AUTO-FX-0012",
-      "classification": "managed_lifecycle",
-      "autorun": true,
-      "worker": "claude_code"
-    },
-    {
-      "file": "DISC-AUTO-FX-0013.json",
-      "task_id": "DISC-AUTO-FX-0013",
-      "classification": "managed_lifecycle",
-      "autorun": true,
-      "worker": "claude_code"
-    },
-    {
       "file": "DISC-FX-0001-session-structure.json",
       "task_id": "DISC-FX-0001",
       "classification": "legacy_manual_backlog",
@@ -113,6 +85,13 @@
       "classification": "legacy_manual_backlog",
       "autorun": false,
       "worker": "windows_local"
+    },
+    {
+      "file": "STRUCT-FX-0081.json",
+      "task_id": "STRUCT-FX-0081",
+      "classification": "legacy_autorun_requires_adoption",
+      "autorun": true,
+      "worker": "claude_code"
     },
     {
       "file": "TRZ-SMOKE-001.json",

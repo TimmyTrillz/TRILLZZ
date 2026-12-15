@@ -1,0 +1,19 @@
+{
+  "decision": "DEVELOPMENT_DIAGNOSTIC_NOT_OPTIMISATION",
+  "source_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "spec_sha256": "9933034fec61d7ef7bbc03c21f00116a86d8eba3d7850cb507f9b3c54bfb830d",
+  "counts": {
+    "session_opens": 3132,
+    "contiguous_lookback": 3129,
+    "positive_volatility": 3129,
+    "width_under_40": 2397,
+    "three_decreasing_ranges": 635,
+    "extreme_2_5_sigma": 42,
+    "all_filters": 0
+  },
+  "limitations": [
+    "Individual filter counts overlap; they are not a cumulative funnel.",
+    "This analyses the same development data and cannot justify retroactive threshold optimisation.",
+    "No claims about 2021 or untouched holdout."
+  ]
+}

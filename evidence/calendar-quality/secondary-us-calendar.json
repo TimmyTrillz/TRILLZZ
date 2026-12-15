@@ -1,0 +1,14 @@
+{
+  "timestamp": "2026-11-26T00:22:23.242819+00:00",
+  "decision": "PARTIAL_US_CORROBORATION_ONLY",
+  "source": "https://huggingface.co/datasets/XOOMAR/us-economic-release-calendar/resolve/main/us-economic-release-calendar.csv",
+  "sha256": "7dc1700ea42611c2a48e905fa23b9666e8d28e60ff2b14570e0d77f1a41eaa1e",
+  "events": 497,
+  "first_utc": "2021-01-27T19:00:00+00:00",
+  "last_utc": "2028-02-16T19:00:00+00:00",
+  "limitations": [
+    "Coverage is partial, especially historical BLS releases and all Australian releases.",
+    "Data is retrospective and cannot establish point-in-time availability.",
+    "All release timestamps require source comparison before news-filter use."
+  ]
+}

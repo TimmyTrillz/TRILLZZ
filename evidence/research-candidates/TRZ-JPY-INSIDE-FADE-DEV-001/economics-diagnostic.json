@@ -1,0 +1,35 @@
+{
+  "decision": "DEVELOPMENT_DIAGNOSTIC_NOT_VALIDATION",
+  "data_sha256": "f72ce017506dec72e06dd4a063247afd5652590e93d253973179a7fe16d20cab",
+  "ledger_sha256": "c20eab002f6adf29a6ccac1a4eb9b77d4cdedbb768e290cc92b6dbf5bbe3e519",
+  "engine_sha256": "4fefa95dde9a2aa28ff465807ab7e05ec1b7dc7cd438db3c786238dbdd5e89a2",
+  "period": "2017 only",
+  "trades": 15,
+  "eligible_sessions": 259,
+  "trades_per_eligible_session": "0.05791505791505791505791505792",
+  "net_pips": "6.3",
+  "net_pips_per_trade": "0.42",
+  "additional_pips_per_trade_to_break_even": "0.42",
+  "midprice_move_pips_before_costs": "52.50",
+  "modeled_spread_pips": "4.20",
+  "assumed_slippage_pips": "24.0",
+  "assumed_commission_pips": "18.0",
+  "max_drawdown_pips": "26.5",
+  "trades_by_month": {
+    "2017-01": 1,
+    "2017-02": 2,
+    "2017-03": 1,
+    "2017-05": 3,
+    "2017-06": 2,
+    "2017-07": 2,
+    "2017-08": 2,
+    "2017-09": 1,
+    "2017-10": 1
+  },
+  "limitations": [
+    "Results use indicative M15 bid/ask bar opens, not tick fills.",
+    "Commission, slippage, and time exit are assumptions; no protective stop or broker account validation.",
+    "Only 15 development trades; the same period informed selection and is not an untouched holdout.",
+    "Pips in USDJPY do not directly translate into account USD without position size and currency conversion."
+  ]
+}

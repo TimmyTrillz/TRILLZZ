@@ -1,0 +1,26 @@
+{
+  "timestamp": "2026-11-25T22:42:09.964449+00:00",
+  "decision": "CALENDAR_INGESTED_FOR_RESEARCH_PROVENANCE_ONLY",
+  "source_url": "https://huggingface.co/datasets/Ehsanrs2/Forex_Factory_Calendar/resolve/main/forex_factory_cache.csv",
+  "source_description": "Community historical Forex Factory snapshot via Hugging Face (2007-01-01 to 2025-04-07)",
+  "source_sha256": "f4e92bca4168cfe6e4598d3d2a69ac933dfd6c7c94550e056498a418e3efaf5e",
+  "events": 65246,
+  "currencies": [
+    "AUD",
+    "EUR",
+    "GBP",
+    "JPY",
+    "USD"
+  ],
+  "first_utc": "2007-01-01T20:29:59Z",
+  "last_utc": "2025-04-07T18:00:00Z",
+  "output": "data\\calendar\\forex_factory_historical_2007_2025.json",
+  "limitations": [
+    "Community snapshot, not an official point-in-time release archive.",
+    "Snapshot ends 2025-04-07 and may be incomplete or retrospectively revised.",
+    "It may support conservative news-exclusion research only; no live or funded decision is authorized from it."
+  ],
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

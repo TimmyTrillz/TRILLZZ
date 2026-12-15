@@ -1,0 +1,13 @@
+const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
+const body={children:[],append(x){this.children.push(x)}};
+const document={createElement(){return {children:[],append(x){this.children.push(x)}}},querySelector(){return body}};
+const code=fs.readFileSync(process.argv[2],'utf8');
+const fn=code.slice(code.indexOf('function renderOffline'),code.indexOf(' async function load(){'));
+const obj={offline_research:{status:'QUEUE_CHECKED',global_dispatch_enabled:false,heartbeat_fresh:true,heartbeat_at:new Date().toISOString(),counts:{entries:5,verified_receipts:3,cached:1,blocked:2,completed_backtests:1,zero_trade_replays:1}}};
+vm.runInNewContext(fn+'\nrenderOffline(s);',{document,s:obj});
+assert.match(body.children[0].children[1].textContent,/Paid dispatch disabled/);
+assert.match(body.children[0].children[2].textContent,/1 new priced replays/);
+obj.offline_research.heartbeat_at='2024-01-01T00:00:00Z';
+vm.runInNewContext(fn+'\nrenderOffline(s);',{document,s:obj});
+assert.match(body.children[1].children[1].textContent,/stale or unverified/);
+console.log('PASS: patched dashboard renders distinct counters and stale state');

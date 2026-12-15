@@ -1,0 +1,2681 @@
+{
+  "receipt_id": "5f94d98d78ac5b7d9313491fcd0a58c6480d96da7e43d532a9d8e23173f7116e",
+  "job": {
+    "mechanism_id": "LOCAL-AUD-CHINA-PMI-DEMAND-SPILLOVER",
+    "rationale": "Test whether China's Caixin Manufacturing PMI surprise has a delayed effect on AUD/USD through Australian external demand and commodity exposure. Use the local calendar's 09:45 Shanghai releases in 2016 and 2017. Exclude weekend prints and exact forecast ties. Buy for a positive surprise, sell for a negative one, enter at 02:00 UTC and exit at 06:00 UTC or on the 25-pip protective stop. This tests third-country manufacturing information, distinct from local wage news, position crowding, and equity volatility. Use one position, $4,900 entry sizing, at least 95% complete execution windows and at least eight filled trades with positive after-cost performance in each year. Cap marked drawdown at $300. Forecast vintages remain unverified.",
+    "signal_archive": "C:/Users/joshp/Documents/Codex/2026-11-25/new-chat/outputs/trillzz-autonomy-kit/data/calendar/raw/forex_factory_cache.csv",
+    "development_years": [
+      2016,
+      2017
+    ],
+    "min_trades_per_year": 8,
+    "max_drawdown_usd": 300,
+    "stress_extra_slippage_each_fill": 1.0,
+    "spec": {
+      "candidate_id": "OFFLINE-AUD-CHINA-PMI-001",
+      "adapter": "aud_china_pmi_spillover_v1",
+      "pair": "AUDUSD",
+      "direction": "continuation",
+      "entry_hour_utc": 2,
+      "max_hold_bars": 16,
+      "stop_pips": 25,
+      "pip_size": 0.0001,
+      "commission_pips_round_trip": 1.4,
+      "slippage_pips_each_fill": 0.8
+    }
+  },
+  "job_sha256": "d4e4d55c0acae4d9c645af8e9ff5dcc175d12c59ca2a7365e6db7670edc06a72",
+  "input_sha256": {
+    "2016": [
+      "cc8b80fc155220b72106dbd49ac5a476761890f0402d04be2fcd76dc70aa140a",
+      "ed908f7c541ca34480dbcf5d74c919c1493834e870b14b77fba803b5b196b035"
+    ],
+    "2017": [
+      "12ee1eddf67c314efbd6b8b7af9146687fa2ef7baf10e0ec416a16b5bde3fa83",
+      "b6ef42573522db50a49a2e455eeac9be008acfa68a6aa54592b917f559027a03"
+    ],
+    "signal_archive": "f4e92bca4168cfe6e4598d3d2a69ac933dfd6c7c94550e056498a418e3efaf5e",
+    "peer_prices": {},
+    "risk_profile_sha256": "e391dacc681d4f96e230b3b0a8d6ab64cb8abeff795c2349f82fba85d69c1e07"
+  },
+  "engine_sha256": "34e696ec81c699641f9fd509d2e2345de3c0098e97949e201b05056bf913056b",
+  "runner_sha256": "b0284c7f78929e80c1391cfa39bee950d86efdd66193b132abc1260405e963b9",
+  "first_failure": "AFTER_COST_LOSS",
+  "next_action": "Keep this stopped rule research-only. Review the annual economics and the cost-adjusted stop exits.",
+  "result": {
+    "coverage": {
+      "2016": {
+        "signals": 10,
+        "complete": 10,
+        "missing_execution_dates": []
+      },
+      "2017": {
+        "signals": 9,
+        "complete": 9,
+        "missing_execution_dates": []
+      }
+    },
+    "account_replays": {
+      "phase1_base": {
+        "trades": [
+          {
+            "entry_utc": "2016-01-04T02:00:00+00:00",
+            "exit_utc": "2016-01-04T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "1.8600000",
+            "stop": "0.72485",
+            "entry": "0.72227",
+            "exit": "0.72182",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06780411529467115004082084492",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4336.0200000"
+            },
+            "signal": {
+              "release_utc": "2016-01-04T01:45:00+00:00",
+              "actual_pmi": "48.2",
+              "archived_forecast": "48.9",
+              "surprise_index_points": "-0.7"
+            }
+          },
+          {
+            "entry_utc": "2016-02-01T02:00:00+00:00",
+            "exit_utc": "2016-02-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "6.6600000",
+            "stop": "0.70382",
+            "entry": "0.70640",
+            "exit": "0.70765",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06935598018400566171266808209",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4239.0000000"
+            },
+            "signal": {
+              "release_utc": "2016-02-01T01:45:00+00:00",
+              "actual_pmi": "48.4",
+              "archived_forecast": "48.1",
+              "surprise_index_points": "0.3"
+            }
+          },
+          {
+            "entry_utc": "2016-03-01T02:00:00+00:00",
+            "exit_utc": "2016-03-01T04:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-16.8000000",
+            "stop": "0.71386",
+            "entry": "0.71128",
+            "exit": "0.71394",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06885503906469563262323646788",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4269.8400000"
+            },
+            "signal": {
+              "release_utc": "2016-03-01T01:45:00+00:00",
+              "actual_pmi": "48.0",
+              "archived_forecast": "48.4",
+              "surprise_index_points": "-0.4"
+            }
+          },
+          {
+            "entry_utc": "2016-04-01T02:00:00+00:00",
+            "exit_utc": "2016-04-01T04:14:59.999999+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-16.8000000",
+            "stop": "0.76453",
+            "entry": "0.76711",
+            "exit": "0.76445",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "291.7100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06386778065979327693851748543",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4603.2600000"
+            },
+            "signal": {
+              "release_utc": "2016-04-01T01:45:00+00:00",
+              "actual_pmi": "49.7",
+              "archived_forecast": "48.3",
+              "surprise_index_points": "1.4"
+            }
+          },
+          {
+            "entry_utc": "2016-05-03T02:00:00+00:00",
+            "exit_utc": "2016-05-03T04:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-16.8000000",
+            "stop": "0.77118",
+            "entry": "0.76860",
+            "exit": "0.77126",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "274.9100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06372160162295018011105764854",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4613.8200000"
+            },
+            "signal": {
+              "release_utc": "2016-05-03T01:45:00+00:00",
+              "actual_pmi": "49.4",
+              "archived_forecast": "49.8",
+              "surprise_index_points": "-0.4"
+            }
+          },
+          {
+            "entry_utc": "2016-06-01T02:00:00+00:00",
+            "exit_utc": "2016-06-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "4.6200000",
+            "stop": "0.73083",
+            "entry": "0.72825",
+            "exit": "0.72734",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.1100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06725041859954434410255002608",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4371.7200000"
+            },
+            "signal": {
+              "release_utc": "2016-06-01T01:45:00+00:00",
+              "actual_pmi": "49.2",
+              "archived_forecast": "49.3",
+              "surprise_index_points": "-0.1"
+            }
+          },
+          {
+            "entry_utc": "2016-07-01T02:00:00+00:00",
+            "exit_utc": "2016-07-01T04:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-16.8000000",
+            "stop": "0.74688",
+            "entry": "0.74430",
+            "exit": "0.74696",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "262.7300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06580184245158864448204549727",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4467.9600000"
+            },
+            "signal": {
+              "release_utc": "2016-07-01T01:45:00+00:00",
+              "actual_pmi": "48.6",
+              "archived_forecast": "49.1",
+              "surprise_index_points": "-0.5"
+            }
+          },
+          {
+            "entry_utc": "2016-08-01T02:00:00+00:00",
+            "exit_utc": "2016-08-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "5.6400000",
+            "stop": "0.75706",
+            "entry": "0.75964",
+            "exit": "0.76072",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "245.9300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06449574854555505830942164425",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4558.4400000"
+            },
+            "signal": {
+              "release_utc": "2016-08-01T01:45:00+00:00",
+              "actual_pmi": "50.6",
+              "archived_forecast": "48.8",
+              "surprise_index_points": "1.8"
+            }
+          },
+          {
+            "entry_utc": "2016-09-01T02:00:00+00:00",
+            "exit_utc": "2016-09-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "0.7200000",
+            "stop": "0.75659",
+            "entry": "0.75401",
+            "exit": "0.75375",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "251.5700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06495400196187597762400912007",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4526.2800000"
+            },
+            "signal": {
+              "release_utc": "2016-09-01T01:45:00+00:00",
+              "actual_pmi": "50.0",
+              "archived_forecast": "50.1",
+              "surprise_index_points": "-0.1"
+            }
+          },
+          {
+            "entry_utc": "2016-11-01T02:00:00+00:00",
+            "exit_utc": "2016-11-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "23.2200000",
+            "stop": "0.75873",
+            "entry": "0.76131",
+            "exit": "0.76532",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "252.2900000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06435429006711233106998857383",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4568.4600000"
+            },
+            "signal": {
+              "release_utc": "2016-11-01T01:45:00+00:00",
+              "actual_pmi": "51.2",
+              "archived_forecast": "50.2",
+              "surprise_index_points": "1.0"
+            }
+          },
+          {
+            "entry_utc": "2017-01-03T02:00:00+00:00",
+            "exit_utc": "2017-01-03T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "5.6400000",
+            "stop": "0.7192",
+            "entry": "0.72178",
+            "exit": "0.72286",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "275.5100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06787831772593782900205020225",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4331.2800000"
+            },
+            "signal": {
+              "release_utc": "2017-01-03T01:45:00+00:00",
+              "actual_pmi": "51.9",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "1.0"
+            }
+          },
+          {
+            "entry_utc": "2017-02-03T02:00:00+00:00",
+            "exit_utc": "2017-02-03T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-1.0200000",
+            "stop": "0.76784",
+            "entry": "0.76526",
+            "exit": "0.76529",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "281.1500000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06400292584803876748651366920",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4593.5400000"
+            },
+            "signal": {
+              "release_utc": "2017-02-03T01:45:00+00:00",
+              "actual_pmi": "51.0",
+              "archived_forecast": "51.8",
+              "surprise_index_points": "-0.8"
+            }
+          },
+          {
+            "entry_utc": "2017-03-01T02:00:00+00:00",
+            "exit_utc": "2017-03-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-5.8800000",
+            "stop": "0.7642",
+            "entry": "0.76678",
+            "exit": "0.76594",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "280.1300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06389526392655956603379929063",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4601.2800000"
+            },
+            "signal": {
+              "release_utc": "2017-03-01T01:45:00+00:00",
+              "actual_pmi": "51.7",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "0.8"
+            }
+          },
+          {
+            "entry_utc": "2017-05-02T02:00:00+00:00",
+            "exit_utc": "2017-05-02T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-0.2400000",
+            "stop": "0.75649",
+            "entry": "0.75391",
+            "exit": "0.75381",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "274.2500000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06496433590539071407737384987",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4525.5600000"
+            },
+            "signal": {
+              "release_utc": "2017-05-02T01:45:00+00:00",
+              "actual_pmi": "50.3",
+              "archived_forecast": "51.4",
+              "surprise_index_points": "-1.1"
+            }
+          },
+          {
+            "entry_utc": "2017-06-01T02:00:00+00:00",
+            "exit_utc": "2017-06-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "3.4800000",
+            "stop": "0.74383",
+            "entry": "0.74125",
+            "exit": "0.74053",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "274.0100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06607246396353878723318186109",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4449.6600000"
+            },
+            "signal": {
+              "release_utc": "2017-06-01T01:45:00+00:00",
+              "actual_pmi": "49.6",
+              "archived_forecast": "50.2",
+              "surprise_index_points": "-0.6"
+            }
+          },
+          {
+            "entry_utc": "2017-07-03T02:00:00+00:00",
+            "exit_utc": "2017-07-03T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-6.7800000",
+            "stop": "0.76575",
+            "entry": "0.76833",
+            "exit": "0.76734",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "277.4900000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06376638080241531434223026170",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4610.5800000"
+            },
+            "signal": {
+              "release_utc": "2017-07-03T01:45:00+00:00",
+              "actual_pmi": "50.4",
+              "archived_forecast": "49.9",
+              "surprise_index_points": "0.5"
+            }
+          },
+          {
+            "entry_utc": "2017-08-01T02:00:00+00:00",
+            "exit_utc": "2017-08-01T04:29:59.999999+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-16.8000000",
+            "stop": "0.80165",
+            "entry": "0.80423",
+            "exit": "0.80157",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "270.7100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06092026904380043017169569704",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4825.9800000"
+            },
+            "signal": {
+              "release_utc": "2017-08-01T01:45:00+00:00",
+              "actual_pmi": "51.1",
+              "archived_forecast": "50.5",
+              "surprise_index_points": "0.6"
+            }
+          },
+          {
+            "entry_utc": "2017-09-01T02:00:00+00:00",
+            "exit_utc": "2017-09-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-10.7400000",
+            "stop": "0.7923",
+            "entry": "0.79488",
+            "exit": "0.79323",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "253.9100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06163677073637072630758006491",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4769.8800000"
+            },
+            "signal": {
+              "release_utc": "2017-09-01T01:45:00+00:00",
+              "actual_pmi": "51.6",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "0.7"
+            }
+          },
+          {
+            "entry_utc": "2017-12-01T02:00:00+00:00",
+            "exit_utc": "2017-12-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-1.8000000",
+            "stop": "0.75903",
+            "entry": "0.75645",
+            "exit": "0.75661",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "243.1700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06474544469549820959025382857",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4540.8600000"
+            },
+            "signal": {
+              "release_utc": "2017-12-01T01:45:00+00:00",
+              "actual_pmi": "50.8",
+              "archived_forecast": "51.2",
+              "surprise_index_points": "-0.4"
+            }
+          }
+        ],
+        "rejections": [],
+        "breaches": [],
+        "brake_signal_checks": {
+          "drawdown_brake": 0,
+          "finish_line_brake": 0,
+          "phase_entry_lock": 0
+        },
+        "years": {
+          "2016": {
+            "trades": 10,
+            "net_usd": "-24.4800000"
+          },
+          "2017": {
+            "trades": 9,
+            "net_usd": "-34.1400000"
+          }
+        },
+        "net_usd": "-58.6200000",
+        "max_marked_drawdown_usd": "69.6000000",
+        "max_daily_loss_usd": "16.8000000",
+        "max_total_loss_usd": "59.4000000",
+        "max_funded_risk_proxy_usd": null,
+        "stop_exits": 5
+      },
+      "phase1_stress": {
+        "trades": [
+          {
+            "entry_utc": "2016-01-04T02:00:00+00:00",
+            "exit_utc": "2016-01-04T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "0.6600000",
+            "stop": "0.72485",
+            "entry": "0.72217",
+            "exit": "0.72192",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06780411529467115004082084492",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4336.0200000"
+            },
+            "signal": {
+              "release_utc": "2016-01-04T01:45:00+00:00",
+              "actual_pmi": "48.2",
+              "archived_forecast": "48.9",
+              "surprise_index_points": "-0.7"
+            }
+          },
+          {
+            "entry_utc": "2016-02-01T02:00:00+00:00",
+            "exit_utc": "2016-02-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "5.4600000",
+            "stop": "0.70382",
+            "entry": "0.70650",
+            "exit": "0.70755",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06935598018400566171266808209",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4239.0000000"
+            },
+            "signal": {
+              "release_utc": "2016-02-01T01:45:00+00:00",
+              "actual_pmi": "48.4",
+              "archived_forecast": "48.1",
+              "surprise_index_points": "0.3"
+            }
+          },
+          {
+            "entry_utc": "2016-03-01T02:00:00+00:00",
+            "exit_utc": "2016-03-01T04:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-19.6200000",
+            "stop": "0.71386",
+            "entry": "0.71118",
+            "exit": "0.71431",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06885503906469563262323646788",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4269.8400000"
+            },
+            "signal": {
+              "release_utc": "2016-03-01T01:45:00+00:00",
+              "actual_pmi": "48.0",
+              "archived_forecast": "48.4",
+              "surprise_index_points": "-0.4"
+            }
+          },
+          {
+            "entry_utc": "2016-04-01T02:00:00+00:00",
+            "exit_utc": "2016-04-01T04:14:59.999999+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-18.0600000",
+            "stop": "0.76453",
+            "entry": "0.76721",
+            "exit": "0.76434",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "286.4900000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06386778065979327693851748543",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4603.2600000"
+            },
+            "signal": {
+              "release_utc": "2016-04-01T01:45:00+00:00",
+              "actual_pmi": "49.7",
+              "archived_forecast": "48.3",
+              "surprise_index_points": "1.4"
+            }
+          },
+          {
+            "entry_utc": "2016-05-03T02:00:00+00:00",
+            "exit_utc": "2016-05-03T04:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-23.4600000",
+            "stop": "0.77118",
+            "entry": "0.76850",
+            "exit": "0.77227",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "268.4300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06372160162295018011105764854",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4613.8200000"
+            },
+            "signal": {
+              "release_utc": "2016-05-03T01:45:00+00:00",
+              "actual_pmi": "49.4",
+              "archived_forecast": "49.8",
+              "surprise_index_points": "-0.4"
+            }
+          },
+          {
+            "entry_utc": "2016-06-01T02:00:00+00:00",
+            "exit_utc": "2016-06-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "3.4200000",
+            "stop": "0.73083",
+            "entry": "0.72815",
+            "exit": "0.72744",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.9700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06725041859954434410255002608",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4371.7200000"
+            },
+            "signal": {
+              "release_utc": "2016-06-01T01:45:00+00:00",
+              "actual_pmi": "49.2",
+              "archived_forecast": "49.3",
+              "surprise_index_points": "-0.1"
+            }
+          },
+          {
+            "entry_utc": "2016-07-01T02:00:00+00:00",
+            "exit_utc": "2016-07-01T04:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-18.2400000",
+            "stop": "0.74688",
+            "entry": "0.74420",
+            "exit": "0.74710",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "248.3900000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06580184245158864448204549727",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4467.9600000"
+            },
+            "signal": {
+              "release_utc": "2016-07-01T01:45:00+00:00",
+              "actual_pmi": "48.6",
+              "archived_forecast": "49.1",
+              "surprise_index_points": "-0.5"
+            }
+          },
+          {
+            "entry_utc": "2016-08-01T02:00:00+00:00",
+            "exit_utc": "2016-08-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "4.4400000",
+            "stop": "0.75706",
+            "entry": "0.75974",
+            "exit": "0.76062",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "230.1500000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06449574854555505830942164425",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4558.4400000"
+            },
+            "signal": {
+              "release_utc": "2016-08-01T01:45:00+00:00",
+              "actual_pmi": "50.6",
+              "archived_forecast": "48.8",
+              "surprise_index_points": "1.8"
+            }
+          },
+          {
+            "entry_utc": "2016-09-01T02:00:00+00:00",
+            "exit_utc": "2016-09-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-0.4800000",
+            "stop": "0.75659",
+            "entry": "0.75391",
+            "exit": "0.75385",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "234.5900000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06495400196187597762400912007",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4526.2800000"
+            },
+            "signal": {
+              "release_utc": "2016-09-01T01:45:00+00:00",
+              "actual_pmi": "50.0",
+              "archived_forecast": "50.1",
+              "surprise_index_points": "-0.1"
+            }
+          },
+          {
+            "entry_utc": "2016-11-01T02:00:00+00:00",
+            "exit_utc": "2016-11-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "22.0200000",
+            "stop": "0.75873",
+            "entry": "0.76141",
+            "exit": "0.76522",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "234.1100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06435429006711233106998857383",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4568.4600000"
+            },
+            "signal": {
+              "release_utc": "2016-11-01T01:45:00+00:00",
+              "actual_pmi": "51.2",
+              "archived_forecast": "50.2",
+              "surprise_index_points": "1.0"
+            }
+          },
+          {
+            "entry_utc": "2017-01-03T02:00:00+00:00",
+            "exit_utc": "2017-01-03T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "4.4400000",
+            "stop": "0.7192",
+            "entry": "0.72188",
+            "exit": "0.72276",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "256.1300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06787831772593782900205020225",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4331.2800000"
+            },
+            "signal": {
+              "release_utc": "2017-01-03T01:45:00+00:00",
+              "actual_pmi": "51.9",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "1.0"
+            }
+          },
+          {
+            "entry_utc": "2017-02-03T02:00:00+00:00",
+            "exit_utc": "2017-02-03T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-2.2200000",
+            "stop": "0.76784",
+            "entry": "0.76516",
+            "exit": "0.76539",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "260.5700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06400292584803876748651366920",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4593.5400000"
+            },
+            "signal": {
+              "release_utc": "2017-02-03T01:45:00+00:00",
+              "actual_pmi": "51.0",
+              "archived_forecast": "51.8",
+              "surprise_index_points": "-0.8"
+            }
+          },
+          {
+            "entry_utc": "2017-03-01T02:00:00+00:00",
+            "exit_utc": "2017-03-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-7.0800000",
+            "stop": "0.7642",
+            "entry": "0.76688",
+            "exit": "0.76584",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.3500000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06389526392655956603379929063",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4601.2800000"
+            },
+            "signal": {
+              "release_utc": "2017-03-01T01:45:00+00:00",
+              "actual_pmi": "51.7",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "0.8"
+            }
+          },
+          {
+            "entry_utc": "2017-05-02T02:00:00+00:00",
+            "exit_utc": "2017-05-02T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-1.4400000",
+            "stop": "0.75649",
+            "entry": "0.75381",
+            "exit": "0.75391",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "251.2700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06496433590539071407737384987",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4525.5600000"
+            },
+            "signal": {
+              "release_utc": "2017-05-02T01:45:00+00:00",
+              "actual_pmi": "50.3",
+              "archived_forecast": "51.4",
+              "surprise_index_points": "-1.1"
+            }
+          },
+          {
+            "entry_utc": "2017-06-01T02:00:00+00:00",
+            "exit_utc": "2017-06-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "2.2800000",
+            "stop": "0.74383",
+            "entry": "0.74115",
+            "exit": "0.74063",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "249.8300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06607246396353878723318186109",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4449.6600000"
+            },
+            "signal": {
+              "release_utc": "2017-06-01T01:45:00+00:00",
+              "actual_pmi": "49.6",
+              "archived_forecast": "50.2",
+              "surprise_index_points": "-0.6"
+            }
+          },
+          {
+            "entry_utc": "2017-07-03T02:00:00+00:00",
+            "exit_utc": "2017-07-03T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-7.9800000",
+            "stop": "0.76575",
+            "entry": "0.76843",
+            "exit": "0.76724",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "252.1100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06376638080241531434223026170",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4610.5800000"
+            },
+            "signal": {
+              "release_utc": "2017-07-03T01:45:00+00:00",
+              "actual_pmi": "50.4",
+              "archived_forecast": "49.9",
+              "surprise_index_points": "0.5"
+            }
+          },
+          {
+            "entry_utc": "2017-08-01T02:00:00+00:00",
+            "exit_utc": "2017-08-01T04:29:59.999999+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-18.1200000",
+            "stop": "0.80165",
+            "entry": "0.80433",
+            "exit": "0.80145",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.1300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06092026904380043017169569704",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4825.9800000"
+            },
+            "signal": {
+              "release_utc": "2017-08-01T01:45:00+00:00",
+              "actual_pmi": "51.1",
+              "archived_forecast": "50.5",
+              "surprise_index_points": "0.6"
+            }
+          },
+          {
+            "entry_utc": "2017-09-01T02:00:00+00:00",
+            "exit_utc": "2017-09-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-11.9400000",
+            "stop": "0.7923",
+            "entry": "0.79498",
+            "exit": "0.79313",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "226.0100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06163677073637072630758006491",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4769.8800000"
+            },
+            "signal": {
+              "release_utc": "2017-09-01T01:45:00+00:00",
+              "actual_pmi": "51.6",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "0.7"
+            }
+          },
+          {
+            "entry_utc": "2017-12-01T02:00:00+00:00",
+            "exit_utc": "2017-12-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-3.0000000",
+            "stop": "0.75903",
+            "entry": "0.75635",
+            "exit": "0.75671",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "214.0700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06474544469549820959025382857",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4540.8600000"
+            },
+            "signal": {
+              "release_utc": "2017-12-01T01:45:00+00:00",
+              "actual_pmi": "50.8",
+              "archived_forecast": "51.2",
+              "surprise_index_points": "-0.4"
+            }
+          }
+        ],
+        "rejections": [],
+        "breaches": [],
+        "brake_signal_checks": {
+          "drawdown_brake": 0,
+          "finish_line_brake": 0,
+          "phase_entry_lock": 0
+        },
+        "years": {
+          "2016": {
+            "trades": 10,
+            "net_usd": "-43.8600000"
+          },
+          "2017": {
+            "trades": 9,
+            "net_usd": "-45.0600000"
+          }
+        },
+        "net_usd": "-88.9200000",
+        "max_marked_drawdown_usd": "97.5000000",
+        "max_daily_loss_usd": "23.4600000",
+        "max_total_loss_usd": "89.1000000",
+        "max_funded_risk_proxy_usd": null,
+        "stop_exits": 5
+      },
+      "funded_base": {
+        "trades": [
+          {
+            "entry_utc": "2016-01-04T02:00:00+00:00",
+            "exit_utc": "2016-01-04T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "1.8600000",
+            "stop": "0.72485",
+            "entry": "0.72227",
+            "exit": "0.72182",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06780411529467115004082084492",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4336.0200000"
+            },
+            "signal": {
+              "release_utc": "2016-01-04T01:45:00+00:00",
+              "actual_pmi": "48.2",
+              "archived_forecast": "48.9",
+              "surprise_index_points": "-0.7"
+            }
+          },
+          {
+            "entry_utc": "2016-02-01T02:00:00+00:00",
+            "exit_utc": "2016-02-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "6.6600000",
+            "stop": "0.70382",
+            "entry": "0.70640",
+            "exit": "0.70765",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06935598018400566171266808209",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4239.0000000"
+            },
+            "signal": {
+              "release_utc": "2016-02-01T01:45:00+00:00",
+              "actual_pmi": "48.4",
+              "archived_forecast": "48.1",
+              "surprise_index_points": "0.3"
+            }
+          },
+          {
+            "entry_utc": "2016-03-01T02:00:00+00:00",
+            "exit_utc": "2016-03-01T04:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-16.8000000",
+            "stop": "0.71386",
+            "entry": "0.71128",
+            "exit": "0.71394",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06885503906469563262323646788",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4269.8400000"
+            },
+            "signal": {
+              "release_utc": "2016-03-01T01:45:00+00:00",
+              "actual_pmi": "48.0",
+              "archived_forecast": "48.4",
+              "surprise_index_points": "-0.4"
+            }
+          },
+          {
+            "entry_utc": "2016-04-01T02:00:00+00:00",
+            "exit_utc": "2016-04-01T04:14:59.999999+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-16.8000000",
+            "stop": "0.76453",
+            "entry": "0.76711",
+            "exit": "0.76445",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "291.7100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06386778065979327693851748543",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4603.2600000"
+            },
+            "signal": {
+              "release_utc": "2016-04-01T01:45:00+00:00",
+              "actual_pmi": "49.7",
+              "archived_forecast": "48.3",
+              "surprise_index_points": "1.4"
+            }
+          },
+          {
+            "entry_utc": "2016-05-03T02:00:00+00:00",
+            "exit_utc": "2016-05-03T04:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-16.8000000",
+            "stop": "0.77118",
+            "entry": "0.76860",
+            "exit": "0.77126",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "274.9100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06372160162295018011105764854",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4613.8200000"
+            },
+            "signal": {
+              "release_utc": "2016-05-03T01:45:00+00:00",
+              "actual_pmi": "49.4",
+              "archived_forecast": "49.8",
+              "surprise_index_points": "-0.4"
+            }
+          },
+          {
+            "entry_utc": "2016-06-01T02:00:00+00:00",
+            "exit_utc": "2016-06-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "4.6200000",
+            "stop": "0.73083",
+            "entry": "0.72825",
+            "exit": "0.72734",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.1100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06725041859954434410255002608",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4371.7200000"
+            },
+            "signal": {
+              "release_utc": "2016-06-01T01:45:00+00:00",
+              "actual_pmi": "49.2",
+              "archived_forecast": "49.3",
+              "surprise_index_points": "-0.1"
+            }
+          },
+          {
+            "entry_utc": "2016-07-01T02:00:00+00:00",
+            "exit_utc": "2016-07-01T04:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-16.8000000",
+            "stop": "0.74688",
+            "entry": "0.74430",
+            "exit": "0.74696",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "262.7300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06580184245158864448204549727",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4467.9600000"
+            },
+            "signal": {
+              "release_utc": "2016-07-01T01:45:00+00:00",
+              "actual_pmi": "48.6",
+              "archived_forecast": "49.1",
+              "surprise_index_points": "-0.5"
+            }
+          },
+          {
+            "entry_utc": "2016-08-01T02:00:00+00:00",
+            "exit_utc": "2016-08-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "5.6400000",
+            "stop": "0.75706",
+            "entry": "0.75964",
+            "exit": "0.76072",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "245.9300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06449574854555505830942164425",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4558.4400000"
+            },
+            "signal": {
+              "release_utc": "2016-08-01T01:45:00+00:00",
+              "actual_pmi": "50.6",
+              "archived_forecast": "48.8",
+              "surprise_index_points": "1.8"
+            }
+          },
+          {
+            "entry_utc": "2016-09-01T02:00:00+00:00",
+            "exit_utc": "2016-09-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "0.7200000",
+            "stop": "0.75659",
+            "entry": "0.75401",
+            "exit": "0.75375",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "251.5700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06495400196187597762400912007",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4526.2800000"
+            },
+            "signal": {
+              "release_utc": "2016-09-01T01:45:00+00:00",
+              "actual_pmi": "50.0",
+              "archived_forecast": "50.1",
+              "surprise_index_points": "-0.1"
+            }
+          },
+          {
+            "entry_utc": "2016-11-01T02:00:00+00:00",
+            "exit_utc": "2016-11-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "23.2200000",
+            "stop": "0.75873",
+            "entry": "0.76131",
+            "exit": "0.76532",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "252.2900000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06435429006711233106998857383",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4568.4600000"
+            },
+            "signal": {
+              "release_utc": "2016-11-01T01:45:00+00:00",
+              "actual_pmi": "51.2",
+              "archived_forecast": "50.2",
+              "surprise_index_points": "1.0"
+            }
+          },
+          {
+            "entry_utc": "2017-01-03T02:00:00+00:00",
+            "exit_utc": "2017-01-03T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "5.6400000",
+            "stop": "0.7192",
+            "entry": "0.72178",
+            "exit": "0.72286",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "275.5100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06787831772593782900205020225",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4331.2800000"
+            },
+            "signal": {
+              "release_utc": "2017-01-03T01:45:00+00:00",
+              "actual_pmi": "51.9",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "1.0"
+            }
+          },
+          {
+            "entry_utc": "2017-02-03T02:00:00+00:00",
+            "exit_utc": "2017-02-03T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-1.0200000",
+            "stop": "0.76784",
+            "entry": "0.76526",
+            "exit": "0.76529",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "281.1500000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06400292584803876748651366920",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4593.5400000"
+            },
+            "signal": {
+              "release_utc": "2017-02-03T01:45:00+00:00",
+              "actual_pmi": "51.0",
+              "archived_forecast": "51.8",
+              "surprise_index_points": "-0.8"
+            }
+          },
+          {
+            "entry_utc": "2017-03-01T02:00:00+00:00",
+            "exit_utc": "2017-03-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-5.8800000",
+            "stop": "0.7642",
+            "entry": "0.76678",
+            "exit": "0.76594",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "280.1300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06389526392655956603379929063",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4601.2800000"
+            },
+            "signal": {
+              "release_utc": "2017-03-01T01:45:00+00:00",
+              "actual_pmi": "51.7",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "0.8"
+            }
+          },
+          {
+            "entry_utc": "2017-05-02T02:00:00+00:00",
+            "exit_utc": "2017-05-02T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-0.2400000",
+            "stop": "0.75649",
+            "entry": "0.75391",
+            "exit": "0.75381",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "274.2500000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06496433590539071407737384987",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4525.5600000"
+            },
+            "signal": {
+              "release_utc": "2017-05-02T01:45:00+00:00",
+              "actual_pmi": "50.3",
+              "archived_forecast": "51.4",
+              "surprise_index_points": "-1.1"
+            }
+          },
+          {
+            "entry_utc": "2017-06-01T02:00:00+00:00",
+            "exit_utc": "2017-06-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "3.4800000",
+            "stop": "0.74383",
+            "entry": "0.74125",
+            "exit": "0.74053",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "274.0100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06607246396353878723318186109",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4449.6600000"
+            },
+            "signal": {
+              "release_utc": "2017-06-01T01:45:00+00:00",
+              "actual_pmi": "49.6",
+              "archived_forecast": "50.2",
+              "surprise_index_points": "-0.6"
+            }
+          },
+          {
+            "entry_utc": "2017-07-03T02:00:00+00:00",
+            "exit_utc": "2017-07-03T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-6.7800000",
+            "stop": "0.76575",
+            "entry": "0.76833",
+            "exit": "0.76734",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "277.4900000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06376638080241531434223026170",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4610.5800000"
+            },
+            "signal": {
+              "release_utc": "2017-07-03T01:45:00+00:00",
+              "actual_pmi": "50.4",
+              "archived_forecast": "49.9",
+              "surprise_index_points": "0.5"
+            }
+          },
+          {
+            "entry_utc": "2017-08-01T02:00:00+00:00",
+            "exit_utc": "2017-08-01T04:29:59.999999+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-16.8000000",
+            "stop": "0.80165",
+            "entry": "0.80423",
+            "exit": "0.80157",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "270.7100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06092026904380043017169569704",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4825.9800000"
+            },
+            "signal": {
+              "release_utc": "2017-08-01T01:45:00+00:00",
+              "actual_pmi": "51.1",
+              "archived_forecast": "50.5",
+              "surprise_index_points": "0.6"
+            }
+          },
+          {
+            "entry_utc": "2017-09-01T02:00:00+00:00",
+            "exit_utc": "2017-09-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-10.7400000",
+            "stop": "0.7923",
+            "entry": "0.79488",
+            "exit": "0.79323",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "253.9100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06163677073637072630758006491",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4769.8800000"
+            },
+            "signal": {
+              "release_utc": "2017-09-01T01:45:00+00:00",
+              "actual_pmi": "51.6",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "0.7"
+            }
+          },
+          {
+            "entry_utc": "2017-12-01T02:00:00+00:00",
+            "exit_utc": "2017-12-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-1.8000000",
+            "stop": "0.75903",
+            "entry": "0.75645",
+            "exit": "0.75661",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "243.1700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06474544469549820959025382857",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4540.8600000"
+            },
+            "signal": {
+              "release_utc": "2017-12-01T01:45:00+00:00",
+              "actual_pmi": "50.8",
+              "archived_forecast": "51.2",
+              "surprise_index_points": "-0.4"
+            }
+          }
+        ],
+        "rejections": [],
+        "breaches": [],
+        "brake_signal_checks": {
+          "drawdown_brake": 0,
+          "finish_line_brake": 0,
+          "phase_entry_lock": 0
+        },
+        "years": {
+          "2016": {
+            "trades": 10,
+            "net_usd": "-24.4800000"
+          },
+          "2017": {
+            "trades": 9,
+            "net_usd": "-34.1400000"
+          }
+        },
+        "net_usd": "-58.6200000",
+        "max_marked_drawdown_usd": "69.6000000",
+        "max_daily_loss_usd": "16.8000000",
+        "max_total_loss_usd": "59.4000000",
+        "max_funded_risk_proxy_usd": "15.4800000",
+        "stop_exits": 5
+      },
+      "funded_stress": {
+        "trades": [
+          {
+            "entry_utc": "2016-01-04T02:00:00+00:00",
+            "exit_utc": "2016-01-04T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "0.6600000",
+            "stop": "0.72485",
+            "entry": "0.72217",
+            "exit": "0.72192",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06780411529467115004082084492",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4336.0200000"
+            },
+            "signal": {
+              "release_utc": "2016-01-04T01:45:00+00:00",
+              "actual_pmi": "48.2",
+              "archived_forecast": "48.9",
+              "surprise_index_points": "-0.7"
+            }
+          },
+          {
+            "entry_utc": "2016-02-01T02:00:00+00:00",
+            "exit_utc": "2016-02-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "5.4600000",
+            "stop": "0.70382",
+            "entry": "0.70650",
+            "exit": "0.70755",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06935598018400566171266808209",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4239.0000000"
+            },
+            "signal": {
+              "release_utc": "2016-02-01T01:45:00+00:00",
+              "actual_pmi": "48.4",
+              "archived_forecast": "48.1",
+              "surprise_index_points": "0.3"
+            }
+          },
+          {
+            "entry_utc": "2016-03-01T02:00:00+00:00",
+            "exit_utc": "2016-03-01T04:14:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-19.6200000",
+            "stop": "0.71386",
+            "entry": "0.71118",
+            "exit": "0.71431",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "299.99",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06885503906469563262323646788",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4269.8400000"
+            },
+            "signal": {
+              "release_utc": "2016-03-01T01:45:00+00:00",
+              "actual_pmi": "48.0",
+              "archived_forecast": "48.4",
+              "surprise_index_points": "-0.4"
+            }
+          },
+          {
+            "entry_utc": "2016-04-01T02:00:00+00:00",
+            "exit_utc": "2016-04-01T04:14:59.999999+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-18.0600000",
+            "stop": "0.76453",
+            "entry": "0.76721",
+            "exit": "0.76434",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "286.4900000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06386778065979327693851748543",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4603.2600000"
+            },
+            "signal": {
+              "release_utc": "2016-04-01T01:45:00+00:00",
+              "actual_pmi": "49.7",
+              "archived_forecast": "48.3",
+              "surprise_index_points": "1.4"
+            }
+          },
+          {
+            "entry_utc": "2016-05-03T02:00:00+00:00",
+            "exit_utc": "2016-05-03T04:29:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-23.4600000",
+            "stop": "0.77118",
+            "entry": "0.76850",
+            "exit": "0.77227",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "268.4300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06372160162295018011105764854",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4613.8200000"
+            },
+            "signal": {
+              "release_utc": "2016-05-03T01:45:00+00:00",
+              "actual_pmi": "49.4",
+              "archived_forecast": "49.8",
+              "surprise_index_points": "-0.4"
+            }
+          },
+          {
+            "entry_utc": "2016-06-01T02:00:00+00:00",
+            "exit_utc": "2016-06-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "3.4200000",
+            "stop": "0.73083",
+            "entry": "0.72815",
+            "exit": "0.72744",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.9700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06725041859954434410255002608",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4371.7200000"
+            },
+            "signal": {
+              "release_utc": "2016-06-01T01:45:00+00:00",
+              "actual_pmi": "49.2",
+              "archived_forecast": "49.3",
+              "surprise_index_points": "-0.1"
+            }
+          },
+          {
+            "entry_utc": "2016-07-01T02:00:00+00:00",
+            "exit_utc": "2016-07-01T04:59:59.999999+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-18.2400000",
+            "stop": "0.74688",
+            "entry": "0.74420",
+            "exit": "0.74710",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "248.3900000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06580184245158864448204549727",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4467.9600000"
+            },
+            "signal": {
+              "release_utc": "2016-07-01T01:45:00+00:00",
+              "actual_pmi": "48.6",
+              "archived_forecast": "49.1",
+              "surprise_index_points": "-0.5"
+            }
+          },
+          {
+            "entry_utc": "2016-08-01T02:00:00+00:00",
+            "exit_utc": "2016-08-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "4.4400000",
+            "stop": "0.75706",
+            "entry": "0.75974",
+            "exit": "0.76062",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "230.1500000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06449574854555505830942164425",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4558.4400000"
+            },
+            "signal": {
+              "release_utc": "2016-08-01T01:45:00+00:00",
+              "actual_pmi": "50.6",
+              "archived_forecast": "48.8",
+              "surprise_index_points": "1.8"
+            }
+          },
+          {
+            "entry_utc": "2016-09-01T02:00:00+00:00",
+            "exit_utc": "2016-09-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-0.4800000",
+            "stop": "0.75659",
+            "entry": "0.75391",
+            "exit": "0.75385",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "234.5900000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06495400196187597762400912007",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4526.2800000"
+            },
+            "signal": {
+              "release_utc": "2016-09-01T01:45:00+00:00",
+              "actual_pmi": "50.0",
+              "archived_forecast": "50.1",
+              "surprise_index_points": "-0.1"
+            }
+          },
+          {
+            "entry_utc": "2016-11-01T02:00:00+00:00",
+            "exit_utc": "2016-11-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "22.0200000",
+            "stop": "0.75873",
+            "entry": "0.76141",
+            "exit": "0.76522",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "234.1100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06435429006711233106998857383",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4568.4600000"
+            },
+            "signal": {
+              "release_utc": "2016-11-01T01:45:00+00:00",
+              "actual_pmi": "51.2",
+              "archived_forecast": "50.2",
+              "surprise_index_points": "1.0"
+            }
+          },
+          {
+            "entry_utc": "2017-01-03T02:00:00+00:00",
+            "exit_utc": "2017-01-03T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "4.4400000",
+            "stop": "0.7192",
+            "entry": "0.72188",
+            "exit": "0.72276",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "256.1300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06787831772593782900205020225",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4331.2800000"
+            },
+            "signal": {
+              "release_utc": "2017-01-03T01:45:00+00:00",
+              "actual_pmi": "51.9",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "1.0"
+            }
+          },
+          {
+            "entry_utc": "2017-02-03T02:00:00+00:00",
+            "exit_utc": "2017-02-03T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-2.2200000",
+            "stop": "0.76784",
+            "entry": "0.76516",
+            "exit": "0.76539",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "260.5700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06400292584803876748651366920",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4593.5400000"
+            },
+            "signal": {
+              "release_utc": "2017-02-03T01:45:00+00:00",
+              "actual_pmi": "51.0",
+              "archived_forecast": "51.8",
+              "surprise_index_points": "-0.8"
+            }
+          },
+          {
+            "entry_utc": "2017-03-01T02:00:00+00:00",
+            "exit_utc": "2017-03-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-7.0800000",
+            "stop": "0.7642",
+            "entry": "0.76688",
+            "exit": "0.76584",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "258.3500000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06389526392655956603379929063",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4601.2800000"
+            },
+            "signal": {
+              "release_utc": "2017-03-01T01:45:00+00:00",
+              "actual_pmi": "51.7",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "0.8"
+            }
+          },
+          {
+            "entry_utc": "2017-05-02T02:00:00+00:00",
+            "exit_utc": "2017-05-02T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-1.4400000",
+            "stop": "0.75649",
+            "entry": "0.75381",
+            "exit": "0.75391",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "251.2700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06496433590539071407737384987",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4525.5600000"
+            },
+            "signal": {
+              "release_utc": "2017-05-02T01:45:00+00:00",
+              "actual_pmi": "50.3",
+              "archived_forecast": "51.4",
+              "surprise_index_points": "-1.1"
+            }
+          },
+          {
+            "entry_utc": "2017-06-01T02:00:00+00:00",
+            "exit_utc": "2017-06-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "2.2800000",
+            "stop": "0.74383",
+            "entry": "0.74115",
+            "exit": "0.74063",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "249.8300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06607246396353878723318186109",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4449.6600000"
+            },
+            "signal": {
+              "release_utc": "2017-06-01T01:45:00+00:00",
+              "actual_pmi": "49.6",
+              "archived_forecast": "50.2",
+              "surprise_index_points": "-0.6"
+            }
+          },
+          {
+            "entry_utc": "2017-07-03T02:00:00+00:00",
+            "exit_utc": "2017-07-03T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-7.9800000",
+            "stop": "0.76575",
+            "entry": "0.76843",
+            "exit": "0.76724",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "252.1100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06376638080241531434223026170",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4610.5800000"
+            },
+            "signal": {
+              "release_utc": "2017-07-03T01:45:00+00:00",
+              "actual_pmi": "50.4",
+              "archived_forecast": "49.9",
+              "surprise_index_points": "0.5"
+            }
+          },
+          {
+            "entry_utc": "2017-08-01T02:00:00+00:00",
+            "exit_utc": "2017-08-01T04:29:59.999999+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-18.1200000",
+            "stop": "0.80165",
+            "entry": "0.80433",
+            "exit": "0.80145",
+            "exit_reason": "protective_stop",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "244.1300000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06092026904380043017169569704",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4825.9800000"
+            },
+            "signal": {
+              "release_utc": "2017-08-01T01:45:00+00:00",
+              "actual_pmi": "51.1",
+              "archived_forecast": "50.5",
+              "surprise_index_points": "0.6"
+            }
+          },
+          {
+            "entry_utc": "2017-09-01T02:00:00+00:00",
+            "exit_utc": "2017-09-01T06:00:00+00:00",
+            "side": "long",
+            "lots": "0.06",
+            "net_usd": "-11.9400000",
+            "stop": "0.7923",
+            "entry": "0.79498",
+            "exit": "0.79313",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "226.0100000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06163677073637072630758006491",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4769.8800000"
+            },
+            "signal": {
+              "release_utc": "2017-09-01T01:45:00+00:00",
+              "actual_pmi": "51.6",
+              "archived_forecast": "50.9",
+              "surprise_index_points": "0.7"
+            }
+          },
+          {
+            "entry_utc": "2017-12-01T02:00:00+00:00",
+            "exit_utc": "2017-12-01T06:00:00+00:00",
+            "side": "short",
+            "lots": "0.06",
+            "net_usd": "-3.0000000",
+            "stop": "0.75903",
+            "entry": "0.75635",
+            "exit": "0.75671",
+            "exit_reason": "time_exit",
+            "commission_usd": "0.8400000",
+            "pre_order": {
+              "risk_budgets_usd": {
+                "trade_cap": "50",
+                "daily": "99.99",
+                "total": "214.0700000",
+                "aggregate": "100"
+              },
+              "trade_risk_cap_usd": "50",
+              "max_lots_by_notional": "0.06474544469549820959025382857",
+              "gross_notional_entry_cap_usd": "4900",
+              "decision": "ALLOW",
+              "lots": "0.06",
+              "stressed_stop_loss_usd": "18.0000000",
+              "gross_notional_usd": "4540.8600000"
+            },
+            "signal": {
+              "release_utc": "2017-12-01T01:45:00+00:00",
+              "actual_pmi": "50.8",
+              "archived_forecast": "51.2",
+              "surprise_index_points": "-0.4"
+            }
+          }
+        ],
+        "rejections": [],
+        "breaches": [],
+        "brake_signal_checks": {
+          "drawdown_brake": 0,
+          "finish_line_brake": 0,
+          "phase_entry_lock": 0
+        },
+        "years": {
+          "2016": {
+            "trades": 10,
+            "net_usd": "-43.8600000"
+          },
+          "2017": {
+            "trades": 9,
+            "net_usd": "-45.0600000"
+          }
+        },
+        "net_usd": "-88.9200000",
+        "max_marked_drawdown_usd": "97.5000000",
+        "max_daily_loss_usd": "23.4600000",
+        "max_total_loss_usd": "89.1000000",
+        "max_funded_risk_proxy_usd": "21.5400000",
+        "stop_exits": 5
+      }
+    }
+  },
+  "promotion": "NO_GO",
+  "scope": "Reused development M15 bars and modeled costs. One position; phase 1 and funded account simulations. M15 extrema approximate intrabar exposure. China PMI actuals and forecasts come from a retrospective calendar. Pre-release forecast vintages are unverified.",
+  "signal_adapter_sha256": "075c6bd81b6aff7084677fe82fb68143ed7020f634c5479e14a8bba5102f85ce",
+  "risk_policy_sha256": "b6c1280d0fa6b50a9e6db0997ce993bfb02fd00afdeda37aa14cf2a4a71a1182"
+}

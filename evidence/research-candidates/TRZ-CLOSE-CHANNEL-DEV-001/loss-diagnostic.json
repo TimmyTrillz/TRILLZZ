@@ -1,0 +1,114 @@
+{
+  "decision": "DEVELOPMENT_ONLY_DIAGNOSTIC",
+  "ledger_sha256": "6ebfdd4a4da545bc764e696ca54e8a6b76b84325510711a6f4742b805ff3bc31",
+  "data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "volatility_definition": "Range from highest bid high to lowest bid low over the 20 completed M15 bars before entry, in pips.",
+  "volatility_median_pips": 28.7,
+  "by_direction": [
+    {
+      "bucket": "long",
+      "trades": 41,
+      "net_pips": "-165.2",
+      "expectancy_pips": "-4.029268292682926829268292683"
+    },
+    {
+      "bucket": "short",
+      "trades": 32,
+      "net_pips": "-89.9",
+      "expectancy_pips": "-2.809375"
+    }
+  ],
+  "by_month": [
+    {
+      "bucket": "2020-01",
+      "trades": 7,
+      "net_pips": "-24.7",
+      "expectancy_pips": "-3.528571428571428571428571429"
+    },
+    {
+      "bucket": "2020-02",
+      "trades": 9,
+      "net_pips": "-0.6",
+      "expectancy_pips": "-0.06666666666666666666666666667"
+    },
+    {
+      "bucket": "2020-03",
+      "trades": 3,
+      "net_pips": "50.5",
+      "expectancy_pips": "16.83333333333333333333333333"
+    },
+    {
+      "bucket": "2020-04",
+      "trades": 10,
+      "net_pips": "-67.1",
+      "expectancy_pips": "-6.71"
+    },
+    {
+      "bucket": "2020-05",
+      "trades": 6,
+      "net_pips": "-15.4",
+      "expectancy_pips": "-2.566666666666666666666666667"
+    },
+    {
+      "bucket": "2020-06",
+      "trades": 6,
+      "net_pips": "-50.3",
+      "expectancy_pips": "-8.383333333333333333333333333"
+    },
+    {
+      "bucket": "2020-07",
+      "trades": 4,
+      "net_pips": "-19.6",
+      "expectancy_pips": "-4.9"
+    },
+    {
+      "bucket": "2020-08",
+      "trades": 5,
+      "net_pips": "-30.3",
+      "expectancy_pips": "-6.06"
+    },
+    {
+      "bucket": "2020-09",
+      "trades": 8,
+      "net_pips": "-8.1",
+      "expectancy_pips": "-1.0125"
+    },
+    {
+      "bucket": "2020-10",
+      "trades": 2,
+      "net_pips": "-14.1",
+      "expectancy_pips": "-7.05"
+    },
+    {
+      "bucket": "2020-11",
+      "trades": 7,
+      "net_pips": "-59.9",
+      "expectancy_pips": "-8.557142857142857142857142857"
+    },
+    {
+      "bucket": "2020-12",
+      "trades": 6,
+      "net_pips": "-15.5",
+      "expectancy_pips": "-2.583333333333333333333333333"
+    }
+  ],
+  "by_volatility": [
+    {
+      "bucket": "above_median",
+      "trades": 36,
+      "net_pips": "-130.2",
+      "expectancy_pips": "-3.616666666666666666666666667"
+    },
+    {
+      "bucket": "at_or_below_median",
+      "trades": 37,
+      "net_pips": "-124.9",
+      "expectancy_pips": "-3.375675675675675675675675676"
+    }
+  ],
+  "limitations": [
+    "Retrospective median is computed from all observed trades, so it cannot be used as a point-in-time signal.",
+    "Buckets are small and correlated; associations do not establish causality or edge.",
+    "2020 data has unresolved source gaps and costs are assumptions."
+  ]
+}

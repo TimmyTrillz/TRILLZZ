@@ -1,0 +1,18 @@
+{
+  "candidate_id": "TRZ-TRUEFX-OVERLAP-FADE-2025-001",
+  "family": "four_bar_failed_break_fade_v1",
+  "symbol": "AUDUSD",
+  "development_month": "2025-12",
+  "entry_hour_utc": 8,
+  "prior_range_bars": 4,
+  "holding_bars": 4,
+  "pip_size": 0.0001,
+  "slippage_pips_each_fill": 0.8,
+  "commission_pips_round_trip": 1.2,
+  "max_tick_gap_seconds": 60,
+  "research_units_per_copy": 1000,
+  "research_account_copies": 2,
+  "rules": "At 08:00 UTC inspect five completed 15-minute bid bars: compare the most recent signal bar with the high and low of the four earlier bars. Go short if the signal high breaks the earlier maximum and closes below it, or long if the signal low breaks the earlier minimum and closes above it. Skip simultaneous two-sided failures. Require contiguous lookback and holding bars. Enter on the first timely bid/ask tick at or after 08:00 and exit at the first timely tick at or after 09:00. No stop or broker order.",
+  "rationale": "Research whether previously specified failed-range-break fade signals and timed fills are reproducible across EV bars and the locally supplied TrueFX December 2025 quotes; no edge is assumed.",
+  "failure_conditions": "Missing bars or excessive tick gaps, signal disagreement, arithmetic mismatch, small sample, nonpositive after-cost results, uncertain source provenance or failed independent funded-rule validation."
+}

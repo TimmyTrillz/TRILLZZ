@@ -1,0 +1,26 @@
+{
+  "decision": "TRUEFX_OVERLAP_RESEARCH_ONLY",
+  "archives": [
+    {
+      "symbol": "AUDUSD",
+      "month": "2025-12",
+      "archive_sha256": "2c57aec891475f5d8e6e5ee12ecd4dfbf0de1e1ceeecf62bc68cdf9089212a8d",
+      "archive": "data\\truefx\\inbox\\AUDUSD-2025-12.zip",
+      "ingestion_hash_match": true,
+      "candidates": []
+    },
+    {
+      "symbol": "EURUSD",
+      "month": "2026-01",
+      "archive_sha256": "ffa2fea8bca6d2e77c365ef0a737373d3db5c00697bede2e29ea4a6370b4d50e",
+      "archive": "data\\truefx\\inbox\\EURUSD-2026-01.zip",
+      "ingestion_hash_match": true,
+      "candidates": []
+    }
+  ],
+  "limitations": [
+    "Date overlap and local hash alone do not establish quote availability for each trade, source independence, or broker parity.",
+    "Candidate metadata and ledger validity require separate replay before any fill is accepted.",
+    "TrueFX prices are indicative and the actual source of the local user-downloaded file is not independently authenticated."
+  ]
+}

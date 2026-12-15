@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-11-26T00:55:48.212009+00:00",
+  "source": "https://www.exness.com/tick-history/",
+  "requested": "AUDUSD December 2020",
+  "decision": "SOURCE_UNAVAILABLE_FROM_CURRENT_UK_BROWSER",
+  "observation": "The official public page redirected the current browser to https://www.exness.uk/tick-history/, which returned a 404. No archive was retrieved and historical coverage was not verified.",
+  "limitations": [
+    "No inference about whether Exness holds this month.",
+    "No prices may be substituted for the gap."
+  ]
+}

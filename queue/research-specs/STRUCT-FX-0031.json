@@ -1,0 +1,20 @@
+{
+  "candidate_id": "STRUCT-FX-0031",
+  "adapter": "four_bar_trend_v1",
+  "purpose": "AI-proposed exploratory hypothesis; existing historical data may have been seen; never treated as preregistered",
+  "pair": "AUDUSD",
+  "entry_hour_utc": 12,
+  "direction": "reversal",
+  "is_year": 2020,
+  "oos_year": 2021,
+  "pip_size": 0.0001,
+  "commission_pips_round_trip": 1.2,
+  "slippage_pips_each_fill": 0.8,
+  "news_policy": "No news filter; exploratory research only",
+  "source_task": "STRUCT-FX-0031",
+  "created_utc": "2026-11-26T02:02:13.999322+00:00",
+  "max_hold_bars": 4,
+  "stop_pips": 12,
+  "target_pips": 24,
+  "exit_policy": "Thresholds checked only on observed M15 bar opens; fills can gap beyond stop."
+}

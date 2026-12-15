@@ -1,0 +1,82 @@
+{
+  "mode": "OFFLINE_RESEARCH_ONLY",
+  "model_calls": 0,
+  "previous_rule_count": 93,
+  "closed_mechanism_count": 39,
+  "reviewed_history": [
+    {
+      "candidate": "M01 USD/CHF eight-week momentum, Tuesday London session",
+      "mechanism_id": "M01",
+      "verdict": "FAIL",
+      "reason": "Negative base and stressed net P&L in both blocks, negative matched-control uplift, and excessive stressed drawdown.",
+      "action": "Close this exact rule. Any extension requires a new economic rationale and a separately frozen test.",
+      "artifact": "C:/Users/joshp/Documents/Codex/2026-11-26/go-x20-2/outputs/m01-usdchf-momentum-results.json",
+      "artifact_sha256": "8e204e034e4ee3f79097d8cd3334322be44d2b0efa0c3b2b4fd1580f09dcbb08"
+    },
+    {
+      "candidate": "M21 frozen AUD/USD Treasury steepener",
+      "mechanism_id": "M21",
+      "verdict": "BLOCKED",
+      "reason": "Two MT5 signal windows failed the five-second fill rule. No returns were calculated.",
+      "action": "Reopen only if one independently sourced feed supplies verifiable coverage for every frozen signal and control window.",
+      "artifact": "C:/Users/joshp/Documents/Codex/2026-11-26/go-x20-2/outputs/m21-mt5-cache-audit.json",
+      "artifact_sha256": "6840c682a69ca3f8949b07a035f6755e0763ceecd9d4d7d37fbb37c9651d9ed6"
+    }
+  ],
+  "actions": [
+    {
+      "candidate_id": "OFFLINE-COT-AUD-001",
+      "decision": "CACHED",
+      "receipt": "2cb58a24e1e42410790a7ee80be2e2c416638ddb4dead0a0b0de37dca777e83a",
+      "first_failure": "COST_SENSITIVITY"
+    },
+    {
+      "candidate_id": "OFFLINE-COT-AUD-002",
+      "decision": "CACHED",
+      "receipt": "d5499587f4a4485dc0ef62ec93de9aa92f0e2c90ee4fc1ebae81948739991594",
+      "first_failure": "NO_EDGE_AFTER_SPREAD"
+    },
+    {
+      "candidate_id": "OFFLINE-GBP-WAGES-001",
+      "decision": "CACHED",
+      "receipt": "09be1fbd5b5ea34bab657af6896acfc05496f65f938bc4ac18e9cdacf2a94887",
+      "first_failure": "NO_EDGE_AFTER_SPREAD"
+    },
+    {
+      "candidate_id": "OFFLINE-GBP-HOLIDAY-001",
+      "decision": "CACHED",
+      "receipt": "4dad30b2c46972f4386e53b71d27d1a2bc36b42bf8406dfc0037df5ad65fa1e5",
+      "first_failure": "COST_SENSITIVITY"
+    },
+    {
+      "receipt": "426228bb3156a8f6a9f15875bc817b9dff0aca01fec0cae19a75d1dc303caac9",
+      "reason": "Retired after negative after-cost results, low sample in two years and an internal gross notional breach.",
+      "candidate_id": "OFFLINE-GBP-OVERSHOOT-001",
+      "decision": "RETIRED"
+    },
+    {
+      "receipt": "ac3490797c67eaf4467da6719fcdf4c30f507e8749320cafb925ae8ab02ae5b7",
+      "reason": "Retired after losses in every year under both base and stressed costs.",
+      "candidate_id": "OFFLINE-EUR-WEEKEND-001",
+      "decision": "RETIRED"
+    },
+    {
+      "receipt": "b459feae64d635bee3a6d5edda2ad10822cd02f0a2fab0aad5165e8cb10e5bbb",
+      "reason": "Retired after the 2016 after-cost loss and because the proposed entry filter would still fail an original gate.",
+      "candidate_id": "OFFLINE-EUR-ECB-CONFERENCE-001",
+      "decision": "RETIRED"
+    },
+    {
+      "receipt": "5984467515bc41271ab1517289c211c53c0921d1b71fc8f0caaa81391fe360f6",
+      "reason": "Retired after losses in both development years under base and stressed costs.",
+      "candidate_id": "OFFLINE-JPY-VOL-STRESS-001",
+      "decision": "RETIRED"
+    },
+    {
+      "candidate_id": "OFFLINE-AUD-CHINA-PMI-001",
+      "decision": "AFTER_COST_LOSS",
+      "receipt": "5f94d98d78ac5b7d9313491fcd0a58c6480d96da7e43d532a9d8e23173f7116e",
+      "next_action": "Keep this stopped rule research-only. Review the annual economics and the cost-adjusted stop exits."
+    }
+  ]
+}

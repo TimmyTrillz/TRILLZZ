@@ -1,0 +1,16 @@
+{
+  "decision": "REPLAY_MATCH",
+  "trade_match": true,
+  "controls_match": true,
+  "trades": 72,
+  "controls": 100,
+  "spec_sha256": "649fd60b4a1f446d45a9f2bf38ab40e44710760d4457ba4f9f48beb8dace9c8e",
+  "data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "ledger_sha256": "5eb71d84670325b195377762f4ca15b7ec808d054bc3dc2de4739d558ee0dd51",
+  "report_sha256": "cf6acf810536c996c3e17d27807e3e951b96b109c28219a34f858e3eb896105c",
+  "replay_engine_sha256": "81875e628cf7e09c513573b812ebb2aaa30e4cc5a130444d965d46d66febce01",
+  "limitations": [
+    "Separate code, same source and random generator.",
+    "Match does not prove profitability, market completeness or broker parity."
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "candidate_id": "HYP-FX-0004",
+  "owner": "claude_code",
+  "proposal": {
+    "name": "AUDUSD M15 London Close Liquidity Squeeze",
+    "family": "intraday_liquidity_imbalance",
+    "market_rationale": "AUDUSD exhibits reduced mid-session volatility (10:00\u201314:00 UTC) during London morning overlap, followed by sharp directional acceleration into London close (16:00\u201317:00 UTC) as portfolio rebalancing and Asian positioning unwind. This family targets liquidity exhaustion zones where order flow asymmetry precedes breakouts, distinct from prior mean-reversion and compression hypotheses.",
+    "entry_rules": "On completed M15 bar at or after 15:45 UTC: enter long if (a) prior 4-bar average true range < 10 pips AND (b) close of bar at 15:45 exceeds open by >6 pips AND (c) volume(15:45 bar) > 120% of 20-bar median volume. Enter short if conditions reverse (close < open by >6 pips, volume elevated). Position entry at market open of next bar. Completed-bar rule: signal generated only after 15:45 bar closes; entry execution begins at 16:00 UTC bar open.",
+    "exit_rules": "Profit target: +18 pips from entry. Hard stop-loss: entry price \u00b1 12 pips opposite direction. Time-based exit: if position remains open at 17:15 UTC bar close (end of London overlap volatility window), close at market. No trailing stops; fixed targets only.",
+    "holding_period": "Maximum 30 minutes (two M15 bars). Typical hold 8\u201315 minutes if target or stop triggered. All positions closed by 17:30 UTC regardless of P&L.",
+    "risk_rules": "Position size: 1 micro-lot per 100 USD account equity (1:100 leverage cap). Max loss per trade: 12 pips \u00d7 position size. Max daily loss limit: 5 consecutive losing trades triggers 24-hour trading pause. Correlation filter: do not enter if AUD/JPY M15 RSI(14) > 70 or < 30 (indicates regime stress).",
+    "failure_conditions": "Hypothesis invalidated if: (a) win rate < 35% over 100+ trades in independent forward period, (b) net P&L including assumed 1.2 pip round-trip commission < 0 over sample, (c) entry signal generates >70 trades/week (overfitting to noise), (d) London close hour (16:00\u201317:00 UTC) ceases to show statistically higher volatility than 10:00\u201314:00 UTC window.",
+    "data_requirements": "M15 OHLCV bars (open, high, low, close, volume) for AUDUSD and AUD/JPY; UTC timestamps; tick volume or real volume if available; bid-ask spread data for 15:45\u201317:30 UTC London close window; minimum 6 months independent out-of-sample daily data; calendar of UK/Australian bank holidays and ECB/Fed events to exclude regime shifts."
+  },
+  "source_dispatch_sha256": "74faefd995e2ab817dec0acc62d003b3de94d4d8461f2b4e36bbc5283e29c346",
+  "decision": "NO_GO",
+  "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+  "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+  "created_utc": "2026-11-26T16:01:51.387084+00:00"
+}

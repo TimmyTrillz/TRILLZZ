@@ -1,0 +1,19 @@
+{
+  "candidate_id": "TRZ-EUR-MA-CROSS-DEV-001",
+  "family": "moving_average_cross_v1",
+  "symbol": "EURUSD",
+  "development_year": 2019,
+  "entry_hour_utc": 8,
+  "fast_period": 8,
+  "slow_period": 32,
+  "holding_bars": 4,
+  "pip_size": 0.0001,
+  "slippage_pips_each_fill": 0.8,
+  "commission_pips_round_trip": 1.2,
+  "random_seed": 13729,
+  "random_controls": 100,
+  "rationale": "Explore whether a completed-bar short/long moving average crossover at a fixed session hour continues over the next hour. This is an unverified hypothesis.",
+  "rules": "Use bid closes: compare 8- and 32-bar simple moving averages on the last completed bar and the immediately preceding completed bar. Enter long if the fast average crosses strictly above the slow average; enter short on a strict cross below. Enter at the next 08:00 UTC bid/ask open and exit four M15 bars later at the bid/ask open. Require a contiguous 33-bar lookback and holding bars. One entry per day.",
+  "risk_rules": "Research only; four-bar time exit, no protective stop or verified account sizing. Bar fills and costs are assumptions.",
+  "failure_conditions": "No positive after-cost expectancy, insufficient sample or opportunity, missing source or replay evidence, or failure of later independent validation."
+}

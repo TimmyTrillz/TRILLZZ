@@ -1,0 +1,31 @@
+{
+  "candidate_id": "STRUCT-FX-0009",
+  "decision": "NO_GO",
+  "state": "SOURCE_SIGNAL_MATCH",
+  "entry_utc": "2020-12-08T07:00:00+00:00",
+  "ev_side": "long",
+  "histdata_side": "long",
+  "bar_moves": [
+    "-0.000110",
+    "-0.000040",
+    "-0.000700",
+    "-0.000190"
+  ],
+  "spec_sha256": "4cf4bda536e6bb61c1674427f0d77ee3486af59a5f676d696bb472e414323ed1",
+  "review_sha256": "c6c19c6e548797e543df8285b171552bb02c15b0e7987db0322d97abd26f0594",
+  "ledger_sha256": "9ca3f4de7d4e0ced1ee56459561929fd8b4be5eff84187fac93fa0da681a79ac",
+  "archive_sha256": "9a0dc6f9088016c0ca43d5a2652752910dc2cfca820efa306f18b29b2e44ecb3",
+  "dependency_sha256": {
+    "priority_0009_histdata_probe.py": "07a78c475edace3644ed5ea9f9c8fb20c2c9f78a1bc48ac680a5a40a878b2ce7",
+    "tick_execution.py": "9108cee2724594cf23593b002ce659d232ed5627dfef4beceaa006bda6e17104",
+    "failed_break_histdata_replay.py": "bfbd8cb8ba33760f5e26e839b48e4c5eb520e59727b2982cee2c3256a74545e3"
+  },
+  "limitations": [
+    "A single source-separated December window, not full 2020 or an untouched holdout.",
+    "HistData liquidity provenance and complete tick coverage remain unverified.",
+    "Costs are hypothetical and the previous report lacks its original engine hash."
+  ],
+  "tick_replay": "MATCH",
+  "ev_bar_net_pips": -8.0,
+  "tick_net_pips": "-8.00"
+}

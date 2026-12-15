@@ -1,0 +1,20 @@
+{
+  "candidate_id": "HYP-FX-0002",
+  "owner": "claude_code",
+  "proposal": {
+    "name": "AUDUSD M15 Asian Session Volatility Compression Breakout",
+    "family": "volatility_compression_breakout",
+    "market_rationale": "AUDUSD exhibits predictable low-volatility consolidation phases during Asian trading hours (0000-0600 UTC), particularly in the 0200-0400 UTC window when Sydney and Tokyo overlap minimally. Historical microstructure suggests that after 15+ bars of ATR compression below the 20-bar rolling median, directional breakouts from range extremes tend to persist 2-4 bars before mean reversion. This family differs from prior mean-reversion and continuation strategies by targeting volatility state transitions rather than price patterns or bar morphology.",
+    "entry_rules": "Entry occurs on the first completed M15 bar that closes beyond the Bollinger Band (20-period SMA, 1.5 std dev) after a compression phase is confirmed: (1) Current 15-bar ATR < 0.5 \u00d7 20-bar ATR rolling median; (2) Prior 15 bars show no single bar > 1.8 \u00d7 median bar range; (3) Entry bar close > upper band (long) or < lower band (short); (4) Entry bar volume >= 20-bar median volume; (5) Entry timestamp must fall within 0200-0500 UTC window on Sydney business days (Mon-Fri).",
+    "exit_rules": "Close position at market on: (1) third completed bar after entry (hard time-based exit); OR (2) price crosses the 20-bar SMA (mean reversion signal); OR (3) intrabar spike beyond 2.5 \u00d7 entry-bar range (volatility explosion invalidation); whichever occurs first.",
+    "holding_period": "Maximum 3 completed M15 bars from entry bar close; typical hold 45-180 minutes depending on UTC entry time.",
+    "risk_rules": "Position size = (Account Risk % / (Entry Price \u2212 Stop Loss Price)) \u00d7 contract multiplier. Stop loss = entry price \u00b1 2.2 \u00d7 15-bar ATR at entry. Maximum single-trade risk: 1% of account. No pyramiding. No re-entry within 5 bars of exit.",
+    "failure_conditions": "Hypothesis is invalidated if: (1) Win rate across 100+ independent trades in live-audit sample falls below 45%; (2) Max consecutive drawdown exceeds 8% of initial capital; (3) Compression phase identification fails (false signals > 60% in backtest validation); (4) Entry rules produce no signals in 20+ consecutive business days; (5) Commission + slippage costs exceed 60% of gross pips captured per trade.",
+    "data_requirements": "AUDUSD M15 OHLCV data (minimum 2 years, 2022-2024, excluding 2021); tick volume or volume proxy; UTC timestamp alignment verified; bid-ask spreads for AUDUSD FX (typical 1-2 pips); Sydney and Tokyo session calendars; ATR and Bollinger Band recalculation on every M15 bar; no look-ahead bias; independent out-of-sample validation dataset (minimum 6 months post-formalization)."
+  },
+  "source_dispatch_sha256": "8f5bcae247f0e24fc7cc51696479c685b956efbdc94ce2ee33c2f619f93bb09d",
+  "decision": "NO_GO",
+  "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+  "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+  "created_utc": "2026-11-26T14:31:58.372990+00:00"
+}

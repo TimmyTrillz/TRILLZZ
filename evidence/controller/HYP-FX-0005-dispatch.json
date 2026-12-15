@@ -1,0 +1,47 @@
+{
+  "timestamp": "2026-11-26T16:27:23.916942+00:00",
+  "task_id": "HYP-FX-0005",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "source_task": "queue\\pending\\HYP-FX-0005.json",
+  "live_trading": false,
+  "broker_access": false,
+  "decision": "MODEL_RESPONSE_CAPTURED",
+  "mode": "api",
+  "response": {
+    "model": "claude-haiku-4-5-20251001",
+    "id": "msg_011ChRrUgC438ZtK6UTWpYWt",
+    "type": "message",
+    "role": "assistant",
+    "content": [
+      {
+        "type": "text",
+        "text": "```json\n{\n  \"name\": \"AUDUSD M15 Asian Session Close Momentum Fade\",\n  \"family\": \"session_close_momentum_reversal\",\n  \"market_rationale\": \"AUDUSD exhibits predictable momentum exhaustion in the final 2 bars of the Asian session (around 06:00 UTC close). Strong closes into session-end often reverse as liquidity dries and European traders enter with conflicting flow. This hypothesis targets reversal setups at session boundaries rather than continuation or compression patterns tested in prior families.\",\n  \"entry_rules\": \"Entry occurs on completed bar close only. Requirements: (1) Asian session active (22:00-06:00 UTC); (2) Current bar (bar N) closes above 60-bar high; (3) Prior bar (N-1) also closed in upper 25% of its range; (4) ATR(14) > 45 pips (volatility floor); (5) Entry executed at close of bar N if all conditions confirmed. Direction: short only. Position size: 1 micro-lot per 100 pips of account equity (not executed, specified only). Entry price recorded at bar N close.\",\n  \"exit_rules\": \"Target exit at 25 pips profit below entry. Hard stop-loss at 55 pips above entry (1:2.2 risk-reward minimum). Time-based exit: if position held through bar close at 06:00 UTC without hitting target or stop, exit at market open (06:00 UTC close, bar N+M). No partial exits; full position liquidation only.\",\n  \"holding_period\": \"Maximum 8 bars (120 minutes at M15). Typical holds 2\u20136 bars within final hour of Asian session. Positions held beyond 06:00 UTC session close are force-closed at session boundary.\",\n  \"risk_rules\": \"Maximum loss per trade: 55 pips. No pyramiding. No re-entry within 60 minutes of exit. Daily loss limit: 3 consecutive losses or -150 pips cumulative stops trading for remainder of UTC day. Slippage assumption: 3 pips on entry, 2 pips on exit. Commission: 1.2 pips round-trip.\",\n  \"failure_conditions\": \"Hypothesis invalidated if: (1) Win rate < 35% across 100+ trades; (2) Net pips including all commissions and slippage consistently negative; (3) EUR/USD daily trend (20-bar SMA on D1) is down (inverse correlation removes edge); (4) RBA meeting or major AU employment data within 48 hours (regime shifts); (5) ATR(14) < 30 pips for 3 consecutive sessions (insufficient volatility for strategy viability).\",\n  \"data_requirements\": \"AUDUSD M15 OHLCV bars (minimum 2 years historical, 2019\u20132021 excluded from optimization). Real-time M15 close timestamps. 60-bar high values. 14-bar ATR. UTC hour markers for session identification. Cross-asset: EUR/USD D1 20-bar SMA for regime filter. RBA and AU employment calendar (economic data dates). Bid-ask spread data (typical spreads \u22652 pips). Assumed slippage model: 3 pips entry, 2 pips exit on micro-lots.\"\n}\n```"
+      }
+    ],
+    "container": null,
+    "stop_reason": "end_turn",
+    "stop_sequence": null,
+    "stop_details": null,
+    "usage": {
+      "input_tokens": 1476,
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "cache_creation": {
+        "ephemeral_5m_input_tokens": 0,
+        "ephemeral_1h_input_tokens": 0
+      },
+      "output_tokens": 787,
+      "service_tier": "standard",
+      "inference_geo": "not_available",
+      "speed": "standard"
+    },
+    "diagnostics": null
+  },
+  "artifact_validation": {
+    "valid": true,
+    "missing_fields": [],
+    "missing_literals": [],
+    "prohibited_literals": []
+  }
+}

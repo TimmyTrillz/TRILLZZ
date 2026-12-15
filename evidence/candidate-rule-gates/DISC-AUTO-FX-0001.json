@@ -1,0 +1,10 @@
+{
+  "candidate_id": "DISC-AUTO-FX-0001-NYC-M15-PB-001",
+  "source_sha256": "8ba48c7de4cf309f870da1b050538a705c380fe6ead2a6e1dd25599fb49b3e36",
+  "timestamp": "2026-12-15T09:14:35.215253+00:00",
+  "decision": "BLOCKED",
+  "findings": [
+    "No machine-readable frozen parameters and execution rules; prose cannot safely drive deterministic execution."
+  ],
+  "live_trading": false
+}

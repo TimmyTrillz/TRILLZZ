@@ -1,0 +1,43 @@
+{
+  "decision": "BAR_OPEN_TWO_COPY_STRESS_RESEARCH_ONLY",
+  "source_sha256": "b71f50b1640274c6a2f34214742275b94968eee251e6281e78144f56fb71ba5c",
+  "ledger_sha256": "53852b82e044b287834538df2b7f04513acfc24413aeffff78c83da6caac934b",
+  "engine_sha256": {
+    "eur_ma_shared_bar_probe.py": "bfe8d9a701b5bc73192517897978f854e8854bc4dd9eceee9ca485e92ee15ab7",
+    "netting_portfolio_replay.py": "5defb3d76523f9ba3185f5ef7f1255598d454386412cfeb67f7c242befcd297b",
+    "netting_account.py": "b5518a639b63d5fa9adba510227885907774296992de48785631411b5cc26598",
+    "netting_book.py": "ffa4e93e6eb3b6344c3a4562d1b9ddec490baf516c5ba986cc956b40e22d20a0",
+    "financing_stress.py": "c39189237442c5c6c5ab41fc9b0b4fb44ccc4099913cd0db05f3a410019adacd"
+  },
+  "candidate_id": "TRZ-EUR-MA-CROSS-DEV-001",
+  "account_assumptions": {
+    "starting_balance_usd": 5000,
+    "max_quote_age_seconds": 901,
+    "daily_loss_limit_usd": 100,
+    "total_loss_limit_usd": 250,
+    "leverage": 30,
+    "max_open_positions": 2,
+    "reset_baseline": "balance"
+  },
+  "copies": 2,
+  "units_per_copy": 1000,
+  "account_replay": {
+    "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+    "risk_checks": 21017,
+    "rollovers": [],
+    "breaches": [],
+    "final_cash_usd": "4992.82000",
+    "limitations": [
+      "Reset boundaries must be complete and separately verified against the selected account and historical server timezone; default UTC midnight is synthetic.",
+      "Rollover calendar, rates, commissions, execution and leverage are assumptions; FundedNext terms are not verified for this account.",
+      "Only direct or inverse USD conversion and average-cost netting are modelled.",
+      "Missing ticks, financing, conversion or open terminal positions fail closed."
+    ]
+  },
+  "limitations": [
+    "M15 bar opens, not ticks; intrabar breaches cannot be detected.",
+    "Two identical copies of one candidate, not two independent strategies or a complete shared-account test.",
+    "Account limits, reset, leverage, financing and sizing are synthetic and not verified FundedNext terms.",
+    "No positions held across assumed rollover; no financing calibration or broker execution parity."
+  ]
+}

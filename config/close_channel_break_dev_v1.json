@@ -1,0 +1,19 @@
+{
+  "candidate_id": "TRZ-CLOSE-CHANNEL-DEV-001",
+  "family": "close_channel_breakout_v1",
+  "symbol": "AUDUSD",
+  "development_year": 2020,
+  "timeframe_minutes": 15,
+  "entry_hour_utc": 8,
+  "prior_closes": 19,
+  "holding_bars": 4,
+  "pip_size": 0.0001,
+  "slippage_pips_each_fill": 0.8,
+  "commission_pips_round_trip": 1.2,
+  "random_controls": 100,
+  "random_seed": 70123,
+  "rationale": "Explore continuation after a completed close breaks a 19-close channel at a fixed session time; market edge is unproven.",
+  "rules": "At 08:00 UTC, compare the immediately preceding completed bid close with the maximum and minimum of the 19 earlier completed bid closes. Go long above the maximum, short below the minimum; otherwise no trade. Enter at the 08:00 bid/ask open, exit at the open four 15-minute bars later. Require contiguous lookback and holding bars and at most one trade per day. This is a time exit with no modeled protective stop.",
+  "risk_rules": "Research only. Pips do not determine position size; spread, slippage and commission are assumptions. No funded or live order is permitted.",
+  "failure_conditions": "Nonpositive expectancy, no meaningful trade count, replay mismatch, missing data, failed independent validation or unaffordable account risk."
+}

@@ -1,0 +1,750 @@
+{
+  "decision": "OFFLINE_RISK_REPLAY_ONLY",
+  "profile_sha256": "768931bac0c2e327ce3011c1103ba032d1442eda16f66608c80b50743d405f2c",
+  "live_trading": false,
+  "broker_access": false,
+  "demo_orders": false,
+  "scenarios": {
+    "pending_orders_reserve_daily_and_aggregate_risk": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-02T09:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5000",
+          "daily_loss_usd": "0",
+          "total_loss_usd": "0",
+          "internal_aggregate_risk_usd": "0",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-11-02T09:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5000",
+          "daily_loss_usd": "0",
+          "total_loss_usd": "0",
+          "internal_aggregate_risk_usd": "50",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        }
+      ],
+      "decisions": [
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "50",
+            "daily": "99.99",
+            "total": "299.99",
+            "aggregate": "100"
+          },
+          "trade_risk_cap_usd": "50",
+          "max_lots_by_notional": "0.05",
+          "decision": "ALLOW",
+          "lots": "0.02",
+          "stressed_stop_loss_usd": "50.00",
+          "gross_notional_usd": "2000.00"
+        },
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "50",
+            "daily": "49.99",
+            "total": "249.99",
+            "aggregate": "50"
+          },
+          "trade_risk_cap_usd": "50",
+          "max_lots_by_notional": "0.03",
+          "decision": "ALLOW",
+          "lots": "0.01",
+          "stressed_stop_loss_usd": "25.00",
+          "gross_notional_usd": "1000.00"
+        },
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "50",
+            "daily": "24.99",
+            "total": "224.99",
+            "aggregate": "25"
+          },
+          "trade_risk_cap_usd": "50",
+          "max_lots_by_notional": "0.02",
+          "decision": "REJECT",
+          "reason": "minimum_lot_exceeds_headroom"
+        }
+      ]
+    },
+    "three_positions_and_gross_notional": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-02T09:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5000",
+          "daily_loss_usd": "0",
+          "total_loss_usd": "0",
+          "internal_aggregate_risk_usd": "30",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-11-02T10:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5000",
+          "daily_loss_usd": "0",
+          "total_loss_usd": "0",
+          "internal_aggregate_risk_usd": "10",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        }
+      ],
+      "decisions": [
+        {
+          "decision": "REJECT",
+          "reason": "position_count"
+        },
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "50",
+            "daily": "89.99",
+            "total": "289.99",
+            "aggregate": "90"
+          },
+          "trade_risk_cap_usd": "50",
+          "max_lots_by_notional": "0.005",
+          "decision": "REJECT",
+          "reason": "minimum_lot_exceeds_headroom"
+        }
+      ]
+    },
+    "projected_daily_loss_after_closed_and_floating_losses": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-02T10:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "4930",
+          "daily_loss_usd": "70",
+          "total_loss_usd": "70",
+          "internal_aggregate_risk_usd": "25",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        }
+      ],
+      "decisions": [
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "50",
+            "daily": "17.99",
+            "total": "217.99",
+            "aggregate": "75"
+          },
+          "trade_risk_cap_usd": "50",
+          "max_lots_by_notional": "0.04",
+          "decision": "ALLOW",
+          "lots": "0.01",
+          "stressed_stop_loss_usd": "10.00",
+          "gross_notional_usd": "1000.00"
+        }
+      ]
+    },
+    "drawdown_brake": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-03T09:00:00+00:00",
+          "server_day": "2026-11-03",
+          "equity_usd": "4790",
+          "daily_loss_usd": "0",
+          "total_loss_usd": "210",
+          "internal_aggregate_risk_usd": "0",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": true,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        }
+      ],
+      "decisions": [
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "25",
+            "daily": "99.99",
+            "total": "89.99",
+            "aggregate": "100"
+          },
+          "trade_risk_cap_usd": "25",
+          "max_lots_by_notional": "0.05",
+          "decision": "ALLOW",
+          "lots": "0.01",
+          "stressed_stop_loss_usd": "25.00",
+          "gross_notional_usd": "1000.00"
+        }
+      ]
+    },
+    "phase1_finish_line_brake_and_lock": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-02T09:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5350",
+          "daily_loss_usd": "0",
+          "total_loss_usd": "-350",
+          "internal_aggregate_risk_usd": "0",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": true,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-11-02T10:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5400",
+          "daily_loss_usd": "-50",
+          "total_loss_usd": "-400",
+          "internal_aggregate_risk_usd": "0",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": true,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-11-02T10:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5400",
+          "daily_loss_usd": "-50",
+          "total_loss_usd": "-400",
+          "internal_aggregate_risk_usd": "25",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": true,
+          "phase_entry_lock": true,
+          "cancel_pending_entries": true,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        }
+      ],
+      "decisions": [
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "25",
+            "daily": "99.99",
+            "total": "299.99",
+            "aggregate": "100"
+          },
+          "trade_risk_cap_usd": "25",
+          "max_lots_by_notional": "0.05",
+          "decision": "ALLOW",
+          "lots": "0.01",
+          "stressed_stop_loss_usd": "25.00",
+          "gross_notional_usd": "1000.00"
+        },
+        {
+          "decision": "REJECT",
+          "reason": "phase_target_lock"
+        }
+      ]
+    },
+    "phase2_finish_line_brake_and_lock": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-02T09:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5150",
+          "daily_loss_usd": "0",
+          "total_loss_usd": "-150",
+          "internal_aggregate_risk_usd": "0",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": true,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-11-02T10:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5200",
+          "daily_loss_usd": "-50",
+          "total_loss_usd": "-200",
+          "internal_aggregate_risk_usd": "0",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": true,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-11-02T10:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5200",
+          "daily_loss_usd": "-50",
+          "total_loss_usd": "-200",
+          "internal_aggregate_risk_usd": "25",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": true,
+          "phase_entry_lock": true,
+          "cancel_pending_entries": true,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        }
+      ],
+      "decisions": [
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "25",
+            "daily": "99.99",
+            "total": "299.99",
+            "aggregate": "100"
+          },
+          "trade_risk_cap_usd": "25",
+          "max_lots_by_notional": "0.05",
+          "decision": "ALLOW",
+          "lots": "0.01",
+          "stressed_stop_loss_usd": "25.00",
+          "gross_notional_usd": "1000.00"
+        },
+        {
+          "decision": "REJECT",
+          "reason": "phase_target_lock"
+        }
+      ]
+    },
+    "older_account_qualifying_days": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-02T09:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5400",
+          "daily_loss_usd": "0",
+          "total_loss_usd": "-400",
+          "internal_aggregate_risk_usd": "0",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": true,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-11-02T10:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "5400",
+          "daily_loss_usd": "0",
+          "total_loss_usd": "-400",
+          "internal_aggregate_risk_usd": "0",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": true,
+          "phase_entry_lock": true,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": false,
+          "internal_breaches": [],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        }
+      ]
+    },
+    "funded_gap_beyond_approved_stop": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-02T10:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "4790",
+          "daily_loss_usd": "210",
+          "total_loss_usd": "210",
+          "internal_aggregate_risk_usd": "210",
+          "funded_risk_proxy_usd": "210",
+          "drawdown_brake": true,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": true,
+          "internal_breaches": [
+            "daily_loss",
+            "aggregate_risk"
+          ],
+          "firm_loss_limit_breaches": [
+            "daily_loss"
+          ],
+          "funded_risk_proxy_flags": [
+            "aggregate_risk"
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "50",
+            "daily": "99.99",
+            "total": "299.99",
+            "aggregate": "100"
+          },
+          "trade_risk_cap_usd": "50",
+          "max_lots_by_notional": "0.05",
+          "decision": "ALLOW",
+          "lots": "0.02",
+          "stressed_stop_loss_usd": "50.00",
+          "gross_notional_usd": "2000.00"
+        },
+        {
+          "decision": "REJECT",
+          "reason": "firm_loss_lock"
+        }
+      ]
+    },
+    "gap_through_total_loss_floor": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-03T10:00:00+00:00",
+          "server_day": "2026-11-03",
+          "equity_usd": "4590",
+          "daily_loss_usd": "135",
+          "total_loss_usd": "410",
+          "internal_aggregate_risk_usd": "135",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": true,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": true,
+          "internal_breaches": [
+            "daily_loss",
+            "total_loss",
+            "aggregate_risk"
+          ],
+          "firm_loss_limit_breaches": [
+            "total_loss"
+          ],
+          "funded_risk_proxy_flags": []
+        }
+      ],
+      "decisions": [
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "25",
+            "daily": "99.99",
+            "total": "24.99",
+            "aggregate": "100"
+          },
+          "trade_risk_cap_usd": "25",
+          "max_lots_by_notional": "0.05",
+          "decision": "ALLOW",
+          "lots": "0.02",
+          "stressed_stop_loss_usd": "20.00",
+          "gross_notional_usd": "2000.00"
+        },
+        {
+          "decision": "REJECT",
+          "reason": "firm_loss_lock"
+        }
+      ]
+    },
+    "server_midnight_then_swap_month_07": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-07-02T20:59:59+00:00",
+          "server_day": "2026-07-02",
+          "equity_usd": "4923",
+          "daily_loss_usd": "77",
+          "total_loss_usd": "77",
+          "internal_aggregate_risk_usd": "197",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": true,
+          "internal_breaches": [
+            "aggregate_risk"
+          ],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-07-02T21:00:00+00:00",
+          "server_day": "2026-07-03",
+          "equity_usd": "4923",
+          "daily_loss_usd": "197",
+          "total_loss_usd": "77",
+          "internal_aggregate_risk_usd": "197",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": true,
+          "internal_breaches": [
+            "daily_loss",
+            "aggregate_risk"
+          ],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-07-02T21:00:01+00:00",
+          "server_day": "2026-07-03",
+          "equity_usd": "4918",
+          "daily_loss_usd": "202",
+          "total_loss_usd": "82",
+          "internal_aggregate_risk_usd": "197",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": true,
+          "internal_breaches": [
+            "daily_loss",
+            "aggregate_risk"
+          ],
+          "firm_loss_limit_breaches": [
+            "daily_loss"
+          ],
+          "funded_risk_proxy_flags": []
+        }
+      ],
+      "decisions": [
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "50",
+            "daily": "99.99",
+            "total": "299.99",
+            "aggregate": "100"
+          },
+          "trade_risk_cap_usd": "50",
+          "max_lots_by_notional": "0.05",
+          "decision": "ALLOW",
+          "lots": "0.02",
+          "stressed_stop_loss_usd": "50.00",
+          "gross_notional_usd": "2000.00"
+        }
+      ]
+    },
+    "server_midnight_then_swap_month_11": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-02T21:59:59+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "4923",
+          "daily_loss_usd": "77",
+          "total_loss_usd": "77",
+          "internal_aggregate_risk_usd": "197",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": true,
+          "internal_breaches": [
+            "aggregate_risk"
+          ],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-11-02T22:00:00+00:00",
+          "server_day": "2026-11-03",
+          "equity_usd": "4923",
+          "daily_loss_usd": "197",
+          "total_loss_usd": "77",
+          "internal_aggregate_risk_usd": "197",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": true,
+          "internal_breaches": [
+            "daily_loss",
+            "aggregate_risk"
+          ],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": []
+        },
+        {
+          "timestamp_utc": "2026-11-02T22:00:01+00:00",
+          "server_day": "2026-11-03",
+          "equity_usd": "4918",
+          "daily_loss_usd": "202",
+          "total_loss_usd": "82",
+          "internal_aggregate_risk_usd": "197",
+          "funded_risk_proxy_usd": null,
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": true,
+          "internal_breaches": [
+            "daily_loss",
+            "aggregate_risk"
+          ],
+          "firm_loss_limit_breaches": [
+            "daily_loss"
+          ],
+          "funded_risk_proxy_flags": []
+        }
+      ],
+      "decisions": [
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "50",
+            "daily": "99.99",
+            "total": "299.99",
+            "aggregate": "100"
+          },
+          "trade_risk_cap_usd": "50",
+          "max_lots_by_notional": "0.05",
+          "decision": "ALLOW",
+          "lots": "0.02",
+          "stressed_stop_loss_usd": "50.00",
+          "gross_notional_usd": "2000.00"
+        }
+      ]
+    },
+    "reclassified_one_percent_gap": {
+      "snapshots": [
+        {
+          "timestamp_utc": "2026-11-02T10:00:00+00:00",
+          "server_day": "2026-11-02",
+          "equity_usd": "4940",
+          "daily_loss_usd": "60",
+          "total_loss_usd": "60",
+          "internal_aggregate_risk_usd": "60",
+          "funded_risk_proxy_usd": "60",
+          "drawdown_brake": false,
+          "finish_line_brake": false,
+          "phase_entry_lock": false,
+          "cancel_pending_entries": false,
+          "reduce_or_close_exposure_requested": true,
+          "internal_breaches": [
+            "aggregate_risk"
+          ],
+          "firm_loss_limit_breaches": [],
+          "funded_risk_proxy_flags": [
+            "aggregate_risk"
+          ]
+        }
+      ],
+      "decisions": [
+        {
+          "risk_budgets_usd": {
+            "trade_cap": "50",
+            "daily": "99.99",
+            "total": "299.99",
+            "aggregate": "40"
+          },
+          "trade_risk_cap_usd": "50",
+          "max_lots_by_notional": "0.05",
+          "decision": "ALLOW",
+          "lots": "0.04",
+          "stressed_stop_loss_usd": "40.00",
+          "gross_notional_usd": "4000.00"
+        }
+      ]
+    }
+  },
+  "history_audit": [
+    {
+      "candidate": "OFFLINE-GBP-WAGES-001",
+      "trade_intents": 28,
+      "admitted": 0,
+      "decision": "BLOCKED_MISSING_STOP",
+      "source": "C:\\Users\\joshp\\Documents\\Codex\\2026-11-25\\new-chat\\outputs\\trillzz-autonomy-kit\\evidence\\offline-research\\09be1fbd5b5ea34bab657af6896acfc05496f65f938bc4ac18e9cdacf2a94887\\receipt.json"
+    },
+    {
+      "candidate": "OFFLINE-COT-AUD-001",
+      "trade_intents": 47,
+      "admitted": 0,
+      "decision": "BLOCKED_MISSING_STOP",
+      "source": "C:\\Users\\joshp\\Documents\\Codex\\2026-11-25\\new-chat\\outputs\\trillzz-autonomy-kit\\evidence\\offline-research\\2cb58a24e1e42410790a7ee80be2e2c416638ddb4dead0a0b0de37dca777e83a\\receipt.json"
+    },
+    {
+      "candidate": "OFFLINE-GBP-HOLIDAY-001",
+      "trade_intents": 35,
+      "admitted": 0,
+      "decision": "BLOCKED_MISSING_STOP",
+      "source": "C:\\Users\\joshp\\Documents\\Codex\\2026-11-25\\new-chat\\outputs\\trillzz-autonomy-kit\\evidence\\offline-research\\4dad30b2c46972f4386e53b71d27d1a2bc36b42bf8406dfc0037df5ad65fa1e5\\receipt.json"
+    },
+    {
+      "candidate": "OFFLINE-COT-AUD-002",
+      "trade_intents": 47,
+      "admitted": 0,
+      "decision": "BLOCKED_MISSING_STOP",
+      "source": "C:\\Users\\joshp\\Documents\\Codex\\2026-11-25\\new-chat\\outputs\\trillzz-autonomy-kit\\evidence\\offline-research\\d5499587f4a4485dc0ef62ec93de9aa92f0e2c90ee4fc1ebae81948739991594\\receipt.json"
+    },
+    {
+      "candidate": "M01 USD/CHF",
+      "trade_intents": 35,
+      "admitted": 0,
+      "decision": "BLOCKED_MISSING_STOP",
+      "source": "C:\\Users\\joshp\\Documents\\Codex\\2026-11-26\\go-x20-2\\outputs\\m01-usdchf-momentum-results.json"
+    }
+  ],
+  "limitations": [
+    "Synthetic account snapshots exercise the brakes and threshold gaps; they do not verify broker fills.",
+    "Pending cancellation and exposure reduction are decision outputs. Severe scenarios retain exposure to show what happens if execution is delayed or gaps through the requested exit.",
+    "Server midnight uses Europe/Athens as a GMT+2/+3 proxy.",
+    "Funded exposure is a conservative proxy from stop loss and adverse floating exposure, excluding fees. FundedNext's dashboard calculation was not reproduced.",
+    "Loss floors are treated as touched at equality. A one-cent headroom reserve prevents sizing an order exactly to an internal loss floor.",
+    "Stopless historical trades are screened for eligibility. Their original economic ledgers and verdicts are not changed."
+  ]
+}

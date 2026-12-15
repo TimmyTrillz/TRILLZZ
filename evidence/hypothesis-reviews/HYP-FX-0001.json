@@ -1,0 +1,12 @@
+{
+  "candidate_id": "HYP-FX-0001",
+  "decision": "NO_GO",
+  "decisive_reasons": [
+    "Sizing conflicts: entry text specifies a variable lot rule while the risk section specifies a fixed one-lot position.",
+    "Entry describes both a 2.5-standard-deviation trigger and crossing a 2.0-standard-deviation band; the required trigger is ambiguous.",
+    "A stop checked only at bar close cannot guarantee a 50-pip maximum loss; price can gap through the level.",
+    "A 150-pip daily loss limit is not equivalent to stopping after three consecutive losses when profits and losses vary.",
+    "The asserted market edge, costs and proposed statistical thresholds have not been independently established."
+  ],
+  "corrective_instruction": "Produce exact, internally consistent and measurable entry, execution timing, sizing and daily-loss rules. Specify gap behaviour and indicator calculation; support the economic claim with research. Do not execute until separately formalized and audited."
+}

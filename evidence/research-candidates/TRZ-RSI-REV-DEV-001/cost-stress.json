@@ -1,0 +1,37 @@
+{
+  "decision": "RESEARCH_ONLY_NO_GO",
+  "candidate_id": "TRZ-RSI-REV-DEV-001",
+  "ledger_sha256": "ed03c26e35293a6c86b9ac7f71ff6d17579bf627742f930f80e2f7b5a93684e2",
+  "engine_sha256": "e2e3185bec375aadc17489029afe4063a71e1295c0e76e6b836dc977af09a563",
+  "trades": 61,
+  "scenarios": [
+    {
+      "name": "baseline",
+      "additional_spread_pips_per_trade": "0",
+      "additional_slippage_pips_per_trade": "0",
+      "net_pips": "-182.4"
+    },
+    {
+      "name": "extra_1_pip_roundtrip_spread",
+      "additional_spread_pips_per_trade": "1",
+      "additional_slippage_pips_per_trade": "0",
+      "net_pips": "-243.4"
+    },
+    {
+      "name": "double_slippage",
+      "additional_spread_pips_per_trade": "0",
+      "additional_slippage_pips_per_trade": "1.6",
+      "net_pips": "-280.0"
+    },
+    {
+      "name": "combined",
+      "additional_spread_pips_per_trade": "1",
+      "additional_slippage_pips_per_trade": "1.6",
+      "net_pips": "-341.0"
+    }
+  ],
+  "limitations": [
+    "Hypothetical additive costs; broker spreads, slippage and commission remain unverified.",
+    "Fixed fills and signals; no change in execution path or liquidity model."
+  ]
+}

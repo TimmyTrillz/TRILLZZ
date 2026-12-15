@@ -1,0 +1,18 @@
+{
+  "candidate_id": "TRZ-FAILED-BREAK-DEV-001",
+  "family": "four_bar_failed_break_fade_v1",
+  "symbol": "AUDUSD",
+  "development_year": 2020,
+  "entry_hour_utc": 8,
+  "prior_range_bars": 4,
+  "holding_bars": 4,
+  "pip_size": 0.0001,
+  "slippage_pips_each_fill": 0.8,
+  "commission_pips_round_trip": 1.2,
+  "random_controls": 100,
+  "random_seed": 87051,
+  "rationale": "Explore reversal after an attempted break of a recent price range fails to hold at the signal bar close. The previous channel continuation result motivates considering a distinct reversal mechanism, not a volatility threshold selected from the same data.",
+  "rules": "At 08:00 UTC inspect five completed M15 bid bars: compare the most recent bar with the high and low of the four earlier bars. If its high is strictly above the earlier maximum and its close is strictly below that maximum, and no qualifying downside failure occurs, enter short. If its low is strictly below the earlier minimum and its close is strictly above that minimum, and no qualifying upside failure occurs, enter long. Skip ambiguous two-sided or non-signals. Require contiguous 15-minute bars through the four-bar holding period; enter at next bid/ask open and close four bars later at bid/ask open.",
+  "risk_rules": "Exploratory pips only; no protective stop or funded-account sizing. Costs and fills are assumptions, not broker calibration.",
+  "failure_conditions": "Nonpositive expectancy, missing evidence, insufficient sample, failed replay, poor opportunity frequency or failure of later untouched independent validation."
+}

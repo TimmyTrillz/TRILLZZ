@@ -1,0 +1,33 @@
+{
+  "candidate_id": "TRZ-CLOSE-CHANNEL-DEV-001",
+  "decision": "RESEARCH_ONLY_NO_GO",
+  "ledger_sha256": "6ebfdd4a4da545bc764e696ca54e8a6b76b84325510711a6f4742b805ff3bc31",
+  "engine_sha256": "3b45fd01b54c9985f0ed4c05dc3d81cbea60ac8e87dd85a4960ffc1cb730894b",
+  "trades": 73,
+  "scenarios": [
+    {
+      "name": "baseline",
+      "additional_pips_per_trade": "0",
+      "net_pips": "-255.1"
+    },
+    {
+      "name": "extra_1_pip_roundtrip_spread",
+      "additional_pips_per_trade": "1",
+      "net_pips": "-328.1"
+    },
+    {
+      "name": "double_slippage",
+      "additional_pips_per_trade": "1.6",
+      "net_pips": "-371.9"
+    },
+    {
+      "name": "combined",
+      "additional_pips_per_trade": "2.6",
+      "net_pips": "-444.9"
+    }
+  ],
+  "limitations": [
+    "Hypothetical additive costs, not broker calibration.",
+    "Fixed recorded signals and fills; no intrabar execution simulation."
+  ]
+}

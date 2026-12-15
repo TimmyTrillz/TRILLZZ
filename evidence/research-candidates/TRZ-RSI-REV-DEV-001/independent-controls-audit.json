@@ -1,0 +1,12 @@
+{
+  "decision": "CONTROLS_MATCH",
+  "controls": 100,
+  "mismatches": 0,
+  "report_sha256": "c987f19a1dc920706134574738c95aab62a1de745c2247a9194e840c9b656ab1",
+  "source_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "audit_engine_sha256": "dba0b24e4d2961e422dfd50586fdb5d9371cec00b47861e041f190bcd206aec5",
+  "limitations": [
+    "Reconstruction uses the same deterministic pseudorandom generator and original data.",
+    "Matched controls do not control for regime or multiple testing and are not proof of an edge."
+  ]
+}

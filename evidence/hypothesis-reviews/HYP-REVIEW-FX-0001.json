@@ -1,0 +1,13 @@
+{
+  "candidate_id": "HYP-REVIEW-FX-0001",
+  "parent": "HYP-FX-0001",
+  "decision": "NO_GO",
+  "state": "REJECTED_INCONSISTENT_CORRECTION",
+  "decisive_reasons": [
+    "The correction changes the requested 50-pip sampled stop into a 2-standard-deviation stop and changes the requested profit target and daily loss limit.",
+    "It specifies a positive 2.5-deviation entry without a complete symmetric long and short rule.",
+    "It introduces a manual exit, omits a maximum holding period and does not specify the standard deviation calculation or price side.",
+    "Calling a bar-open check a hard stop does not establish intrabar execution or a maximum loss."
+  ],
+  "corrective_instruction": "Return both directions and deterministic completed-bar rules, population standard deviation, 50-pip bar-open stop, 35-pip bar-open target, six-bar limit, 15-bar cooldown, fixed 1000-unit research size and minus-150 realized-pip session halt with 01:00 UTC reset. Explicitly state gap losses and no manual exits. The separately formalised variant is not the AI's accepted correction."
+}

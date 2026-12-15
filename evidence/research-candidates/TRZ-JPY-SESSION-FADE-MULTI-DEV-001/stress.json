@@ -1,0 +1,1271 @@
+{
+  "decision": "NO_GO_RESEARCH_STRESS_ONLY",
+  "ledger_sha256": "8fc2cb5acb8b2c8f97974732082fd196842410ec3c6c413a7cd64ed69d2c93b2",
+  "engine_sha256": {
+    "session_fade_stress.py": "57920f31c4400768d7dd8739ac72f5aee6ba0a9424137971cc79be236ca4f5ee",
+    "netting_portfolio_replay.py": "5defb3d76523f9ba3185f5ef7f1255598d454386412cfeb67f7c242befcd297b",
+    "netting_account.py": "b5518a639b63d5fa9adba510227885907774296992de48785631411b5cc26598",
+    "netting_book.py": "ffa4e93e6eb3b6344c3a4562d1b9ddec490baf516c5ba986cc956b40e22d20a0",
+    "financing_stress.py": "c39189237442c5c6c5ab41fc9b0b4fb44ccc4099913cd0db05f3a410019adacd"
+  },
+  "trades": 245,
+  "cost_scenarios": [
+    {
+      "name": "baseline",
+      "additional_pips_per_trade": "0",
+      "net_pips": "-559.5"
+    },
+    {
+      "name": "extra_1_pip_spread",
+      "additional_pips_per_trade": "1",
+      "net_pips": "-804.5"
+    },
+    {
+      "name": "double_slippage",
+      "additional_pips_per_trade": "1.6",
+      "net_pips": "-951.5"
+    },
+    {
+      "name": "combined",
+      "additional_pips_per_trade": "2.6",
+      "net_pips": "-1196.5"
+    }
+  ],
+  "account_probe": {
+    "windows": 245,
+    "blocked": 0,
+    "breaches": 0,
+    "records": [
+      {
+        "entry_utc": "2017-01-03T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-01-05T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-01-06T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-01-12T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-01-17T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-01-24T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-01-26T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-01-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-02-01T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-02-06T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-02-07T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-02-09T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-02-10T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-02-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-02-28T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-03-02T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-03-07T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-03-14T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-03-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-03-30T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-04-11T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-04-18T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-04-19T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-04-25T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-05-01T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-05-02T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-05-03T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-05-08T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-05-09T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-05-12T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-05-15T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-05-25T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-05-26T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-06-06T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-06-07T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-06-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-06-14T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-06-21T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-06-26T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-06-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-06-29T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-07-03T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-07-05T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-07-06T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-07-14T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-07-20T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-07-21T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-07-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-07-31T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-08-14T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-08-16T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-08-18T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-08-21T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-08-22T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-08-24T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-08-29T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-08-30T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-09-01T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-09-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-09-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-09-14T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-09-15T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-09-18T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-09-20T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-09-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-09-29T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-02T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-05T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-09T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-10T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-12T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-16T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-18T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-19T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-20T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-24T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-10-26T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-11-03T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-11-07T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-11-10T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-11-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-11-14T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-11-15T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-11-16T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-11-22T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-11-30T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-12-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-12-07T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-12-08T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-12-11T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-12-19T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-12-20T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-12-21T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-12-22T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-12-28T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2017-12-29T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-01-02T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-01-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-01-05T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-01-08T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-01-10T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-01-12T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-01-19T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-01-26T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-02-01T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-02-02T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-02-07T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-02-09T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-02-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-02-19T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-02-20T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-03-02T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-03-05T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-03-06T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-03-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-03-16T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-03-20T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-03-21T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-03-26T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-03T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-05T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-09T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-19T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-23T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-24T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-25T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-04-30T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-05-01T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-05-09T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-05-10T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-05-14T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-05-16T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-05-17T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-05-22T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-05-23T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-05-29T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-06-06T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-06-08T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-06-11T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-06-14T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-06-22T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-06-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-07-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-07-19T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-08-01T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-08-03T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-08-08T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-08-10T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-08-14T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-08-17T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-08-21T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-08-31T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-09-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-09-07T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-09-11T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-09-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-09-17T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-09-26T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-09-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-10-01T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-10-03T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-10-05T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-10-09T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-10-15T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-10-22T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-10-23T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-10-25T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-10-26T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-10-30T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-11-12T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-11-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-11-16T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-11-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-11-30T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-12-10T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-12-20T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-12-28T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2018-12-31T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-01-17T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-01-24T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-02-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-02-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-02-28T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-03-01T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-03-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-03-07T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-03-08T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-03-11T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-03-18T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-03-21T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-03-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-04-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-04-09T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-04-12T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-04-25T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-04-29T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-04-30T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-05-09T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-05-15T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-05-20T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-05-22T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-05-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-05-28T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-05-30T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-05-31T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-06-12T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-06-14T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-06-21T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-07-02T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-07-05T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-07-24T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-07-25T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-07-29T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-08-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-08-15T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-08-20T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-09-02T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-09-03T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-09-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-09-12T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-09-13T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-09-23T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-09-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-10-01T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-10-03T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-10-08T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-10-09T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-10-17T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-10-21T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-10-22T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-10-24T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-10-29T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-11-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-11-06T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-11-07T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-11-11T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-11-12T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-11-18T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-11-27T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-12-04T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      },
+      {
+        "entry_utc": "2019-12-12T08:00:00Z",
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "breaches": []
+      }
+    ]
+  },
+  "limitations": [
+    "Cost stress is additive on a fixed ledger and not broker-calibrated.",
+    "Account tests use M15 opens, two identical copies, isolated windows and synthetic limits; they do not test full portfolio drawdown, intrabar marks, financing or verified funded rules.",
+    "USDJPY pips are not USD P&L without conversion and sizing."
+  ]
+}

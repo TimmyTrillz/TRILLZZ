@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-15T09:14:33.926566+00:00",
+  "decision": "WATCHING_TRUEFX_INBOX",
+  "inbox": "data\\truefx\\inbox",
+  "processed": [],
+  "skipped": [],
+  "policy": "Only pre-downloaded files are read; no login, account creation, provider download or external order occurs.",
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

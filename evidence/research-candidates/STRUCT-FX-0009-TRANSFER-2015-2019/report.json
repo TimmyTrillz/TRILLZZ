@@ -1,0 +1,98 @@
+{
+  "candidate_id": "STRUCT-FX-0009-TRANSFER-2015-2019",
+  "parent_candidate": "STRUCT-FX-0009",
+  "decision": "NO_GO",
+  "created_utc": "2026-11-26T17:47:25.479340+00:00",
+  "spec_sha256": "c5019d9c95ddd9e1c1f1dc3d802588bc2597c4773326c6c30b29d4b3efb9e80e",
+  "parent_spec_sha256": "4cf4bda536e6bb61c1674427f0d77ee3486af59a5f676d696bb472e414323ed1",
+  "data_sha256": {
+    "2015": "d788ffe765f306f030760c6c901fc4beb0b92c3280af6e9be7b0c4b5ac490e69",
+    "2016": "cc8b80fc155220b72106dbd49ac5a476761890f0402d04be2fcd76dc70aa140a",
+    "2017": "12ee1eddf67c314efbd6b8b7af9146687fa2ef7baf10e0ec416a16b5bde3fa83",
+    "2018": "33e74294e6276749a1ab420f33d0e25d1596d57ed7fa093fea7661b56480ef13",
+    "2019": "a6ba579dafb2da20bc8c5ae52fed9a72506984cf8be5c8ab05ee2a1d0774c3ac"
+  },
+  "provenance_sha256": {
+    "2015": "6095c260a096f98dbebf55d4f68d003c4fce7876852d910bb466948fb471d2d6",
+    "2016": "ed908f7c541ca34480dbcf5d74c919c1493834e870b14b77fba803b5b196b035",
+    "2017": "b6ef42573522db50a49a2e455eeac9be008acfa68a6aa54592b917f559027a03",
+    "2018": "c4f7fa2ab29ec9fbb412a84eb189355e2364eb626152f65c02ae9bf681fb0d24",
+    "2019": "b29aacb208c42983e426acdbc4dd120e65f40e2f6355a9a21cafc12cd2748fc1"
+  },
+  "engine_sha256": "8d22ecd5853f9cc0e469d46e922693fd20523ee500b09382304c8ebaf7edc4c7",
+  "strategy_engine_sha256": "5e3b9526ff6a39df9e89b1879eb146795876aed47f4022a4729f7ab63f30aa6d",
+  "ledger_sha256": "efde216babd3301d7224b7d8cffecc09459a6cd7f6ef04cb7cf26ba47e358ec4",
+  "years": {
+    "2015": {
+      "trades": 29,
+      "net_pips": -76.9,
+      "expectancy_pips": -2.6517,
+      "max_drawdown_pips": 86.3,
+      "eligible_sessions": 260,
+      "trades_per_eligible_session": 0.1115,
+      "trades_per_month_observed": 2.417,
+      "label": "EXPLORATORY_REUSED_YEAR"
+    },
+    "2016": {
+      "trades": 34,
+      "net_pips": -109.0,
+      "expectancy_pips": -3.2059,
+      "max_drawdown_pips": 115.5,
+      "eligible_sessions": 260,
+      "trades_per_eligible_session": 0.1308,
+      "trades_per_month_observed": 2.833,
+      "label": "EXPLORATORY_REUSED_YEAR"
+    },
+    "2017": {
+      "trades": 25,
+      "net_pips": -120.5,
+      "expectancy_pips": -4.82,
+      "max_drawdown_pips": 124.1,
+      "eligible_sessions": 260,
+      "trades_per_eligible_session": 0.0962,
+      "trades_per_month_observed": 2.083,
+      "label": "EXPLORATORY_REUSED_YEAR"
+    },
+    "2018": {
+      "trades": 30,
+      "net_pips": -108.3,
+      "expectancy_pips": -3.61,
+      "max_drawdown_pips": 111.9,
+      "eligible_sessions": 260,
+      "trades_per_eligible_session": 0.1154,
+      "trades_per_month_observed": 2.5,
+      "label": "EXPLORATORY_REUSED_YEAR"
+    },
+    "2019": {
+      "trades": 19,
+      "net_pips": -64.2,
+      "expectancy_pips": -3.3789,
+      "max_drawdown_pips": 64.2,
+      "eligible_sessions": 260,
+      "trades_per_eligible_session": 0.0731,
+      "trades_per_month_observed": 1.583,
+      "label": "EXPLORATORY_REUSED_YEAR"
+    }
+  },
+  "total": {
+    "trades": 137,
+    "net_pips": -478.9,
+    "expectancy_pips": -3.4956,
+    "max_drawdown_pips": 488.3,
+    "eligible_sessions": 1300,
+    "trades_per_month_observed": 2.283
+  },
+  "cost_stress_net_pips": {
+    "baseline": -478.9,
+    "extra_spread_1_pip": -615.9,
+    "double_slippage": -698.1,
+    "combined": -835.1
+  },
+  "limitations": [
+    "Exploratory years selected after earlier research, not an untouched holdout.",
+    "Canonicalization hashes do not establish complete market coverage, source independence, or actual broker fills.",
+    "Spread is observed at bar opens; assumed commission 1.2 pips round trip and slippage 0.8 pips per fill are unverified.",
+    "News archive and funded account costs, risk and reset rules remain unverified.",
+    "Pips are not account P&L; no promotion or live orders."
+  ]
+}

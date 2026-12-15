@@ -1,0 +1,101 @@
+[
+  {
+    "entry_utc": "2020-03-19T14:00:00Z",
+    "exit_utc": "2020-03-19T14:15:00Z",
+    "side": "long",
+    "entry": 0.58187,
+    "exit": 0.58624,
+    "net_pips": 42.5,
+    "exit_reason": "target_at_open"
+  },
+  {
+    "entry_utc": "2020-04-30T14:00:00Z",
+    "exit_utc": "2020-04-30T15:00:00Z",
+    "side": "long",
+    "entry": 0.65174,
+    "exit": 0.65452,
+    "net_pips": 26.6,
+    "exit_reason": "target_at_open"
+  },
+  {
+    "entry_utc": "2020-05-19T14:00:00Z",
+    "exit_utc": "2020-05-19T15:00:00Z",
+    "side": "long",
+    "entry": 0.65526,
+    "exit": 0.6568200000000001,
+    "net_pips": 14.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2020-06-02T14:00:00Z",
+    "exit_utc": "2020-06-02T15:00:00Z",
+    "side": "long",
+    "entry": 0.68687,
+    "exit": 0.6892400000000001,
+    "net_pips": 22.5,
+    "exit_reason": "target_at_open"
+  },
+  {
+    "entry_utc": "2020-07-17T14:00:00Z",
+    "exit_utc": "2020-07-17T15:00:00Z",
+    "side": "long",
+    "entry": 0.69844,
+    "exit": 0.69819,
+    "net_pips": -3.7,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2020-10-22T14:00:00Z",
+    "exit_utc": "2020-10-22T15:00:00Z",
+    "side": "short",
+    "entry": 0.71045,
+    "exit": 0.71104,
+    "net_pips": -7.1,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2020-11-05T14:00:00Z",
+    "exit_utc": "2020-11-05T14:15:00Z",
+    "side": "long",
+    "entry": 0.72497,
+    "exit": 0.72317,
+    "net_pips": -19.2,
+    "exit_reason": "stop_at_open"
+  },
+  {
+    "entry_utc": "2020-11-30T14:00:00Z",
+    "exit_utc": "2020-11-30T15:00:00Z",
+    "side": "long",
+    "entry": 0.73825,
+    "exit": 0.73758,
+    "net_pips": -7.9,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2020-12-01T14:00:00Z",
+    "exit_utc": "2020-12-01T15:00:00Z",
+    "side": "long",
+    "entry": 0.73618,
+    "exit": 0.73516,
+    "net_pips": -11.4,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2020-12-02T14:00:00Z",
+    "exit_utc": "2020-12-02T15:00:00Z",
+    "side": "short",
+    "entry": 0.7355700000000001,
+    "exit": 0.7366699999999999,
+    "net_pips": -12.2,
+    "exit_reason": "time_exit"
+  },
+  {
+    "entry_utc": "2020-12-08T14:00:00Z",
+    "exit_utc": "2020-12-08T15:00:00Z",
+    "side": "short",
+    "entry": 0.74121,
+    "exit": 0.74132,
+    "net_pips": -2.3,
+    "exit_reason": "time_exit"
+  }
+]

@@ -1,0 +1,1250 @@
+{
+  "decision": "RESEARCH_ONLY_NO_WINNERS",
+  "candidates": [
+    {
+      "candidate_id": "HYP-FX-0001",
+      "owner": "claude_code",
+      "proposal": {
+        "name": "AUDUSD M15 Asian Session Volatility Mean Reversion",
+        "family": "mean_reversion_volatility",
+        "market_rationale": "AUDUSD exhibits predictable mean reversion during Asian trading hours (0100\u20130800 UTC) when volatility contracts after London close. Historical patterns suggest price reversions toward 20-bar simple moving average within 2\u20136 bars when Bollinger Band width compresses below 40 pips and close breaches outer band. This hypothesis targets the asymmetric risk/reward of overshoots in low-liquidity sessions where reversions are more likely than continuations.",
+        "entry_rules": "Entry occurs on close of a completed M15 bar between 0300\u20130600 UTC where: (1) Bollinger Band (20, 2.0) width < 40 pips; (2) close is beyond +2.5 or \u22122.5 standard deviations from 20-bar SMA; (3) prior 3 bars show decreasing range (each bar range < previous bar range); (4) no entry within 15 bars of prior exit. Direction: short if close > upper band; long if close < lower band. Position size: 1.0 standard lot per 100 pips assumed account equity (fixed fractional, not optimized).",
+        "exit_rules": "Close position at close of bar when: (1) price crosses 20-bar SMA; (2) maximum 6 bars held; (3) loss reaches \u221250 pips (hard stop); (4) profit reaches +35 pips (take profit). Exit time: on close of qualifying bar only, not intrabar.",
+        "holding_period": "1\u20136 M15 bars (15 minutes to 90 minutes maximum).",
+        "risk_rules": "Maximum loss per trade: 50 pips. Position size fixed at 1 lot. Maximum concurrent positions: 1. Daily loss limit: 150 pips (3 consecutive losses \u2192 no new entries until UTC 0100 next day). Assumed commissions: 2 pips round-trip (AUD/USD typical retail spread + fees).",
+        "failure_conditions": "Hypothesis is invalidated if: (1) win rate falls below 35% over 50+ trades; (2) consecutive losing trades exceed 5 without hitting profit target; (3) net pips (after commissions) are negative over 60 trades; (4) Bollinger Band compression signal proves uncorrelated with actual reversions (p-value > 0.10); (5) Asian session volatility structure changes materially (observed in live data vs. backtest).",
+        "data_requirements": "M15 OHLC bars for AUDUSD, minimum 5 years historical (2019\u20132024); high-resolution timestamps in UTC; bid/ask spread data for transaction cost validation; session labels (Asia, London, New York); volatility regime identifier (regime shifts >25% month-over-month in realized volatility). No indicator future-leak; 20-bar SMA and Bollinger Bands computed only on closed bars prior to signal bar."
+      },
+      "source_dispatch_sha256": "4b476673ff07d5d0aff1c4328bad269c63a03575e0da33b543ef0a6604b9af07",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+      "created_utc": "2026-11-26T13:28:39.497901+00:00",
+      "independent_review": {
+        "candidate_id": "HYP-FX-0001",
+        "decision": "NO_GO",
+        "decisive_reasons": [
+          "Sizing conflicts: entry text specifies a variable lot rule while the risk section specifies a fixed one-lot position.",
+          "Entry describes both a 2.5-standard-deviation trigger and crossing a 2.0-standard-deviation band; the required trigger is ambiguous.",
+          "A stop checked only at bar close cannot guarantee a 50-pip maximum loss; price can gap through the level.",
+          "A 150-pip daily loss limit is not equivalent to stopping after three consecutive losses when profits and losses vary.",
+          "The asserted market edge, costs and proposed statistical thresholds have not been independently established."
+        ],
+        "corrective_instruction": "Produce exact, internally consistent and measurable entry, execution timing, sizing and daily-loss rules. Specify gap behaviour and indicator calculation; support the economic claim with research. Do not execute until separately formalized and audited."
+      }
+    },
+    {
+      "candidate_id": "HYP-FX-0002",
+      "owner": "claude_code",
+      "proposal": {
+        "name": "AUDUSD M15 Asian Session Volatility Compression Breakout",
+        "family": "volatility_compression_breakout",
+        "market_rationale": "AUDUSD exhibits predictable low-volatility consolidation phases during Asian trading hours (0000-0600 UTC), particularly in the 0200-0400 UTC window when Sydney and Tokyo overlap minimally. Historical microstructure suggests that after 15+ bars of ATR compression below the 20-bar rolling median, directional breakouts from range extremes tend to persist 2-4 bars before mean reversion. This family differs from prior mean-reversion and continuation strategies by targeting volatility state transitions rather than price patterns or bar morphology.",
+        "entry_rules": "Entry occurs on the first completed M15 bar that closes beyond the Bollinger Band (20-period SMA, 1.5 std dev) after a compression phase is confirmed: (1) Current 15-bar ATR < 0.5 \u00d7 20-bar ATR rolling median; (2) Prior 15 bars show no single bar > 1.8 \u00d7 median bar range; (3) Entry bar close > upper band (long) or < lower band (short); (4) Entry bar volume >= 20-bar median volume; (5) Entry timestamp must fall within 0200-0500 UTC window on Sydney business days (Mon-Fri).",
+        "exit_rules": "Close position at market on: (1) third completed bar after entry (hard time-based exit); OR (2) price crosses the 20-bar SMA (mean reversion signal); OR (3) intrabar spike beyond 2.5 \u00d7 entry-bar range (volatility explosion invalidation); whichever occurs first.",
+        "holding_period": "Maximum 3 completed M15 bars from entry bar close; typical hold 45-180 minutes depending on UTC entry time.",
+        "risk_rules": "Position size = (Account Risk % / (Entry Price \u2212 Stop Loss Price)) \u00d7 contract multiplier. Stop loss = entry price \u00b1 2.2 \u00d7 15-bar ATR at entry. Maximum single-trade risk: 1% of account. No pyramiding. No re-entry within 5 bars of exit.",
+        "failure_conditions": "Hypothesis is invalidated if: (1) Win rate across 100+ independent trades in live-audit sample falls below 45%; (2) Max consecutive drawdown exceeds 8% of initial capital; (3) Compression phase identification fails (false signals > 60% in backtest validation); (4) Entry rules produce no signals in 20+ consecutive business days; (5) Commission + slippage costs exceed 60% of gross pips captured per trade.",
+        "data_requirements": "AUDUSD M15 OHLCV data (minimum 2 years, 2022-2024, excluding 2021); tick volume or volume proxy; UTC timestamp alignment verified; bid-ask spreads for AUDUSD FX (typical 1-2 pips); Sydney and Tokyo session calendars; ATR and Bollinger Band recalculation on every M15 bar; no look-ahead bias; independent out-of-sample validation dataset (minimum 6 months post-formalization)."
+      },
+      "source_dispatch_sha256": "8f5bcae247f0e24fc7cc51696479c685b956efbdc94ce2ee33c2f619f93bb09d",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+      "created_utc": "2026-11-26T14:31:58.372990+00:00"
+    },
+    {
+      "candidate_id": "HYP-FX-0003",
+      "owner": "claude_code",
+      "proposal": {
+        "name": "AUDUSD M15 Session-Transition Volatility Asymmetry",
+        "family": "session_transition_volatility_asymmetry",
+        "market_rationale": "AUDUSD exhibits directional asymmetry in volatility expansion and micro-structure at the overlap of Asian and European sessions (22:00\u201302:00 UTC). Price tends to form tighter ranges in early Asian hours (00:00\u201306:00 UTC), then experiences elevated spread and acceleration at session boundaries. This hypothesis targets expansion liquidity events and order-flow imbalance following consolidation, distinct from prior mean-reversion and compression families.",
+        "entry_rules": "Entry occurs on close of M15 bar immediately following (a) a 3-bar consolidation phase (defined as max(high) \u2212 min(low) < 50 pips over 3 consecutive completed bars) AND (b) a directional break bar where the 4th bar closes beyond the consolidation range by \u226515 pips, occurring between 22:00\u201323:59 UTC. Direction is determined by which consolidation boundary is broken. Entry price is the close of the break bar. No pyramiding. One trade per consolidation setup.",
+        "exit_rules": "Profit target: 40 pips above entry. Stop-loss: 25 pips below entry. Time-based exit: close position at bar close if 8 M15 bars have elapsed without hitting profit or stop target. Trailing stop activated 20 pips in profit: move stop to breakeven + 2 pips.",
+        "holding_period": "Maximum 120 minutes (8 M15 bars); typical 15\u201345 minutes depending on liquidity conditions and session transition speed.",
+        "risk_rules": "Position size: 0.5% account risk per trade. Maximum loss per trade: 25 pips \u00d7 unit size = 0.5% of account. No more than 2 concurrent open positions. Daily loss limit: stop trading after 2 consecutive losing trades in the UTC day.",
+        "failure_conditions": "Hypothesis is invalidated if: (1) historical backtest over 24 months shows negative expectancy (net pips < \u2212100 after commissions), (2) win rate falls below 35% across 50+ trades, (3) realized slippage and commissions exceed 15 pips per trade on average, (4) entry signal frequency drops below 10 trades per month, or (5) volatility regime shifts such that 3-bar consolidations occur in <20% of test windows.",
+        "data_requirements": "M15 OHLC bars for AUDUSD, 24-month history minimum (2023\u20132024); tick-level data or bid/ask spreads for slippage estimation; UTC timestamps for session-boundary accuracy; broker spread data typical for retail FX (2\u20133 pips); no external indicators required."
+      },
+      "source_dispatch_sha256": "f3059006cbe619449b15cdfbb97212e4214413bde5e3aede5747322ed7248b8f",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+      "created_utc": "2026-11-26T15:27:36.709306+00:00"
+    },
+    {
+      "candidate_id": "HYP-FX-0004",
+      "owner": "claude_code",
+      "proposal": {
+        "name": "AUDUSD M15 London Close Liquidity Squeeze",
+        "family": "intraday_liquidity_imbalance",
+        "market_rationale": "AUDUSD exhibits reduced mid-session volatility (10:00\u201314:00 UTC) during London morning overlap, followed by sharp directional acceleration into London close (16:00\u201317:00 UTC) as portfolio rebalancing and Asian positioning unwind. This family targets liquidity exhaustion zones where order flow asymmetry precedes breakouts, distinct from prior mean-reversion and compression hypotheses.",
+        "entry_rules": "On completed M15 bar at or after 15:45 UTC: enter long if (a) prior 4-bar average true range < 10 pips AND (b) close of bar at 15:45 exceeds open by >6 pips AND (c) volume(15:45 bar) > 120% of 20-bar median volume. Enter short if conditions reverse (close < open by >6 pips, volume elevated). Position entry at market open of next bar. Completed-bar rule: signal generated only after 15:45 bar closes; entry execution begins at 16:00 UTC bar open.",
+        "exit_rules": "Profit target: +18 pips from entry. Hard stop-loss: entry price \u00b1 12 pips opposite direction. Time-based exit: if position remains open at 17:15 UTC bar close (end of London overlap volatility window), close at market. No trailing stops; fixed targets only.",
+        "holding_period": "Maximum 30 minutes (two M15 bars). Typical hold 8\u201315 minutes if target or stop triggered. All positions closed by 17:30 UTC regardless of P&L.",
+        "risk_rules": "Position size: 1 micro-lot per 100 USD account equity (1:100 leverage cap). Max loss per trade: 12 pips \u00d7 position size. Max daily loss limit: 5 consecutive losing trades triggers 24-hour trading pause. Correlation filter: do not enter if AUD/JPY M15 RSI(14) > 70 or < 30 (indicates regime stress).",
+        "failure_conditions": "Hypothesis invalidated if: (a) win rate < 35% over 100+ trades in independent forward period, (b) net P&L including assumed 1.2 pip round-trip commission < 0 over sample, (c) entry signal generates >70 trades/week (overfitting to noise), (d) London close hour (16:00\u201317:00 UTC) ceases to show statistically higher volatility than 10:00\u201314:00 UTC window.",
+        "data_requirements": "M15 OHLCV bars (open, high, low, close, volume) for AUDUSD and AUD/JPY; UTC timestamps; tick volume or real volume if available; bid-ask spread data for 15:45\u201317:30 UTC London close window; minimum 6 months independent out-of-sample daily data; calendar of UK/Australian bank holidays and ECB/Fed events to exclude regime shifts."
+      },
+      "source_dispatch_sha256": "74faefd995e2ab817dec0acc62d003b3de94d4d8461f2b4e36bbc5283e29c346",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+      "created_utc": "2026-11-26T16:01:51.387084+00:00"
+    },
+    {
+      "candidate_id": "HYP-FX-0005",
+      "owner": "claude_code",
+      "proposal": {
+        "name": "AUDUSD M15 Asian Session Close Momentum Fade",
+        "family": "session_close_momentum_reversal",
+        "market_rationale": "AUDUSD exhibits predictable momentum exhaustion in the final 2 bars of the Asian session (around 06:00 UTC close). Strong closes into session-end often reverse as liquidity dries and European traders enter with conflicting flow. This hypothesis targets reversal setups at session boundaries rather than continuation or compression patterns tested in prior families.",
+        "entry_rules": "Entry occurs on completed bar close only. Requirements: (1) Asian session active (22:00-06:00 UTC); (2) Current bar (bar N) closes above 60-bar high; (3) Prior bar (N-1) also closed in upper 25% of its range; (4) ATR(14) > 45 pips (volatility floor); (5) Entry executed at close of bar N if all conditions confirmed. Direction: short only. Position size: 1 micro-lot per 100 pips of account equity (not executed, specified only). Entry price recorded at bar N close.",
+        "exit_rules": "Target exit at 25 pips profit below entry. Hard stop-loss at 55 pips above entry (1:2.2 risk-reward minimum). Time-based exit: if position held through bar close at 06:00 UTC without hitting target or stop, exit at market open (06:00 UTC close, bar N+M). No partial exits; full position liquidation only.",
+        "holding_period": "Maximum 8 bars (120 minutes at M15). Typical holds 2\u20136 bars within final hour of Asian session. Positions held beyond 06:00 UTC session close are force-closed at session boundary.",
+        "risk_rules": "Maximum loss per trade: 55 pips. No pyramiding. No re-entry within 60 minutes of exit. Daily loss limit: 3 consecutive losses or -150 pips cumulative stops trading for remainder of UTC day. Slippage assumption: 3 pips on entry, 2 pips on exit. Commission: 1.2 pips round-trip.",
+        "failure_conditions": "Hypothesis invalidated if: (1) Win rate < 35% across 100+ trades; (2) Net pips including all commissions and slippage consistently negative; (3) EUR/USD daily trend (20-bar SMA on D1) is down (inverse correlation removes edge); (4) RBA meeting or major AU employment data within 48 hours (regime shifts); (5) ATR(14) < 30 pips for 3 consecutive sessions (insufficient volatility for strategy viability).",
+        "data_requirements": "AUDUSD M15 OHLCV bars (minimum 2 years historical, 2019\u20132021 excluded from optimization). Real-time M15 close timestamps. 60-bar high values. 14-bar ATR. UTC hour markers for session identification. Cross-asset: EUR/USD D1 20-bar SMA for regime filter. RBA and AU employment calendar (economic data dates). Bid-ask spread data (typical spreads \u22652 pips). Assumed slippage model: 3 pips entry, 2 pips exit on micro-lots."
+      },
+      "source_dispatch_sha256": "ff09664485b4535ab2aad90739bc82d89ebed8e96a4a0120da99138dddb84ccd",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+      "created_utc": "2026-11-26T16:32:11.538692+00:00"
+    },
+    {
+      "candidate_id": "HYP-FX-0006",
+      "owner": "claude_code",
+      "proposal": {
+        "name": "AUDUSD M15 Counter-Trend Liquidity Cluster Reversion",
+        "family": "liquidity_cluster_mean_reversion",
+        "market_rationale": "AUDUSD on M15 exhibits predictable mean-reversion behavior around intraday liquidity clusters (prior session high/low, round numbers, Fibonacci levels). Price rejection from these levels within 60-90 minutes of Asian/London session opens suggests temporary imbalance correction within 4-8 bars. This hypothesis targets reversal rather than continuation, exploiting overshoot beyond cluster zones.",
+        "entry_rules": "Entry occurs on completed M15 bar close only. (1) Identify prior 5-day session high and low, plus 50/100-pips round number clusters. (2) Price must close beyond cluster boundary by >8 pips in one direction. (3) Within next 2 bars, price closes back through cluster boundary (reversal signal). (4) RSI(14) on M15 must be >70 or <30 at entry bar close. (5) Entry executed at open of bar following reversal close confirmation.",
+        "exit_rules": "Exit on completed bar close: (1) Take-profit: price closes within cluster zone (5-15 pips from boundary). (2) Stop-loss: price closes >12 pips beyond cluster boundary without reversal within 4 bars. (3) Time-based: force close at bar 8 if neither TP nor SL triggered. (4) Intrabar spike beyond stop-loss level voids trade; exit at next bar open.",
+        "holding_period": "4 to 8 M15 bars maximum (60\u2013120 minutes). Typical hold 2\u20134 bars.",
+        "risk_rules": "Position size: 2% account risk per trade. Stop-loss width: 12 pips. Risk/reward ratio minimum 1:1.5 (TP distance \u226518 pips). Max 5 concurrent trades. Max 3 trades per UTC hour (avoid news overlap). Drawdown limit: 8% monthly.",
+        "failure_conditions": "Hypothesis invalidated if: (1) Win rate falls below 45% over 100+ trades. (2) Consecutive 5+ losing trades. (3) Net drawdown exceeds 10% in single week. (4) RSI signal produces false reversals (>60% false entry rate). (5) Cluster boundary identification produces whipsaws on trending days.",
+        "data_requirements": "M15 OHLCV bars (minimum 1 year); session open/close times (Asia, London, US UTC); prior 5-day high/low levels; RSI(14) calculation; tick-level data for intrabar spike detection; bid/ask spread profile by hour; news event calendar (minimum 24-hour lookback)."
+      },
+      "source_dispatch_sha256": "8a477f4160c3b604b3228dad4141bf52ad874bba03c73f190fe02b0cb4e85e82",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+      "created_utc": "2026-11-26T17:02:14.173182+00:00"
+    },
+    {
+      "candidate_id": "HYP-FX-0007",
+      "owner": "claude_code",
+      "proposal": {
+        "name": "AUDUSD M15 Counter-Trend Pullback on Session Overlap",
+        "family": "session_overlap_pullback_continuation",
+        "market_rationale": "AUDUSD exhibits predictable pullback behaviour during Sydney-Tokyo session overlap (22:00-02:00 UTC) when price retraces 38-50% of the prior 4-bar trend before resuming direction. This occurs because retail Asian traders exit positions into London open liquidity while institutional flows stabilize. The pattern avoids the failed continuation strategies tested; it instead targets reversal-of-reversal setups during defined liquidity windows.",
+        "entry_rules": "Entry occurs on close of bar N if: (1) bars N-4 to N-1 form a unidirectional trend (all closes higher or all lower, minimum 20 pips cumulative); (2) bar N close retraces 38\u201350% of that 4-bar range measured from bar N-1 close; (3) current UTC hour is 22, 23, 00, or 01; (4) RSI(14) on bar N-1 close is between 40\u201360 (neutral zone); (5) no major economic data release in prior 60 minutes. Entry price is bar N close. Position size: 1 micro-lot per $1,000 account equity (fractional allowed). Assumed spread: 1.2 pips. Stop loss: 1.5\u00d7 the retracement distance below entry (e.g., if retracement was 15 pips, SL = 22.5 pips below entry).",
+        "exit_rules": "Close position on first occurrence of: (1) price crosses 1.618\u00d7 retracement distance above entry (take-profit); (2) stop loss triggered; (3) bar closes after 04:00 UTC (session overlap end); (4) 8 bars elapsed since entry without reaching either target. Exit price is market close or stop-trigger price, whichever occurs first on completed bar.",
+        "holding_period": "Maximum 8 M15 bars (120 minutes). Typical hold 2\u20135 bars (30\u201375 minutes) during 22:00\u201304:00 UTC session overlap window.",
+        "risk_rules": "Maximum loss per trade: 2% of account. Position sizing enforced by micro-lot allocation. No pyramiding. No entry if account drawdown exceeds 5% month-to-date. All entries require completed-bar confirmation; no pending orders mid-bar.",
+        "failure_conditions": "Hypothesis invalidated if: (1) win rate falls below 42% on 50+ independent trades; (2) net pips including 1.2 pips assumed commission per round-turn is negative; (3) Sharpe ratio < 0.5 over 30-trade sample; (4) entry conditions fire but price fails to reach take-profit target in 90% of cases; (5) session overlap volatility regime changes (ATR(14) > 80 pips sustained).",
+        "data_requirements": "AUDUSD M15 OHLC data, minimum 24 months historical (2022\u20132024, non-overlapping with 2021 prior tests); UTC timestamps; RSI(14) calculation library; session time markers (Sydney open 21:00 UTC, Tokyo close 02:00 UTC); economic calendar for data-release filtering; bid-ask spread empirics (1.2 pips assumed, verify against broker microstructure). No machine learning. No live order placement permitted without independent formal audit."
+      },
+      "source_dispatch_sha256": "1271709bbaba064c29fc71fdcebd3cecb1545f59e48913f88bdfd05162678eaa",
+      "decision": "NO_GO",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+      "created_utc": "2026-11-26T17:31:45.179996+00:00"
+    },
+    {
+      "candidate_id": "HYP-REVIEW-FX-0001",
+      "owner": "claude_code",
+      "state": "REJECTED_INCONSISTENT_CORRECTION",
+      "decision": "NO_GO",
+      "reason": "The correction changes the requested 50-pip sampled stop into a 2-standard-deviation stop and changes the requested profit target and daily loss limit.; It specifies a positive 2.5-deviation entry without a complete symmetric long and short rule.; It introduces a manual exit, omits a maximum holding period and does not specify the standard deviation calculation or price side.; Calling a bar-open check a hard stop does not establish intrabar execution or a maximum loss.",
+      "evidence": "evidence/controller/HYP-REVIEW-FX-0001-dispatch.json",
+      "source_dispatch_sha256": "76c2d75710e2f7982d820c7790d7f9772445aa5f6988fadbda7d0da8a0a25e44",
+      "independent_review": {
+        "candidate_id": "HYP-REVIEW-FX-0001",
+        "parent": "HYP-FX-0001",
+        "decision": "NO_GO",
+        "state": "REJECTED_INCONSISTENT_CORRECTION",
+        "decisive_reasons": [
+          "The correction changes the requested 50-pip sampled stop into a 2-standard-deviation stop and changes the requested profit target and daily loss limit.",
+          "It specifies a positive 2.5-deviation entry without a complete symmetric long and short rule.",
+          "It introduces a manual exit, omits a maximum holding period and does not specify the standard deviation calculation or price side.",
+          "Calling a bar-open check a hard stop does not establish intrabar execution or a maximum loss."
+        ],
+        "corrective_instruction": "Return both directions and deterministic completed-bar rules, population standard deviation, 50-pip bar-open stop, 35-pip bar-open target, six-bar limit, 15-bar cooldown, fixed 1000-unit research size and minus-150 realized-pip session halt with 01:00 UTC reset. Explicitly state gap losses and no manual exits. The separately formalised variant is not the AI's accepted correction."
+      }
+    },
+    {
+      "candidate_id": "HYP-REVIEW-FX-0002",
+      "owner": "claude_code",
+      "state": "REJECTED_INCONSISTENT_CORRECTION",
+      "decision": "NO_GO",
+      "reason": "The requested width below 40 pips became a minimum of 40 pips, changing the signal.; It allows one position per direction instead of one shared position and changes the cooldown to same-direction entries.; The mean-cross rule and trigger-to-fill timing are ambiguous, and no explicit completed-bar calculation is given for the mean.; The loss halt uses strictly below minus 150 rather than at or below minus 150, and costs remain unspecified.",
+      "evidence": "evidence/controller/HYP-REVIEW-FX-0002-dispatch.json",
+      "source_dispatch_sha256": "efef3e5f30b93a83ce18c6851512ca2dee25e5208981854767d621f16c81b28a",
+      "independent_review": {
+        "candidate_id": "HYP-REVIEW-FX-0002",
+        "parent": "HYP-FX-0001",
+        "decision": "NO_GO",
+        "state": "REJECTED_INCONSISTENT_CORRECTION",
+        "decisive_reasons": [
+          "The requested width below 40 pips became a minimum of 40 pips, changing the signal.",
+          "It allows one position per direction instead of one shared position and changes the cooldown to same-direction entries.",
+          "The mean-cross rule and trigger-to-fill timing are ambiguous, and no explicit completed-bar calculation is given for the mean.",
+          "The loss halt uses strictly below minus 150 rather than at or below minus 150, and costs remain unspecified."
+        ],
+        "corrective_instruction": "Use the separately frozen machine-readable research specification as the proposed interpretation; do not claim this AI correction was accepted. Further hypotheses require unambiguous, independently auditable rules."
+      }
+    },
+    {
+      "candidate_id": "HYP-FX-0001-FORMAL-V1",
+      "owner": "codex",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2020 only",
+      "sample_size": 0,
+      "net_pips": "0",
+      "expectancy_pips": null,
+      "independent_replay": "REPLAY_MATCH",
+      "reason": "No trades or profitable opportunity frequency in the 2020 development window; broker calibration, data completeness and untouched validation are missing.",
+      "evidence": "evidence/research-candidates/HYP-FX-0001-FORMAL-V1/report.json",
+      "filter_diagnostic": {
+        "decision": "DEVELOPMENT_DIAGNOSTIC_NOT_OPTIMISATION",
+        "source_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+        "spec_sha256": "9933034fec61d7ef7bbc03c21f00116a86d8eba3d7850cb507f9b3c54bfb830d",
+        "counts": {
+          "session_opens": 3132,
+          "contiguous_lookback": 3129,
+          "positive_volatility": 3129,
+          "width_under_40": 2397,
+          "three_decreasing_ranges": 635,
+          "extreme_2_5_sigma": 42,
+          "all_filters": 0
+        },
+        "limitations": [
+          "Individual filter counts overlap; they are not a cumulative funnel.",
+          "This analyses the same development data and cannot justify retroactive threshold optimisation.",
+          "No claims about 2021 or untouched holdout."
+        ]
+      }
+    },
+    {
+      "candidate_id": "TRZ-CLOSE-CHANNEL-DEV-001",
+      "owner": "codex",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2020 only",
+      "sample_size": 73,
+      "net_pips": "-255.1",
+      "expectancy_pips": "-3.494520547945205479452054795",
+      "independent_replay": "REPLAY_MATCH",
+      "random_controls_match": true,
+      "controls_at_least_as_good": 46,
+      "reason": "Negative development expectancy; source gaps, broker costs and untouched validation remain unresolved.",
+      "evidence": "evidence/research-candidates/TRZ-CLOSE-CHANNEL-DEV-001/report.json",
+      "cost_stress": {
+        "candidate_id": "TRZ-CLOSE-CHANNEL-DEV-001",
+        "decision": "RESEARCH_ONLY_NO_GO",
+        "ledger_sha256": "6ebfdd4a4da545bc764e696ca54e8a6b76b84325510711a6f4742b805ff3bc31",
+        "engine_sha256": "3b45fd01b54c9985f0ed4c05dc3d81cbea60ac8e87dd85a4960ffc1cb730894b",
+        "trades": 73,
+        "scenarios": [
+          {
+            "name": "baseline",
+            "additional_pips_per_trade": "0",
+            "net_pips": "-255.1"
+          },
+          {
+            "name": "extra_1_pip_roundtrip_spread",
+            "additional_pips_per_trade": "1",
+            "net_pips": "-328.1"
+          },
+          {
+            "name": "double_slippage",
+            "additional_pips_per_trade": "1.6",
+            "net_pips": "-371.9"
+          },
+          {
+            "name": "combined",
+            "additional_pips_per_trade": "2.6",
+            "net_pips": "-444.9"
+          }
+        ],
+        "limitations": [
+          "Hypothetical additive costs, not broker calibration.",
+          "Fixed recorded signals and fills; no intrabar execution simulation."
+        ]
+      },
+      "loss_diagnostic": {
+        "decision": "DEVELOPMENT_ONLY_DIAGNOSTIC",
+        "ledger_sha256": "6ebfdd4a4da545bc764e696ca54e8a6b76b84325510711a6f4742b805ff3bc31",
+        "data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+        "volatility_definition": "Range from highest bid high to lowest bid low over the 20 completed M15 bars before entry, in pips.",
+        "volatility_median_pips": 28.7,
+        "by_direction": [
+          {
+            "bucket": "long",
+            "trades": 41,
+            "net_pips": "-165.2",
+            "expectancy_pips": "-4.029268292682926829268292683"
+          },
+          {
+            "bucket": "short",
+            "trades": 32,
+            "net_pips": "-89.9",
+            "expectancy_pips": "-2.809375"
+          }
+        ],
+        "by_month": [
+          {
+            "bucket": "2020-01",
+            "trades": 7,
+            "net_pips": "-24.7",
+            "expectancy_pips": "-3.528571428571428571428571429"
+          },
+          {
+            "bucket": "2020-02",
+            "trades": 9,
+            "net_pips": "-0.6",
+            "expectancy_pips": "-0.06666666666666666666666666667"
+          },
+          {
+            "bucket": "2020-03",
+            "trades": 3,
+            "net_pips": "50.5",
+            "expectancy_pips": "16.83333333333333333333333333"
+          },
+          {
+            "bucket": "2020-04",
+            "trades": 10,
+            "net_pips": "-67.1",
+            "expectancy_pips": "-6.71"
+          },
+          {
+            "bucket": "2020-05",
+            "trades": 6,
+            "net_pips": "-15.4",
+            "expectancy_pips": "-2.566666666666666666666666667"
+          },
+          {
+            "bucket": "2020-06",
+            "trades": 6,
+            "net_pips": "-50.3",
+            "expectancy_pips": "-8.383333333333333333333333333"
+          },
+          {
+            "bucket": "2020-07",
+            "trades": 4,
+            "net_pips": "-19.6",
+            "expectancy_pips": "-4.9"
+          },
+          {
+            "bucket": "2020-08",
+            "trades": 5,
+            "net_pips": "-30.3",
+            "expectancy_pips": "-6.06"
+          },
+          {
+            "bucket": "2020-09",
+            "trades": 8,
+            "net_pips": "-8.1",
+            "expectancy_pips": "-1.0125"
+          },
+          {
+            "bucket": "2020-10",
+            "trades": 2,
+            "net_pips": "-14.1",
+            "expectancy_pips": "-7.05"
+          },
+          {
+            "bucket": "2020-11",
+            "trades": 7,
+            "net_pips": "-59.9",
+            "expectancy_pips": "-8.557142857142857142857142857"
+          },
+          {
+            "bucket": "2020-12",
+            "trades": 6,
+            "net_pips": "-15.5",
+            "expectancy_pips": "-2.583333333333333333333333333"
+          }
+        ],
+        "by_volatility": [
+          {
+            "bucket": "above_median",
+            "trades": 36,
+            "net_pips": "-130.2",
+            "expectancy_pips": "-3.616666666666666666666666667"
+          },
+          {
+            "bucket": "at_or_below_median",
+            "trades": 37,
+            "net_pips": "-124.9",
+            "expectancy_pips": "-3.375675675675675675675675676"
+          }
+        ],
+        "limitations": [
+          "Retrospective median is computed from all observed trades, so it cannot be used as a point-in-time signal.",
+          "Buckets are small and correlated; associations do not establish causality or edge.",
+          "2020 data has unresolved source gaps and costs are assumptions."
+        ]
+      }
+    },
+    {
+      "candidate_id": "TRZ-FAILED-BREAK-DEV-001",
+      "owner": "codex",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2020 only",
+      "sample_size": 72,
+      "net_pips": "-343.3",
+      "expectancy_pips": "-4.768055555555555555555555556",
+      "independent_replay": "REPLAY_MATCH",
+      "random_controls_match": true,
+      "controls_at_least_as_good": 78,
+      "reason": "Negative development expectancy; missing broker calibration, full source coverage and untouched validation.",
+      "evidence": "evidence/research-candidates/TRZ-FAILED-BREAK-DEV-001/report.json",
+      "cost_stress": {
+        "candidate_id": "TRZ-FAILED-BREAK-DEV-001",
+        "decision": "RESEARCH_ONLY_NO_GO",
+        "ledger_sha256": "5eb71d84670325b195377762f4ca15b7ec808d054bc3dc2de4739d558ee0dd51",
+        "engine_sha256": "011413441324f42e04cf9ed5391432d61a5799e4b350cc7c61997d1460b64f89",
+        "trades": 72,
+        "scenarios": [
+          {
+            "name": "baseline",
+            "additional_pips_per_trade": "0",
+            "net_pips": "-343.3"
+          },
+          {
+            "name": "extra_1_pip_roundtrip_spread",
+            "additional_pips_per_trade": "1",
+            "net_pips": "-415.3"
+          },
+          {
+            "name": "double_slippage",
+            "additional_pips_per_trade": "1.6",
+            "net_pips": "-458.5"
+          },
+          {
+            "name": "combined",
+            "additional_pips_per_trade": "2.6",
+            "net_pips": "-530.5"
+          }
+        ],
+        "limitations": [
+          "Hypothetical additive costs; real broker costs and path-dependent fills are not verified.",
+          "Fixed ledger; no intrabar or funded-account execution model."
+        ]
+      },
+      "cross_source_tick_replay": {
+        "decision": "CROSS_SOURCE_RESEARCH_ONLY_NO_GO",
+        "candidate_id": "TRZ-FAILED-BREAK-DEV-001",
+        "tick_source": "HistData generic ASCII AUDUSD December 2020; fixed EST converted to UTC",
+        "tick_archive_sha256": "9a0dc6f9088016c0ca43d5a2652752910dc2cfca820efa306f18b29b2e44ecb3",
+        "spec_sha256": "649fd60b4a1f446d45a9f2bf38ab40e44710760d4457ba4f9f48beb8dace9c8e",
+        "source_data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+        "bar_ledger_sha256": "5eb71d84670325b195377762f4ca15b7ec808d054bc3dc2de4739d558ee0dd51",
+        "bar_report_sha256": "cf6acf810536c996c3e17d27807e3e951b96b109c28219a34f858e3eb896105c",
+        "bar_replay_sha256": "05ab4edb40ffc96221a1e5d8855cc0140b35287b7e2da2efdb201a919f6089a0",
+        "primary_engine_sha256": "9108cee2724594cf23593b002ce659d232ed5627dfef4beceaa006bda6e17104",
+        "replay_engine_sha256": "bfbd8cb8ba33760f5e26e839b48e4c5eb520e59727b2982cee2c3256a74545e3",
+        "results": [
+          {
+            "signal_entry_utc": "2020-12-02T08:00:00Z",
+            "quote_count": 4627,
+            "bar_net_pips": "3.2",
+            "tick_net_pips": "3.20",
+            "decision": "REPLAY_MATCH",
+            "primary": {
+              "entry_utc": "2020-12-02T08:00:00.139000+00:00",
+              "exit_utc": "2020-12-02T09:00:00.802000+00:00",
+              "side": "short",
+              "entry": "0.738100",
+              "exit": "0.737660",
+              "exit_reason": "time",
+              "net_pips": "3.20",
+              "decision": "RESEARCH_ONLY"
+            },
+            "independent": {
+              "entry_utc": "2020-12-02T08:00:00.139000+00:00",
+              "exit_utc": "2020-12-02T09:00:00.802000+00:00",
+              "side": "short",
+              "entry": "0.738100",
+              "exit": "0.737660",
+              "exit_reason": "time",
+              "net_pips": "3.20"
+            }
+          },
+          {
+            "signal_entry_utc": "2020-12-04T08:00:00Z",
+            "quote_count": 3410,
+            "bar_net_pips": "-15.1",
+            "tick_net_pips": "-15.10",
+            "decision": "REPLAY_MATCH",
+            "primary": {
+              "entry_utc": "2020-12-04T08:00:00.322000+00:00",
+              "exit_utc": "2020-12-04T09:00:00.324000+00:00",
+              "side": "long",
+              "entry": "0.743130",
+              "exit": "0.741740",
+              "exit_reason": "time",
+              "net_pips": "-15.10",
+              "decision": "RESEARCH_ONLY"
+            },
+            "independent": {
+              "entry_utc": "2020-12-04T08:00:00.322000+00:00",
+              "exit_utc": "2020-12-04T09:00:00.324000+00:00",
+              "side": "long",
+              "entry": "0.743130",
+              "exit": "0.741740",
+              "exit_reason": "time",
+              "net_pips": "-15.10"
+            }
+          },
+          {
+            "signal_entry_utc": "2020-12-08T08:00:00Z",
+            "quote_count": 4158,
+            "bar_net_pips": "-15.0",
+            "tick_net_pips": "-15.00",
+            "decision": "REPLAY_MATCH",
+            "primary": {
+              "entry_utc": "2020-12-08T08:00:00.086000+00:00",
+              "exit_utc": "2020-12-08T09:00:00.675000+00:00",
+              "side": "short",
+              "entry": "0.741370",
+              "exit": "0.742750",
+              "exit_reason": "time",
+              "net_pips": "-15.00",
+              "decision": "RESEARCH_ONLY"
+            },
+            "independent": {
+              "entry_utc": "2020-12-08T08:00:00.086000+00:00",
+              "exit_utc": "2020-12-08T09:00:00.675000+00:00",
+              "side": "short",
+              "entry": "0.741370",
+              "exit": "0.742750",
+              "exit_reason": "time",
+              "net_pips": "-15.00"
+            }
+          },
+          {
+            "signal_entry_utc": "2020-12-14T08:00:00Z",
+            "quote_count": 3674,
+            "bar_net_pips": "-5.7",
+            "tick_net_pips": "-5.70",
+            "decision": "REPLAY_MATCH",
+            "primary": {
+              "entry_utc": "2020-12-14T08:00:00.845000+00:00",
+              "exit_utc": "2020-12-14T09:00:00.437000+00:00",
+              "side": "short",
+              "entry": "0.756070",
+              "exit": "0.756520",
+              "exit_reason": "time",
+              "net_pips": "-5.70",
+              "decision": "RESEARCH_ONLY"
+            },
+            "independent": {
+              "entry_utc": "2020-12-14T08:00:00.845000+00:00",
+              "exit_utc": "2020-12-14T09:00:00.437000+00:00",
+              "side": "short",
+              "entry": "0.756070",
+              "exit": "0.756520",
+              "exit_reason": "time",
+              "net_pips": "-5.70"
+            }
+          },
+          {
+            "signal_entry_utc": "2020-12-17T08:00:00Z",
+            "quote_count": 3211,
+            "bar_net_pips": "-9.4",
+            "tick_net_pips": "-9.40",
+            "decision": "REPLAY_MATCH",
+            "primary": {
+              "entry_utc": "2020-12-17T08:00:00.064000+00:00",
+              "exit_utc": "2020-12-17T09:00:00.290000+00:00",
+              "side": "short",
+              "entry": "0.761770",
+              "exit": "0.762590",
+              "exit_reason": "time",
+              "net_pips": "-9.40",
+              "decision": "RESEARCH_ONLY"
+            },
+            "independent": {
+              "entry_utc": "2020-12-17T08:00:00.064000+00:00",
+              "exit_utc": "2020-12-17T09:00:00.290000+00:00",
+              "side": "short",
+              "entry": "0.761770",
+              "exit": "0.762590",
+              "exit_reason": "time",
+              "net_pips": "-9.40"
+            }
+          },
+          {
+            "signal_entry_utc": "2020-12-22T08:00:00Z",
+            "quote_count": 3837,
+            "bar_net_pips": "-5.7",
+            "tick_net_pips": "-5.70",
+            "decision": "REPLAY_MATCH",
+            "primary": {
+              "entry_utc": "2020-12-22T08:00:00.013000+00:00",
+              "exit_utc": "2020-12-22T09:00:00.144000+00:00",
+              "side": "short",
+              "entry": "0.755130",
+              "exit": "0.755580",
+              "exit_reason": "time",
+              "net_pips": "-5.70",
+              "decision": "RESEARCH_ONLY"
+            },
+            "independent": {
+              "entry_utc": "2020-12-22T08:00:00.013000+00:00",
+              "exit_utc": "2020-12-22T09:00:00.144000+00:00",
+              "side": "short",
+              "entry": "0.755130",
+              "exit": "0.755580",
+              "exit_reason": "time",
+              "net_pips": "-5.70"
+            }
+          },
+          {
+            "signal_entry_utc": "2020-12-30T08:00:00Z",
+            "quote_count": 2928,
+            "bar_net_pips": "-7.4",
+            "tick_net_pips": "-7.40",
+            "decision": "REPLAY_MATCH",
+            "primary": {
+              "entry_utc": "2020-12-30T08:00:01.092000+00:00",
+              "exit_utc": "2020-12-30T09:00:00.221000+00:00",
+              "side": "long",
+              "entry": "0.765390",
+              "exit": "0.764770",
+              "exit_reason": "time",
+              "net_pips": "-7.40",
+              "decision": "RESEARCH_ONLY"
+            },
+            "independent": {
+              "entry_utc": "2020-12-30T08:00:01.092000+00:00",
+              "exit_utc": "2020-12-30T09:00:00.221000+00:00",
+              "side": "long",
+              "entry": "0.765390",
+              "exit": "0.764770",
+              "exit_reason": "time",
+              "net_pips": "-7.40"
+            }
+          }
+        ],
+        "limitations": [
+          "Signals generated from EV bars, not regenerated independently on HistData.",
+          "HistData upstream liquidity provenance and independence from the bar source are not established.",
+          "Tick quotes are indicative and fills use hypothetical costs and unlimited liquidity.",
+          "December windows only; not a fresh holdout, complete data, or funded-account validation."
+        ]
+      },
+      "cross_source_signal_check": {
+        "decision": "SOURCE_SEPARATED_SIGNAL_RESEARCH_ONLY_NO_GO",
+        "tick_archive_sha256": "9a0dc6f9088016c0ca43d5a2652752910dc2cfca820efa306f18b29b2e44ecb3",
+        "ev_data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+        "spec_sha256": "649fd60b4a1f446d45a9f2bf38ab40e44710760d4457ba4f9f48beb8dace9c8e",
+        "bar_report_sha256": "cf6acf810536c996c3e17d27807e3e951b96b109c28219a34f858e3eb896105c",
+        "tick_fill_probe_sha256": "fd899bfefee80cc454d5990c889c93f9224ec6a3eb5b53f70c89354461602d7d",
+        "engine_sha256": "6923a105e32b9b3867556fe24c8870f03e552e3ae1d03fc26a5dbe9067aa7bf0",
+        "ticks_read": 1246146,
+        "reconstructed_bars": 2123,
+        "counts": {
+          "SIGNAL_MATCH": 22
+        },
+        "comparisons": [
+          {
+            "entry_utc": "2020-12-01T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-02T08:00:00+00:00",
+            "ev_signal": "short",
+            "histdata_signal": "short",
+            "decision": "SIGNAL_MATCH",
+            "prior_tick_fill_probe": {
+              "decision": "REPLAY_MATCH",
+              "tick_net_pips": "3.20",
+              "applies_to_both_sources": true
+            }
+          },
+          {
+            "entry_utc": "2020-12-03T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-04T08:00:00+00:00",
+            "ev_signal": "long",
+            "histdata_signal": "long",
+            "decision": "SIGNAL_MATCH",
+            "prior_tick_fill_probe": {
+              "decision": "REPLAY_MATCH",
+              "tick_net_pips": "-15.10",
+              "applies_to_both_sources": true
+            }
+          },
+          {
+            "entry_utc": "2020-12-07T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-08T08:00:00+00:00",
+            "ev_signal": "short",
+            "histdata_signal": "short",
+            "decision": "SIGNAL_MATCH",
+            "prior_tick_fill_probe": {
+              "decision": "REPLAY_MATCH",
+              "tick_net_pips": "-15.00",
+              "applies_to_both_sources": true
+            }
+          },
+          {
+            "entry_utc": "2020-12-09T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-10T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-11T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-14T08:00:00+00:00",
+            "ev_signal": "short",
+            "histdata_signal": "short",
+            "decision": "SIGNAL_MATCH",
+            "prior_tick_fill_probe": {
+              "decision": "REPLAY_MATCH",
+              "tick_net_pips": "-5.70",
+              "applies_to_both_sources": true
+            }
+          },
+          {
+            "entry_utc": "2020-12-15T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-16T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-17T08:00:00+00:00",
+            "ev_signal": "short",
+            "histdata_signal": "short",
+            "decision": "SIGNAL_MATCH",
+            "prior_tick_fill_probe": {
+              "decision": "REPLAY_MATCH",
+              "tick_net_pips": "-9.40",
+              "applies_to_both_sources": true
+            }
+          },
+          {
+            "entry_utc": "2020-12-18T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-21T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-22T08:00:00+00:00",
+            "ev_signal": "short",
+            "histdata_signal": "short",
+            "decision": "SIGNAL_MATCH",
+            "prior_tick_fill_probe": {
+              "decision": "REPLAY_MATCH",
+              "tick_net_pips": "-5.70",
+              "applies_to_both_sources": true
+            }
+          },
+          {
+            "entry_utc": "2020-12-23T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-24T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-28T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-29T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          },
+          {
+            "entry_utc": "2020-12-30T08:00:00+00:00",
+            "ev_signal": "long",
+            "histdata_signal": "long",
+            "decision": "SIGNAL_MATCH",
+            "prior_tick_fill_probe": {
+              "decision": "REPLAY_MATCH",
+              "tick_net_pips": "-7.40",
+              "applies_to_both_sources": true
+            }
+          },
+          {
+            "entry_utc": "2020-12-31T08:00:00+00:00",
+            "ev_signal": "none",
+            "histdata_signal": "none",
+            "decision": "SIGNAL_MATCH"
+          }
+        ],
+        "limitations": [
+          "Independent signal reconstruction uses source-separated data, but underlying liquidity-provider independence is not established.",
+          "A nonempty 15-minute bar does not prove complete ticks within it.",
+          "Comparisons cover December 2020 only, not an untouched holdout or funded-account rules.",
+          "Tick-fill probes are valid for both sources only when signal direction matches."
+        ]
+      }
+    },
+    {
+      "candidate_id": "TRZ-JPY-INSIDE-FADE-DEV-001",
+      "owner": "codex",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2017 only",
+      "sample_size": 15,
+      "net_pips": "6.3",
+      "expectancy_pips": "0.42",
+      "independent_replay": "REPLAY_MATCH",
+      "random_controls_match": true,
+      "controls_at_least_as_good": 13,
+      "reason": "Small development sample, stress sensitivity and missing independent data, broker calibration, news and untouched validation.",
+      "evidence": "evidence/research-candidates/TRZ-JPY-INSIDE-FADE-DEV-001/report.json",
+      "cost_stress": {
+        "candidate_id": "TRZ-JPY-INSIDE-FADE-DEV-001",
+        "decision": "NO_GO",
+        "ledger_sha256": "c20eab002f6adf29a6ccac1a4eb9b77d4cdedbb768e290cc92b6dbf5bbe3e519",
+        "engine_sha256": "806e522e42b78655f9f262cbe25862f85845d0c4e3bdd879111d742f12555a51",
+        "trades": 15,
+        "scenarios": [
+          {
+            "name": "baseline",
+            "additional_pips_per_trade": "0",
+            "net_pips": "6.3"
+          },
+          {
+            "name": "extra_1_pip_spread",
+            "additional_pips_per_trade": "1",
+            "net_pips": "-8.7"
+          },
+          {
+            "name": "double_slippage",
+            "additional_pips_per_trade": "1.6",
+            "net_pips": "-17.7"
+          },
+          {
+            "name": "combined",
+            "additional_pips_per_trade": "2.6",
+            "net_pips": "-32.7"
+          }
+        ],
+        "limitations": [
+          "Hypothetical costs, not broker calibration.",
+          "Pips are JPY-quoted; no conversion into USD account profit is claimed."
+        ]
+      },
+      "economics_diagnostic": {
+        "decision": "DEVELOPMENT_DIAGNOSTIC_NOT_VALIDATION",
+        "data_sha256": "f72ce017506dec72e06dd4a063247afd5652590e93d253973179a7fe16d20cab",
+        "ledger_sha256": "c20eab002f6adf29a6ccac1a4eb9b77d4cdedbb768e290cc92b6dbf5bbe3e519",
+        "engine_sha256": "4fefa95dde9a2aa28ff465807ab7e05ec1b7dc7cd438db3c786238dbdd5e89a2",
+        "period": "2017 only",
+        "trades": 15,
+        "eligible_sessions": 259,
+        "trades_per_eligible_session": "0.05791505791505791505791505792",
+        "net_pips": "6.3",
+        "net_pips_per_trade": "0.42",
+        "additional_pips_per_trade_to_break_even": "0.42",
+        "midprice_move_pips_before_costs": "52.50",
+        "modeled_spread_pips": "4.20",
+        "assumed_slippage_pips": "24.0",
+        "assumed_commission_pips": "18.0",
+        "max_drawdown_pips": "26.5",
+        "trades_by_month": {
+          "2017-01": 1,
+          "2017-02": 2,
+          "2017-03": 1,
+          "2017-05": 3,
+          "2017-06": 2,
+          "2017-07": 2,
+          "2017-08": 2,
+          "2017-09": 1,
+          "2017-10": 1
+        },
+        "limitations": [
+          "Results use indicative M15 bid/ask bar opens, not tick fills.",
+          "Commission, slippage, and time exit are assumptions; no protective stop or broker account validation.",
+          "Only 15 development trades; the same period informed selection and is not an untouched holdout.",
+          "Pips in USDJPY do not directly translate into account USD without position size and currency conversion."
+        ]
+      }
+    },
+    {
+      "candidate_id": "TRZ-TRUEFX-OVERLAP-FADE-2025-001",
+      "owner": "codex",
+      "state": "CROSS_SOURCE_DEVELOPMENT_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2025-12 only",
+      "sample_size": 9,
+      "net_pips": "-22.0",
+      "independent_replay": "Individual matched tick windows only",
+      "reason": "One-month exploratory overlap, one signal mismatch, costs and account assumptions unverified; no fresh validation.",
+      "evidence": "evidence/research-candidates/TRZ-TRUEFX-OVERLAP-FADE-2025-001/report.json",
+      "cost_stress": {
+        "baseline": "-22.0",
+        "extra_1_pip_spread": "-31.0",
+        "double_slippage": "-36.4",
+        "combined": "-45.4"
+      },
+      "signal_mismatches": 1,
+      "insufficient_sessions": 1,
+      "account_windows_blocked": 0,
+      "exception_diagnostic": "evidence/research-candidates/TRZ-TRUEFX-OVERLAP-FADE-2025-001/exception-diagnostic.json"
+    },
+    {
+      "candidate_id": "TRZ-JPY-SESSION-FADE-MULTI-DEV-001",
+      "owner": "codex",
+      "state": "MULTI_YEAR_DEVELOPMENT_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2017-2019 development only",
+      "sample_size": 245,
+      "eligible_sessions": 776,
+      "net_pips": "-559.5",
+      "expectancy_pips": "-2.283673469387755102040816327",
+      "independent_replay": "REPLAY_MATCH",
+      "random_controls_match": true,
+      "reason": "Negative multi-year development expectancy; broker costs, data completeness, news and untouched validation remain unresolved.",
+      "evidence": "evidence/research-candidates/TRZ-JPY-SESSION-FADE-MULTI-DEV-001/report.json",
+      "cost_stress": [
+        {
+          "name": "baseline",
+          "additional_pips_per_trade": "0",
+          "net_pips": "-559.5"
+        },
+        {
+          "name": "extra_1_pip_spread",
+          "additional_pips_per_trade": "1",
+          "net_pips": "-804.5"
+        },
+        {
+          "name": "double_slippage",
+          "additional_pips_per_trade": "1.6",
+          "net_pips": "-951.5"
+        },
+        {
+          "name": "combined",
+          "additional_pips_per_trade": "2.6",
+          "net_pips": "-1196.5"
+        }
+      ],
+      "account_stress": "evidence/research-candidates/TRZ-JPY-SESSION-FADE-MULTI-DEV-001/stress.json"
+    },
+    {
+      "candidate_id": "TRZ-JPY-INSIDE-FADE-2016-DEV-001",
+      "owner": "codex",
+      "state": "EXPLORATORY_TRANSFER_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2016 only",
+      "sample_size": 16,
+      "net_pips": "-43.3",
+      "expectancy_pips": "-2.70625",
+      "independent_replay": "REPLAY_MATCH",
+      "random_controls_match": true,
+      "controls_at_least_as_good": 47,
+      "reason": "Negative exploratory transfer after selection; independent source, broker costs and untouched validation remain missing.",
+      "evidence": "evidence/research-candidates/TRZ-JPY-INSIDE-FADE-2016-DEV-001/report.json",
+      "cost_stress": {
+        "candidate_id": "TRZ-JPY-INSIDE-FADE-2016-DEV-001",
+        "decision": "NO_GO",
+        "ledger_sha256": "3c80977318f4e1f9e5a7602d9865157ed8d18da3b57bcef5de59e78630e6a949",
+        "engine_sha256": "e9554c788623a151312feb7574bb4dca2b415721d11e0e89f93f737b9bfad9c5",
+        "trades": 16,
+        "scenarios": [
+          {
+            "name": "baseline",
+            "additional_pips_per_trade": "0",
+            "net_pips": "-43.3"
+          },
+          {
+            "name": "extra_1_pip_spread",
+            "additional_pips_per_trade": "1",
+            "net_pips": "-59.3"
+          },
+          {
+            "name": "double_slippage",
+            "additional_pips_per_trade": "1.6",
+            "net_pips": "-68.9"
+          },
+          {
+            "name": "combined",
+            "additional_pips_per_trade": "2.6",
+            "net_pips": "-84.9"
+          }
+        ],
+        "limitations": [
+          "Costs are hypothetical, not verified broker costs.",
+          "USDJPY pips are not USD account P&L without position size and currency conversion."
+        ]
+      }
+    },
+    {
+      "candidate_id": "TRZ-EUR-MA-CROSS-DEV-001",
+      "owner": "codex",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2019 only",
+      "sample_size": 13,
+      "net_pips": "-35.9",
+      "expectancy_pips": "-2.761538461538461538461538462",
+      "independent_replay": "REPLAY_MATCH",
+      "random_controls_match": true,
+      "controls_at_least_as_good": 47,
+      "reason": "Negative development expectancy and small sample; independent data, broker calibration and untouched validation remain missing.",
+      "evidence": "evidence/research-candidates/TRZ-EUR-MA-CROSS-DEV-001/report.json",
+      "cost_stress": {
+        "candidate_id": "TRZ-EUR-MA-CROSS-DEV-001",
+        "decision": "RESEARCH_ONLY_NO_GO",
+        "ledger_sha256": "53852b82e044b287834538df2b7f04513acfc24413aeffff78c83da6caac934b",
+        "engine_sha256": "48ffa0f8e3957242c4ff194085b22ceafe5699732c3707242c08578ed8c24c33",
+        "trades": 13,
+        "scenarios": [
+          {
+            "name": "baseline",
+            "additional_pips_per_trade": "0",
+            "net_pips": "-35.9"
+          },
+          {
+            "name": "extra_1_pip_roundtrip_spread",
+            "additional_pips_per_trade": "1",
+            "net_pips": "-48.9"
+          },
+          {
+            "name": "double_slippage",
+            "additional_pips_per_trade": "1.6",
+            "net_pips": "-56.7"
+          },
+          {
+            "name": "combined",
+            "additional_pips_per_trade": "2.6",
+            "net_pips": "-69.7"
+          }
+        ],
+        "limitations": [
+          "Hypothetical additive costs; actual account spread, slippage and commission remain unverified.",
+          "Fixed ledger; no intrabar or funded-account execution model."
+        ]
+      },
+      "shared_bar_stress": {
+        "decision": "BAR_OPEN_TWO_COPY_STRESS_RESEARCH_ONLY",
+        "source_sha256": "b71f50b1640274c6a2f34214742275b94968eee251e6281e78144f56fb71ba5c",
+        "ledger_sha256": "53852b82e044b287834538df2b7f04513acfc24413aeffff78c83da6caac934b",
+        "engine_sha256": {
+          "eur_ma_shared_bar_probe.py": "bfe8d9a701b5bc73192517897978f854e8854bc4dd9eceee9ca485e92ee15ab7",
+          "netting_portfolio_replay.py": "5defb3d76523f9ba3185f5ef7f1255598d454386412cfeb67f7c242befcd297b",
+          "netting_account.py": "b5518a639b63d5fa9adba510227885907774296992de48785631411b5cc26598",
+          "netting_book.py": "ffa4e93e6eb3b6344c3a4562d1b9ddec490baf516c5ba986cc956b40e22d20a0",
+          "financing_stress.py": "c39189237442c5c6c5ab41fc9b0b4fb44ccc4099913cd0db05f3a410019adacd"
+        },
+        "candidate_id": "TRZ-EUR-MA-CROSS-DEV-001",
+        "account_assumptions": {
+          "starting_balance_usd": 5000,
+          "max_quote_age_seconds": 901,
+          "daily_loss_limit_usd": 100,
+          "total_loss_limit_usd": 250,
+          "leverage": 30,
+          "max_open_positions": 2,
+          "reset_baseline": "balance"
+        },
+        "copies": 2,
+        "units_per_copy": 1000,
+        "account_replay": {
+          "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+          "risk_checks": 21017,
+          "rollovers": [],
+          "breaches": [],
+          "final_cash_usd": "4992.82000",
+          "limitations": [
+            "Reset boundaries must be complete and separately verified against the selected account and historical server timezone; default UTC midnight is synthetic.",
+            "Rollover calendar, rates, commissions, execution and leverage are assumptions; FundedNext terms are not verified for this account.",
+            "Only direct or inverse USD conversion and average-cost netting are modelled.",
+            "Missing ticks, financing, conversion or open terminal positions fail closed."
+          ]
+        },
+        "limitations": [
+          "M15 bar opens, not ticks; intrabar breaches cannot be detected.",
+          "Two identical copies of one candidate, not two independent strategies or a complete shared-account test.",
+          "Account limits, reset, leverage, financing and sizing are synthetic and not verified FundedNext terms.",
+          "No positions held across assumed rollover; no financing calibration or broker execution parity."
+        ]
+      }
+    },
+    {
+      "candidate_id": "TRZ-GBP-PULLBACK-DEV-001",
+      "owner": "codex",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2018 only",
+      "sample_size": 24,
+      "net_pips": "-60.3",
+      "expectancy_pips": "-2.5125",
+      "independent_replay": "REPLAY_MATCH",
+      "random_controls_match": true,
+      "controls_at_least_as_good": 35,
+      "reason": "Negative development expectancy and small sample; independent data, broker calibration, news and untouched validation remain missing.",
+      "evidence": "evidence/research-candidates/TRZ-GBP-PULLBACK-DEV-001/report.json",
+      "cost_stress": {
+        "candidate_id": "TRZ-GBP-PULLBACK-DEV-001",
+        "decision": "NO_GO",
+        "ledger_sha256": "93ddfe5d38b97e53ddc693ee5c4512af823865cc8973ce780a4fb22f7caab02f",
+        "engine_sha256": "8c2e460c35957ba5530de5fb3a340194939182224add5b663b1acf7103903f2e",
+        "trades": 24,
+        "scenarios": [
+          {
+            "name": "baseline",
+            "additional_pips_per_trade": "0",
+            "net_pips": "-60.3"
+          },
+          {
+            "name": "extra_1_pip_spread",
+            "additional_pips_per_trade": "1",
+            "net_pips": "-84.3"
+          },
+          {
+            "name": "double_slippage",
+            "additional_pips_per_trade": "1.6",
+            "net_pips": "-98.7"
+          },
+          {
+            "name": "combined",
+            "additional_pips_per_trade": "2.6",
+            "net_pips": "-122.7"
+          }
+        ],
+        "limitations": [
+          "Hypothetical additive costs, no broker calibration or intrabar execution."
+        ]
+      }
+    },
+    {
+      "candidate_id": "TRZ-RSI-REV-DEV-001",
+      "owner": "codex",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2020 only",
+      "sample_size": 61,
+      "net_pips": "-182.4",
+      "expectancy_pips": "-2.990163934426229508196721311",
+      "controls_at_least_as_good": 12,
+      "control_count": 100,
+      "independent_replay": "REPLAY_MATCH",
+      "reason": "Negative development expectancy; no untouched holdout, broker calibration, complete data or funded-account validation.",
+      "evidence": "evidence/research-candidates/TRZ-RSI-REV-DEV-001/report.json",
+      "random_controls_audit": {
+        "decision": "CONTROLS_MATCH",
+        "controls": 100,
+        "mismatches": 0,
+        "report_sha256": "c987f19a1dc920706134574738c95aab62a1de745c2247a9194e840c9b656ab1",
+        "source_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+        "audit_engine_sha256": "dba0b24e4d2961e422dfd50586fdb5d9371cec00b47861e041f190bcd206aec5",
+        "limitations": [
+          "Reconstruction uses the same deterministic pseudorandom generator and original data.",
+          "Matched controls do not control for regime or multiple testing and are not proof of an edge."
+        ]
+      },
+      "cost_stress": {
+        "decision": "RESEARCH_ONLY_NO_GO",
+        "candidate_id": "TRZ-RSI-REV-DEV-001",
+        "ledger_sha256": "ed03c26e35293a6c86b9ac7f71ff6d17579bf627742f930f80e2f7b5a93684e2",
+        "engine_sha256": "e2e3185bec375aadc17489029afe4063a71e1295c0e76e6b836dc977af09a563",
+        "trades": 61,
+        "scenarios": [
+          {
+            "name": "baseline",
+            "additional_spread_pips_per_trade": "0",
+            "additional_slippage_pips_per_trade": "0",
+            "net_pips": "-182.4"
+          },
+          {
+            "name": "extra_1_pip_roundtrip_spread",
+            "additional_spread_pips_per_trade": "1",
+            "additional_slippage_pips_per_trade": "0",
+            "net_pips": "-243.4"
+          },
+          {
+            "name": "double_slippage",
+            "additional_spread_pips_per_trade": "0",
+            "additional_slippage_pips_per_trade": "1.6",
+            "net_pips": "-280.0"
+          },
+          {
+            "name": "combined",
+            "additional_spread_pips_per_trade": "1",
+            "additional_slippage_pips_per_trade": "1.6",
+            "net_pips": "-341.0"
+          }
+        ],
+        "limitations": [
+          "Hypothetical additive costs; broker spreads, slippage and commission remain unverified.",
+          "Fixed fills and signals; no change in execution path or liquidity model."
+        ]
+      }
+    },
+    {
+      "candidate_id": "STRUCT-FX-0009-TRANSFER-2015-2019",
+      "owner": "codex",
+      "state": "EXPLORATORY_TRANSFER_ONLY",
+      "decision": "NO_GO",
+      "tested_dates": "2015-2019 reused exploratory",
+      "sample_size": 137,
+      "net_pips": -478.9,
+      "expectancy_pips": -3.4956,
+      "max_drawdown_pips": 488.3,
+      "trades_per_month": 2.283,
+      "independent_replay": "REPLAY_MATCH",
+      "cost_stress": {
+        "baseline": -478.9,
+        "extra_spread_1_pip": -615.9,
+        "double_slippage": -698.1,
+        "combined": -835.1
+      },
+      "reason": "Negative exploratory results in each tested year; broker costs, data completeness, source independence, account rules and a verifiably untouched holdout remain unresolved.",
+      "evidence": "evidence/research-candidates/STRUCT-FX-0009-TRANSFER-2015-2019/report.json",
+      "cross_source_tick_evidence": "evidence/research-feedback/priority-reviews/STRUCT-FX-0009-histdata.json"
+    }
+  ]
+}

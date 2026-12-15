@@ -1,0 +1,19 @@
+{
+  "candidate_id": "TRZ-JPY-SESSION-FADE-MULTI-DEV-001",
+  "family": "session_range_fade_v1",
+  "symbol": "USDJPY",
+  "development_years": [2017, 2018, 2019],
+  "session_start_utc": 0,
+  "session_end_utc": 6,
+  "entry_hour_utc": 8,
+  "holding_bars": 4,
+  "pip_size": 0.01,
+  "slippage_pips_each_fill": 0.8,
+  "commission_pips_round_trip": 1.2,
+  "random_controls": 100,
+  "random_seed_base": 31400,
+  "rationale": "Explore whether a completed close beyond the earlier UTC session range tends to revert over the following hour. The market edge is unproven.",
+  "rules": "For each weekday, form the bid high and low from the 24 completed M15 bars from 00:00 through 05:45 UTC. At 08:00 inspect the completed 07:45 bid close: short if strictly above the session high, long if strictly below the session low; otherwise no entry. Enter at the next bid/ask open and exit at the open four M15 bars later. Require every bar from 00:00 through 09:00 inclusive to be contiguous. No stop, overnight position or live order.",
+  "risk_rules": "Development research only; 1000-unit copies and account limits in stress tests are hypothetical. Costs are assumptions, not verified broker costs.",
+  "failure_conditions": "Nonpositive expectancy, insufficient sample or opportunity, missing data, replay mismatch, poor cost resilience, or failure of later independent data and funded-account validation."
+}

@@ -1,0 +1,20 @@
+{
+  "task_id": "HYP-REVIEW-FX-0002",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Your previous correction HYP-REVIEW-FX-0001 was rejected: it changed the stop, target and daily limit, omitted long/short symmetry and maximum holding period, and added discretionary exits. Return ONLY JSON with fields corrected_entry, corrected_exit, corrected_sizing, corrected_daily_loss, explicit_gap_behavior, unresolved_risks. Precisely specify both directions, population standard deviation on 20 completed bid closes; 2.5-sigma reversal signal; four-sigma width below 40 pips; strictly decreasing range of last three completed bars; next-open entry between 03:00 inclusive and 06:00 exclusive UTC. One 1000-unit research position; 15-bar cooldown. Exit on subsequent opens at 50-pip stop or 35-pip target, mean-cross using preceding completed close, or six bars maximum; price gaps may exceed stops. Halt new entries below minus 150 realized net pips in a session resetting at 01:00 UTC. No manual exit, no broker orders, no profitability claim. State costs and missing data as assumptions. This is a proposal for independent audit only.",
+  "response_contract": "json",
+  "required_fields": [
+    "corrected_entry",
+    "corrected_exit",
+    "corrected_sizing",
+    "corrected_daily_loss",
+    "explicit_gap_behavior",
+    "unresolved_risks"
+  ],
+  "max_output_tokens": 1200,
+  "status": "submitted_for_review",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

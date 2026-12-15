@@ -1,0 +1,489 @@
+{
+  "mode": "completed",
+  "calls_today": 88,
+  "model_call_limit": null,
+  "completed_tasks": 134,
+  "pending_tasks": [
+    "DISC-0001-independent-strategy-families.json",
+    "DISC-0002-complete-independent-matrix.json",
+    "DISC-FX-0001-session-structure.json",
+    "DISC-FX-0002-freeze-als01-spec.json",
+    "QS10-0001-source-integrity.json",
+    "TRZ-SMOKE-001.json"
+  ],
+  "recent_completed": [
+    "STRUCT-FX-0080.json",
+    "STRUCT-FX-0079.json",
+    "STRUCT-FX-0078.json",
+    "STRUCT-FX-0077.json",
+    "HYP-FX-0007.json",
+    "STRUCT-FX-0076.json"
+  ],
+  "last_task": {
+    "timestamp": "2026-11-26T17:47:03.482140+00:00",
+    "task_id": "STRUCT-FX-0080",
+    "exit_code": 0,
+    "stdout": "{\n  \"timestamp\": \"2026-11-26T17:47:02.441963+00:00\",\n  \"task_id\": \"STRUCT-FX-0080\",\n  \"project\": \"Trading Strategy Discovery\",\n  \"worker\": \"claude_code\",\n  \"source_task\": \"queue\\\\pending\\\\STRUCT-FX-0080.json\",\n  \"live_trading\": false,\n  \"broker_access\": false,\n  \"decision\": \"MODEL_RESPONSE_CAPTURED\",\n  \"mode\": \"api\",\n  \"response\": {\n    \"model\": \"claude-haiku-4-5-20251001\",\n    \"id\": \"msg_011ChRxYkYZ5MmKXtskegq2k\",\n    \"type\": \"message\",\n    \"role\": \"assistant\",\n    \"content\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"```json\\n{\\\"adapter\\\": \\\"wick_rejection_v1\\\", \\\"direction\\\": \\\"continuation\\\", \\\"entry_hour_utc\\\": 21, \\\"max_hold_bars\\\": 16}\\n```\"\n      }\n    ],\n    \"container\": null,\n    \"stop_reason\": \"end_turn\",\n    \"stop_sequence\": null,\n    \"stop_details\": null,\n    \"usage\": {\n      \"input_tokens\": 4280,\n      \"cache_creation_input_tokens\": 0,\n      \"cache_read_input_tokens\": 0,\n      \"cache_creation\": {\n        \"ephemeral_5m_input_tokens\": 0,\n        \"ephemeral_1h_input_tokens\": 0\n      },\n      \"output_tokens\": 47,\n      \"service_tier\": \"standard\",\n      \"inference_geo\": \"not_available\",\n      \"speed\": \"standard\"\n    },\n    \"diagnostics\": null\n  },\n  \"artifact_validation\": {\n    \"valid\": true,\n    \"missing_fields\": [],\n    \"missing_literals\": [],\n    \"prohibited_literals\": []\n  }\n}\n",
+    "stderr": ""
+  },
+  "research_baseline": {
+    "timestamp": "2026-11-25T23:49:31.266098+00:00",
+    "candidate_id": "TRZ-RESEARCH-BASELINE-001",
+    "decision": "RESEARCH_ONLY_NOT_VALIDATED",
+    "spec_sha256": "59b6dae5adb612ad311e5dc21dc24a34a51191b516af8e2750621478d403aa63",
+    "data_sha256": {
+      "is": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+      "oos": "272e0800bba1916565b402838e544a9e600c1c7eb590f124ae6678fc325adf45"
+    },
+    "results": {
+      "is": {
+        "trades": 259,
+        "net_pips": -1069.7,
+        "expectancy_pips": -4.1301,
+        "max_drawdown_pips": 1069.7,
+        "ledger_sha256": "1e2fac02f70fdb82fcabfbc06182c3eb4ea615d826848834cc2df0ffa57ca3f1",
+        "same_engine_replay": "MATCH"
+      },
+      "oos": {
+        "trades": 257,
+        "net_pips": -967.6,
+        "expectancy_pips": -3.765,
+        "max_drawdown_pips": 967.6,
+        "ledger_sha256": "5dcb4dc389e06d35789ca970bfce689eef596bbe0a4706d9f08579fcaf873621",
+        "same_engine_replay": "MATCH"
+      }
+    },
+    "limitations": [
+      "Illustrative baseline frozen after historical data existed; not independently preregistered.",
+      "News exposure, data completeness, broker costs, position sizing and account rules unverified.",
+      "Same-engine replay is not independent reproduction.",
+      "Pips are not account P&L or evidence of future returns."
+    ],
+    "live_trading": false
+  },
+  "strategies": [
+    {
+      "id": "QS09",
+      "owner": "QS10 Data Gate",
+      "version": "frozen",
+      "markets": [
+        "EURUSD",
+        "GBPUSD",
+        "AUDUSD",
+        "USDJPY"
+      ],
+      "timeframe": "M15 data / H4 signal logic",
+      "tested_dates": "2024-02-01 to 2024-03-31 (incomplete source window)",
+      "sample_size": "1 modelled closed trade; 4 signal decisions",
+      "after_cost_net_pnl": "Not approved; $3.279 modelled proxy before swaps is not profitability evidence.",
+      "expectancy": "Unverified",
+      "drawdown": "Unverified",
+      "evidence_quality": "Source/ledger reconciliation passes; complete-period, news, broker-cost, and OOS gates fail or remain unverified.",
+      "decision": "NO-GO \u2014 research only",
+      "next_step": "Preserve QS09. Create separately versioned candidates only after source and gate repairs."
+    }
+  ],
+  "portfolio_tracks": [
+    {
+      "task_id": "DISC-AUTO-FX-0001",
+      "candidate_id": "DISC-AUTO-FX-0001-NYC-M15-PB-001",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0001-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0002",
+      "candidate_id": "DISC-AUTO-FX-0002-LIQ-SWEEP-REV-001",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0002-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0003",
+      "candidate_id": "DISC-AUTO-FX-0003-MR-TSX-001",
+      "state": "REVIEWED",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0003-result-v1.json",
+      "review_present": true,
+      "audit_present": true
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0004",
+      "candidate_id": "DISC-AUTO-FX-0004-DRC-M15-V1",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0004-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0010",
+      "candidate_id": "DISC-AUTO-FX-0010-PDH-REV-M15-20250110",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0010-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0011",
+      "candidate_id": "DISC-AUTO-FX-0011-ABRK-V1",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0011-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0012",
+      "candidate_id": "DISC-AUTO-FX-0012-LNO-V1",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0012-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0013",
+      "candidate_id": "DISC-AUTO-FX-0013-WOR-20250115",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0013-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0014",
+      "candidate_id": "DISC-AUTO-FX-0014-CP-RS-M15-V1",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0014-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-AUTO-FX-0015",
+      "candidate_id": "DISC-AUTO-FX-0015-GAP-CONT-M15-V1",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-AUTO-FX-0015-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "task_id": "DISC-FX-0101",
+      "candidate_id": "LOR-CONT-M15-001",
+      "state": "NO_GO_LOGIC",
+      "artifact": "evidence\\discovery\\DISC-FX-0101-result-v2.json",
+      "review_present": true,
+      "audit_present": true
+    },
+    {
+      "task_id": "DISC-FX-0102",
+      "candidate_id": "NYPB-M15-001",
+      "state": "NO_GO_REVIEW",
+      "artifact": "evidence\\discovery\\DISC-FX-0102-result-v1.json",
+      "review_present": true,
+      "audit_present": false
+    },
+    {
+      "candidate_id": "HYP-FX-0001",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "evidence": "Hypothesis intake and independent review",
+      "next": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0002",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "evidence": "Hypothesis intake and independent review",
+      "next": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0003",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "evidence": "Hypothesis intake and independent review",
+      "next": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0004",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "evidence": "Hypothesis intake and independent review",
+      "next": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0005",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "evidence": "Hypothesis intake and independent review",
+      "next": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0006",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "evidence": "Hypothesis intake and independent review",
+      "next": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-FX-0007",
+      "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+      "evidence": "Hypothesis intake and independent review",
+      "next": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists."
+    },
+    {
+      "candidate_id": "HYP-REVIEW-FX-0001",
+      "state": "REJECTED_INCONSISTENT_CORRECTION",
+      "evidence": "evidence/controller/HYP-REVIEW-FX-0001-dispatch.json",
+      "next": "The correction changes the requested 50-pip sampled stop into a 2-standard-deviation stop and changes the requested profit target and daily loss limit.; It specifies a positive 2.5-deviation entry without a complete symmetric long and short rule.; It introduces a manual exit, omits a maximum holding period and does not specify the standard deviation calculation or price side.; Calling a bar-open check a hard stop does not establish intrabar execution or a maximum loss."
+    },
+    {
+      "candidate_id": "HYP-REVIEW-FX-0002",
+      "state": "REJECTED_INCONSISTENT_CORRECTION",
+      "evidence": "evidence/controller/HYP-REVIEW-FX-0002-dispatch.json",
+      "next": "The requested width below 40 pips became a minimum of 40 pips, changing the signal.; It allows one position per direction instead of one shared position and changes the cooldown to same-direction entries.; The mean-cross rule and trigger-to-fill timing are ambiguous, and no explicit completed-bar calculation is given for the mean.; The loss halt uses strictly below minus 150 rather than at or below minus 150, and costs remain unspecified."
+    },
+    {
+      "candidate_id": "HYP-FX-0001-FORMAL-V1",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "evidence": "evidence/research-candidates/HYP-FX-0001-FORMAL-V1/report.json",
+      "next": "No trades or profitable opportunity frequency in the 2020 development window; broker calibration, data completeness and untouched validation are missing."
+    },
+    {
+      "candidate_id": "TRZ-CLOSE-CHANNEL-DEV-001",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "evidence": "evidence/research-candidates/TRZ-CLOSE-CHANNEL-DEV-001/report.json",
+      "next": "Negative development expectancy; source gaps, broker costs and untouched validation remain unresolved."
+    },
+    {
+      "candidate_id": "TRZ-FAILED-BREAK-DEV-001",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "evidence": "evidence/research-candidates/TRZ-FAILED-BREAK-DEV-001/report.json",
+      "next": "Negative development expectancy; missing broker calibration, full source coverage and untouched validation."
+    },
+    {
+      "candidate_id": "TRZ-JPY-INSIDE-FADE-DEV-001",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "evidence": "evidence/research-candidates/TRZ-JPY-INSIDE-FADE-DEV-001/report.json",
+      "next": "Small development sample, stress sensitivity and missing independent data, broker calibration, news and untouched validation."
+    },
+    {
+      "candidate_id": "TRZ-TRUEFX-OVERLAP-FADE-2025-001",
+      "state": "CROSS_SOURCE_DEVELOPMENT_ONLY",
+      "evidence": "evidence/research-candidates/TRZ-TRUEFX-OVERLAP-FADE-2025-001/report.json",
+      "next": "One-month exploratory overlap, one signal mismatch, costs and account assumptions unverified; no fresh validation."
+    },
+    {
+      "candidate_id": "TRZ-JPY-SESSION-FADE-MULTI-DEV-001",
+      "state": "MULTI_YEAR_DEVELOPMENT_ONLY",
+      "evidence": "evidence/research-candidates/TRZ-JPY-SESSION-FADE-MULTI-DEV-001/report.json",
+      "next": "Negative multi-year development expectancy; broker costs, data completeness, news and untouched validation remain unresolved."
+    },
+    {
+      "candidate_id": "TRZ-JPY-INSIDE-FADE-2016-DEV-001",
+      "state": "EXPLORATORY_TRANSFER_ONLY",
+      "evidence": "evidence/research-candidates/TRZ-JPY-INSIDE-FADE-2016-DEV-001/report.json",
+      "next": "Negative exploratory transfer after selection; independent source, broker costs and untouched validation remain missing."
+    },
+    {
+      "candidate_id": "TRZ-EUR-MA-CROSS-DEV-001",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "evidence": "evidence/research-candidates/TRZ-EUR-MA-CROSS-DEV-001/report.json",
+      "next": "Negative development expectancy and small sample; independent data, broker calibration and untouched validation remain missing."
+    },
+    {
+      "candidate_id": "TRZ-GBP-PULLBACK-DEV-001",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "evidence": "evidence/research-candidates/TRZ-GBP-PULLBACK-DEV-001/report.json",
+      "next": "Negative development expectancy and small sample; independent data, broker calibration, news and untouched validation remain missing."
+    },
+    {
+      "candidate_id": "TRZ-RSI-REV-DEV-001",
+      "state": "DEVELOPMENT_RESEARCH_ONLY",
+      "evidence": "evidence/research-candidates/TRZ-RSI-REV-DEV-001/report.json",
+      "next": "Negative development expectancy; no untouched holdout, broker calibration, complete data or funded-account validation."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0009-TRANSFER-2015-2019",
+      "state": "EXPLORATORY_TRANSFER_ONLY",
+      "evidence": "evidence/research-candidates/STRUCT-FX-0009-TRANSFER-2015-2019/report.json",
+      "next": "Negative exploratory results in each tested year; broker costs, data completeness, source independence, account rules and a verifiably untouched holdout remain unresolved."
+    },
+    {
+      "candidate_id": "STRUCT-FX-0009",
+      "state": "NO_GO_REVIEW",
+      "evidence": "evidence\\research-feedback\\priority-reviews\\STRUCT-FX-0009-histdata.json",
+      "next": "Development replay reviewed; historical engine provenance, independent data, costs and untouched validation remain unresolved."
+    }
+  ],
+  "data_status": {
+    "state": "SOURCE_ROTATION_ACTIVE",
+    "price_ready": [],
+    "calendar_ready": [],
+    "coverage": {
+      "evtradelabs_m15_bid_ask": {
+        "ready": false,
+        "reason": "not a local canonical package",
+        "pairs": {}
+      },
+      "dukascopy_pilot_canonical_bid_ask": {
+        "ready": false,
+        "reason": "folder missing",
+        "pairs": {}
+      },
+      "dukascopy_public_archive": {
+        "ready": false,
+        "reason": "not a local canonical package",
+        "pairs": {}
+      },
+      "histdata_generic_ascii_tick": {
+        "ready": false,
+        "reason": "coverage below required multi-year span",
+        "pairs": {
+          "AUDUSD": {
+            "first_utc": "2020-12-01T05:00:00+00:00",
+            "last_utc": "2021-04-30T21:45:00+00:00",
+            "years": 0.411
+          },
+          "USDJPY": {
+            "first_utc": "2024-01-01T22:00:00+00:00",
+            "last_utc": "2024-10-01T04:45:00+00:00",
+            "years": 0.747
+          }
+        }
+      },
+      "truefx_downloaded_tick_archive": {
+        "ready": false,
+        "reason": "coverage below required multi-year span",
+        "pairs": {
+          "AUDUSD": {
+            "first_utc": "2025-12-01T00:00:00+00:00",
+            "last_utc": "2025-12-31T22:15:00+00:00",
+            "years": 0.082
+          },
+          "EURUSD": {
+            "first_utc": "2026-01-01T18:00:00+00:00",
+            "last_utc": "2026-01-30T21:45:00+00:00",
+            "years": 0.079
+          }
+        }
+      },
+      "mt5_existing_history_export": {
+        "ready": false,
+        "reason": "coverage below required multi-year span",
+        "pairs": {}
+      }
+    },
+    "truefx_imports": [
+      {
+        "timestamp": "2026-11-25T20:59:35.997598+00:00",
+        "decision": "CANONICALIZED_FOR_PROVENANCE_REVIEW",
+        "source": "TrueFX user-downloaded archive",
+        "source_sha256": "ffa2fea8bca6d2e77c365ef0a737373d3db5c00697bede2e29ea4a6370b4d50e",
+        "symbol": "EURUSD",
+        "ticks": 755175,
+        "bars": 2032,
+        "timezone": "GMT/UTC declared by source",
+        "output": "data\\truefx\\canonical\\EURUSD_EURUSD-2026-01_M15.csv",
+        "limitations": [
+          "The ingestion worker did not log in or download; it only read the local archive",
+          "Indicative source; broker-parity and full-coverage audits remain required"
+        ],
+        "live_trading": false,
+        "demo_orders": false,
+        "broker_access": false
+      },
+      {
+        "timestamp": "2026-11-26T00:38:39.172355+00:00",
+        "decision": "CANONICALIZED_FOR_PROVENANCE_REVIEW",
+        "source": "TrueFX user-downloaded archive",
+        "source_sha256": "2c57aec891475f5d8e6e5ee12ecd4dfbf0de1e1ceeecf62bc68cdf9089212a8d",
+        "symbol": "AUDUSD",
+        "ticks": 672293,
+        "bars": 2147,
+        "timezone": "GMT/UTC declared by source",
+        "output": "data\\truefx\\canonical\\AUDUSD_AUDUSD-2025-12_M15.csv",
+        "limitations": [
+          "The ingestion worker did not log in or download; it only read the local archive",
+          "Indicative source; broker-parity and full-coverage audits remain required"
+        ],
+        "live_trading": false,
+        "demo_orders": false,
+        "broker_access": false
+      }
+    ],
+    "evtradelabs_queue": {
+      "done": [
+        "AUDUSD/M15/2015.json.gz",
+        "AUDUSD/M15/2016.json.gz",
+        "AUDUSD/M15/2017.json.gz",
+        "AUDUSD/M15/2018.json.gz",
+        "AUDUSD/M15/2019.json.gz",
+        "AUDUSD/M15/2020.json.gz",
+        "AUDUSD/M15/2021.json.gz",
+        "AUDUSD/M15/2022.json.gz",
+        "AUDUSD/M15/2023.json.gz",
+        "AUDUSD/M15/2024.json.gz",
+        "AUDUSD/M15/2025.json.gz",
+        "EURUSD/M15/2003.json.gz",
+        "EURUSD/M15/2004.json.gz",
+        "EURUSD/M15/2005.json.gz",
+        "EURUSD/M15/2006.json.gz",
+        "EURUSD/M15/2007.json.gz",
+        "EURUSD/M15/2008.json.gz",
+        "EURUSD/M15/2009.json.gz",
+        "EURUSD/M15/2010.json.gz",
+        "EURUSD/M15/2011.json.gz",
+        "EURUSD/M15/2012.json.gz",
+        "EURUSD/M15/2013.json.gz",
+        "EURUSD/M15/2014.json.gz",
+        "EURUSD/M15/2015.json.gz",
+        "EURUSD/M15/2016.json.gz",
+        "EURUSD/M15/2017.json.gz",
+        "EURUSD/M15/2018.json.gz",
+        "EURUSD/M15/2019.json.gz",
+        "EURUSD/M15/2020.json.gz",
+        "EURUSD/M15/2021.json.gz",
+        "EURUSD/M15/2022.json.gz",
+        "EURUSD/M15/2023.json.gz",
+        "EURUSD/M15/2024.json.gz",
+        "EURUSD/M15/2025.json.gz",
+        "GBPUSD/M15/2003.json.gz",
+        "GBPUSD/M15/2004.json.gz",
+        "GBPUSD/M15/2005.json.gz",
+        "GBPUSD/M15/2006.json.gz",
+        "GBPUSD/M15/2007.json.gz",
+        "GBPUSD/M15/2008.json.gz",
+        "GBPUSD/M15/2009.json.gz",
+        "GBPUSD/M15/2010.json.gz",
+        "GBPUSD/M15/2011.json.gz",
+        "GBPUSD/M15/2012.json.gz",
+        "GBPUSD/M15/2013.json.gz",
+        "GBPUSD/M15/2014.json.gz",
+        "GBPUSD/M15/2015.json.gz",
+        "GBPUSD/M15/2016.json.gz",
+        "GBPUSD/M15/2017.json.gz",
+        "GBPUSD/M15/2018.json.gz",
+        "GBPUSD/M15/2019.json.gz",
+        "GBPUSD/M15/2020.json.gz",
+        "GBPUSD/M15/2021.json.gz",
+        "GBPUSD/M15/2022.json.gz",
+        "GBPUSD/M15/2023.json.gz",
+        "GBPUSD/M15/2024.json.gz",
+        "GBPUSD/M15/2025.json.gz",
+        "USDJPY/M15/2015.json.gz",
+        "USDJPY/M15/2016.json.gz",
+        "USDJPY/M15/2017.json.gz",
+        "USDJPY/M15/2018.json.gz",
+        "USDJPY/M15/2019.json.gz",
+        "USDJPY/M15/2020.json.gz",
+        "USDJPY/M15/2021.json.gz",
+        "USDJPY/M15/2022.json.gz",
+        "USDJPY/M15/2023.json.gz",
+        "USDJPY/M15/2024.json.gz",
+        "USDJPY/M15/2025.json.gz"
+      ],
+      "failures": {},
+      "last": "validated USDJPY/M15/2025.json.gz",
+      "updated": "2026-11-26T03:42:10.441439+00:00",
+      "target_total": 68,
+      "target_done": 68,
+      "target_percent": 100.0,
+      "next_file": null
+    }
+  },
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

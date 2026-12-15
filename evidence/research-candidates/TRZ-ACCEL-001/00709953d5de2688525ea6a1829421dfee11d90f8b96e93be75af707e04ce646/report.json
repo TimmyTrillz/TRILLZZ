@@ -1,0 +1,36 @@
+{
+  "timestamp": "2026-11-26T00:46:04.631751+00:00",
+  "candidate_id": "TRZ-ACCEL-001",
+  "decision": "RESEARCH_ONLY_NOT_VALIDATED",
+  "spec_sha256": "00709953d5de2688525ea6a1829421dfee11d90f8b96e93be75af707e04ce646",
+  "engine_sha256": "2552d367e928edc2f5f43653e80920705993cb8db335be4c051674cabbeebe3b",
+  "data_sha256": {
+    "is": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+    "oos": "272e0800bba1916565b402838e544a9e600c1c7eb590f124ae6678fc325adf45"
+  },
+  "results": {
+    "is": {
+      "trades": 67,
+      "net_pips": -314.1,
+      "expectancy_pips": -4.6881,
+      "max_drawdown_pips": 314.1,
+      "ledger_sha256": "9145531cc911c6246b0c28c13f52f1e691f2f7c10603f6b5b5ed970f029d3ea9",
+      "same_engine_replay": "MATCH"
+    },
+    "oos": {
+      "trades": 65,
+      "net_pips": -224.6,
+      "expectancy_pips": -3.4554,
+      "max_drawdown_pips": 224.6,
+      "ledger_sha256": "cf2c6c2d40164f32b0966c7a0b61568eef736372b066d62973b43c642a0dfcad",
+      "same_engine_replay": "MATCH"
+    }
+  },
+  "limitations": [
+    "Specification timestamp and preregistration require independent verification.",
+    "News exposure, data completeness, broker costs, position sizing and account rules unverified.",
+    "Same-engine replay is not independent reproduction.",
+    "Pips are not account P&L or evidence of future returns."
+  ],
+  "live_trading": false
+}

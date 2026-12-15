@@ -1,0 +1,14 @@
+{
+  "decision": "RESEARCH_CANONICALIZED",
+  "symbol": "USDJPY",
+  "year": 2018,
+  "rows": 24904,
+  "source_sha256": "f10a46123167932e8ea319d502020d6ed631ba1df7493e6438fdfcf1fdce59ef",
+  "canonical_sha256": "a15faf6a73180e1e7480b508b0f2a3051459f31d66ad318776b311f3085b7b7a",
+  "first_utc": "2018-01-01T22:00:00+00:00",
+  "last_utc": "2018-12-31T21:45:00+00:00",
+  "limitations": [
+    "Bar data cannot establish intrabar execution order; missing-session completeness and broker parity remain unverified."
+  ],
+  "file": "data\\evtradelabs\\canonical\\USDJPY_2018_M15.csv"
+}

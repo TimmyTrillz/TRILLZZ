@@ -1,0 +1,20 @@
+{
+  "candidate_id": "HYP-FX-0003",
+  "owner": "claude_code",
+  "proposal": {
+    "name": "AUDUSD M15 Session-Transition Volatility Asymmetry",
+    "family": "session_transition_volatility_asymmetry",
+    "market_rationale": "AUDUSD exhibits directional asymmetry in volatility expansion and micro-structure at the overlap of Asian and European sessions (22:00\u201302:00 UTC). Price tends to form tighter ranges in early Asian hours (00:00\u201306:00 UTC), then experiences elevated spread and acceleration at session boundaries. This hypothesis targets expansion liquidity events and order-flow imbalance following consolidation, distinct from prior mean-reversion and compression families.",
+    "entry_rules": "Entry occurs on close of M15 bar immediately following (a) a 3-bar consolidation phase (defined as max(high) \u2212 min(low) < 50 pips over 3 consecutive completed bars) AND (b) a directional break bar where the 4th bar closes beyond the consolidation range by \u226515 pips, occurring between 22:00\u201323:59 UTC. Direction is determined by which consolidation boundary is broken. Entry price is the close of the break bar. No pyramiding. One trade per consolidation setup.",
+    "exit_rules": "Profit target: 40 pips above entry. Stop-loss: 25 pips below entry. Time-based exit: close position at bar close if 8 M15 bars have elapsed without hitting profit or stop target. Trailing stop activated 20 pips in profit: move stop to breakeven + 2 pips.",
+    "holding_period": "Maximum 120 minutes (8 M15 bars); typical 15\u201345 minutes depending on liquidity conditions and session transition speed.",
+    "risk_rules": "Position size: 0.5% account risk per trade. Maximum loss per trade: 25 pips \u00d7 unit size = 0.5% of account. No more than 2 concurrent open positions. Daily loss limit: stop trading after 2 consecutive losing trades in the UTC day.",
+    "failure_conditions": "Hypothesis is invalidated if: (1) historical backtest over 24 months shows negative expectancy (net pips < \u2212100 after commissions), (2) win rate falls below 35% across 50+ trades, (3) realized slippage and commissions exceed 15 pips per trade on average, (4) entry signal frequency drops below 10 trades per month, or (5) volatility regime shifts such that 3-bar consolidations occur in <20% of test windows.",
+    "data_requirements": "M15 OHLC bars for AUDUSD, 24-month history minimum (2023\u20132024); tick-level data or bid/ask spreads for slippage estimation; UTC timestamps for session-boundary accuracy; broker spread data typical for retail FX (2\u20133 pips); no external indicators required."
+  },
+  "source_dispatch_sha256": "f3059006cbe619449b15cdfbb97212e4214413bde5e3aede5747322ed7248b8f",
+  "decision": "NO_GO",
+  "state": "BLOCKED_RULE_FORMALIZATION_AND_ADAPTER",
+  "reason": "Model prose is not a frozen machine-verifiable spec; no approved deterministic adapter or independent replay exists.",
+  "created_utc": "2026-11-26T15:27:36.709306+00:00"
+}

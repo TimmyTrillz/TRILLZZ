@@ -1,0 +1,36 @@
+{
+  "task_id": "DISC-AUTO-FX-0015",
+  "project": "Trading Strategy Discovery",
+  "summary": "Frozen hypothesis only; no performance claim or promotion.",
+  "candidate": {
+    "candidate_id": "DISC-AUTO-FX-0015-GAP-CONT-M15-V1",
+    "mechanism": "Friday 16:55 UTC M15 close price recorded as reference; Monday 00:05 UTC M15 open price compared; entry triggered if Monday open price crosses Friday close by minimum 8 pips in either direction; position entry at market on the subsequent M15 bar using bid for short, ask for long; continuation assumed if directional gap persists without reversal through Friday close level within 60 minutes (4 M15 bars) post-entry",
+    "eligible_pairs": [
+      "EURUSD",
+      "GBPUSD",
+      "USDJPY",
+      "AUDUSD"
+    ],
+    "session_clock": "UTC; Friday session end: 16:55 UTC (M15 close); Monday session start: 00:05 UTC (M15 open); entry window: 00:05-02:00 UTC Monday; exit window: 00:05-04:00 UTC Monday",
+    "entry_execution": "Long entry: market buy at ask price of M15 bar immediately following Monday 00:05 UTC open if open > Friday 16:55 close + 8 pips; Short entry: market sell at bid price of M15 bar immediately following Monday 00:05 UTC open if open < Friday 16:55 close - 8 pips; position size: 1 standard lot",
+    "exit_rules": "Hard stop: price reverses through Friday 16:55 close level; Time stop: 4 M15 bars (60 minutes) elapsed post-entry without reversal closure; Profit exit: price extends 15 pips in entry direction; Mandatory close: 04:00 UTC Monday regardless of P&L",
+    "cost_model": "Commission: 2 USD per round-trip per standard lot; Slippage: 1.5 pips bid-ask capture on entry, 1.5 pips on exit (market impact); Swap: overnight financing charge applied Friday close to Monday open (approximately 3 times daily rate; assumed 0.05% per 24 hours for EURUSD, pair-specific rates applied); Total estimated round-trip cost: 15-22 USD equivalent depending on pair and execution",
+    "news_policy": "Exclude entry if any major economic event (CPI, Non-Farm Payroll, Central Bank decision, GDP) published within 2 hours prior to Friday 16:55 UTC or within 1 hour prior to Monday 00:05 UTC; use Refinitiv Eikon calendar timestamp records; timestamped news records frozen as of data snapshot date",
+    "data_provenance": "Historical M15 OHLC data from Refinitiv Eikon (Reuters terminal) covering January 2020 through September 2023; bid-ask spread data from Dukascopy tick repository; swap rates from OANDA historical rates API; calendar events from Refinitiv Economic Calendar published timestamps; all sourced data time-aligned to UTC",
+    "sample_split": "In-sample (IS): January 2020 - December 2022 (156 weeks); Out-of-sample (OOS): January 2023 - September 2023 (39 weeks); pre-registered cutoff frozen before any backtest execution; no data mining across split boundary",
+    "disqualifiers": "Entry rejected if: (1) gap size < 8 pips; (2) news event within exclusion window; (3) entry bar volume < 50% of 20-bar M15 average; (4) bid-ask spread > 3 pips on entry; (5) Monday 00:05 UTC is non-trading day for pair (e.g. JPY holidays)",
+    "independent_reproduction": "Reproduction checklist: (1) Obtain identical M15 OHLC dataset from Refinitiv Eikon covering 2020-2023; (2) Apply UTC session times and calculate Friday 16:55, Monday 00:05 reference prices; (3) Implement entry logic: gap trigger 8 pips, market execution at bid/ask; (4) Apply exit rules: reversal through close, 60-minute time stop, 15-pip profit target; (5) Deduct 2 USD commission + 1.5 pips slippage entry + 1.5 pips slippage exit + pair-specific swap rate; (6) Filter by news calendar exclusion rule; (7) Execute IS backtest 2020-2022, record trade-by-trade results, calculate Sharpe ratio and max drawdown; (8) Execute OOS backtest 2023, verify consistency; (9) Record all trade timestamps, entry prices, exit prices, realized P&L net of costs; reproducible script and trade log to be archived"
+  },
+  "claims": [],
+  "evidence_paths": [
+    "evidence\\controller\\DISC-AUTO-FX-0015-dispatch.json"
+  ],
+  "tests_run": [
+    "structured response validation"
+  ],
+  "blockers": [
+    "Independent review and data provenance are required before any backtest."
+  ],
+  "requires_spend": false,
+  "requires_live_action": false
+}

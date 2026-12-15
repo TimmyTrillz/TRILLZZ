@@ -1,0 +1,1 @@
+{"candidate_id":"TRZ-CONTRACTION-001","adapter":"range_contraction_v1","purpose":"Exploratory two-bar range contraction; no prior preregistration claim","pair":"AUDUSD","entry_hour_utc":8,"direction":"continuation","is_year":2020,"oos_year":2021,"pip_size":0.0001,"commission_pips_round_trip":1.2,"slippage_pips_each_fill":0.8,"news_policy":"No filter; research only"}

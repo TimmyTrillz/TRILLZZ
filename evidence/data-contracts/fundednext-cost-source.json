@@ -1,0 +1,21 @@
+{
+  "checked_at": "2026-11-26T01:33:33.020663+00:00",
+  "source": "https://help.fundednext.com/en/articles/10701368-what-are-the-commission-charges-for-stellar-challenges-and-fundednext-accounts",
+  "decision": "BROKER_COSTS_UNVERIFIED",
+  "findings": [
+    "FundedNext says commissions are symbol-specific and publishes a table as an image.",
+    "The selected account model and actual account execution conditions are not yet established.",
+    "Source states a commission update with an ambiguous numeric effective date; applicability must be confirmed."
+  ],
+  "not_established": [
+    "AUDUSD actual round-trip commission on intended account",
+    "account-specific time-varying spread",
+    "execution slippage",
+    "swap or financing",
+    "contract sizing"
+  ],
+  "limitations": [
+    "Current simulated costs remain hypothetical, not verified broker costs.",
+    "No changes to live or funded deployment gates."
+  ]
+}

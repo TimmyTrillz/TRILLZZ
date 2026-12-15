@@ -7,7 +7,7 @@ downloads from TrueFX.  It accepts the documented four-field GMT layout:
 pair,timestamp,bid,ask.  Bad rows fail the entire file rather than being guessed.
 """
 from __future__ import annotations
-import argparse, csv, gzip, hashlib, io, json, zipfile
+import argparse, csv, gzip, hashlib, io, json, zipfile, math, re
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -35,14 +35,18 @@ def main():
  source=a.archive.resolve()
  if not source.is_file(): raise SystemExit('archive does not exist')
  symbol=a.symbol.upper().replace('/','')
- bars={}; errors=[]; count=0
+ bars={}; errors=[]; count=0; last_timestamp=None
+ month=re.search(r'(\d{4})-(\d{2})',source.stem)
  for number,row in enumerate(csv.reader(lines(source)),1):
   try:
    if len(row)!=4: raise ValueError('expected four columns')
    pair,when,bid,ask=[x.strip() for x in row]
    if pair.upper().replace('/','')!=symbol: raise ValueError('unexpected symbol')
    t=stamp(when); b=float(bid); q=float(ask)
-   if b<=0 or q<=0 or q<b: raise ValueError('invalid bid/ask')
+   if not math.isfinite(b) or not math.isfinite(q) or b<=0 or q<=0 or q<b: raise ValueError('invalid bid/ask')
+   if month and (t.year,t.month)!=(int(month.group(1)),int(month.group(2))): raise ValueError('timestamp outside archive month')
+   if last_timestamp is not None and t<last_timestamp: raise ValueError('timestamps out of order')
+   last_timestamp=t
    bucket=t.replace(minute=t.minute-t.minute%15,second=0,microsecond=0)
    x=bars.setdefault(bucket,[b,b,b,b,q,q,q,q]); x[1]=max(x[1],b);x[2]=min(x[2],b);x[3]=b;x[5]=max(x[5],q);x[6]=min(x[6],q);x[7]=q;count+=1
   except Exception as exc:

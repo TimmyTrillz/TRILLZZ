@@ -1,0 +1,189 @@
+{
+  "decision": "SOURCE_SEPARATED_SIGNAL_RESEARCH_ONLY_NO_GO",
+  "tick_archive_sha256": "9a0dc6f9088016c0ca43d5a2652752910dc2cfca820efa306f18b29b2e44ecb3",
+  "ev_data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "spec_sha256": "649fd60b4a1f446d45a9f2bf38ab40e44710760d4457ba4f9f48beb8dace9c8e",
+  "bar_report_sha256": "cf6acf810536c996c3e17d27807e3e951b96b109c28219a34f858e3eb896105c",
+  "tick_fill_probe_sha256": "fd899bfefee80cc454d5990c889c93f9224ec6a3eb5b53f70c89354461602d7d",
+  "engine_sha256": "6923a105e32b9b3867556fe24c8870f03e552e3ae1d03fc26a5dbe9067aa7bf0",
+  "ticks_read": 1246146,
+  "reconstructed_bars": 2123,
+  "counts": {
+    "SIGNAL_MATCH": 22
+  },
+  "comparisons": [
+    {
+      "entry_utc": "2020-12-01T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-02T08:00:00+00:00",
+      "ev_signal": "short",
+      "histdata_signal": "short",
+      "decision": "SIGNAL_MATCH",
+      "prior_tick_fill_probe": {
+        "decision": "REPLAY_MATCH",
+        "tick_net_pips": "3.20",
+        "applies_to_both_sources": true
+      }
+    },
+    {
+      "entry_utc": "2020-12-03T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-04T08:00:00+00:00",
+      "ev_signal": "long",
+      "histdata_signal": "long",
+      "decision": "SIGNAL_MATCH",
+      "prior_tick_fill_probe": {
+        "decision": "REPLAY_MATCH",
+        "tick_net_pips": "-15.10",
+        "applies_to_both_sources": true
+      }
+    },
+    {
+      "entry_utc": "2020-12-07T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-08T08:00:00+00:00",
+      "ev_signal": "short",
+      "histdata_signal": "short",
+      "decision": "SIGNAL_MATCH",
+      "prior_tick_fill_probe": {
+        "decision": "REPLAY_MATCH",
+        "tick_net_pips": "-15.00",
+        "applies_to_both_sources": true
+      }
+    },
+    {
+      "entry_utc": "2020-12-09T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-10T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-11T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-14T08:00:00+00:00",
+      "ev_signal": "short",
+      "histdata_signal": "short",
+      "decision": "SIGNAL_MATCH",
+      "prior_tick_fill_probe": {
+        "decision": "REPLAY_MATCH",
+        "tick_net_pips": "-5.70",
+        "applies_to_both_sources": true
+      }
+    },
+    {
+      "entry_utc": "2020-12-15T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-16T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-17T08:00:00+00:00",
+      "ev_signal": "short",
+      "histdata_signal": "short",
+      "decision": "SIGNAL_MATCH",
+      "prior_tick_fill_probe": {
+        "decision": "REPLAY_MATCH",
+        "tick_net_pips": "-9.40",
+        "applies_to_both_sources": true
+      }
+    },
+    {
+      "entry_utc": "2020-12-18T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-21T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-22T08:00:00+00:00",
+      "ev_signal": "short",
+      "histdata_signal": "short",
+      "decision": "SIGNAL_MATCH",
+      "prior_tick_fill_probe": {
+        "decision": "REPLAY_MATCH",
+        "tick_net_pips": "-5.70",
+        "applies_to_both_sources": true
+      }
+    },
+    {
+      "entry_utc": "2020-12-23T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-24T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-28T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-29T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2020-12-30T08:00:00+00:00",
+      "ev_signal": "long",
+      "histdata_signal": "long",
+      "decision": "SIGNAL_MATCH",
+      "prior_tick_fill_probe": {
+        "decision": "REPLAY_MATCH",
+        "tick_net_pips": "-7.40",
+        "applies_to_both_sources": true
+      }
+    },
+    {
+      "entry_utc": "2020-12-31T08:00:00+00:00",
+      "ev_signal": "none",
+      "histdata_signal": "none",
+      "decision": "SIGNAL_MATCH"
+    }
+  ],
+  "limitations": [
+    "Independent signal reconstruction uses source-separated data, but underlying liquidity-provider independence is not established.",
+    "A nonempty 15-minute bar does not prove complete ticks within it.",
+    "Comparisons cover December 2020 only, not an untouched holdout or funded-account rules.",
+    "Tick-fill probes are valid for both sources only when signal direction matches."
+  ]
+}

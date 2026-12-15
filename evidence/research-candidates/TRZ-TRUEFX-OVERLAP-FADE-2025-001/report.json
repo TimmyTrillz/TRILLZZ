@@ -1,0 +1,473 @@
+{
+  "candidate_id": "TRZ-TRUEFX-OVERLAP-FADE-2025-001",
+  "decision": "NO_GO",
+  "state": "CROSS_SOURCE_DEVELOPMENT_ONLY",
+  "spec_sha256": "ffc467b1ad7f5537ca535b7f303951b08b0f386721486387944fc17de2b76b57",
+  "ev_data_sha256": "6cd9d1dc5a395b441ffe38b3111a2d0fa6d625791c497a06b67ad7f31eb3f693",
+  "truefx_archive_sha256": "2c57aec891475f5d8e6e5ee12ecd4dfbf0de1e1ceeecf62bc68cdf9089212a8d",
+  "engine_sha256": "e23629e901b62ee5b701221e5696f64fa6cd43d671eac92bef45fc08ff0dd014",
+  "dependency_sha256": {
+    "truefx_overlap_experiment.py": "e23629e901b62ee5b701221e5696f64fa6cd43d671eac92bef45fc08ff0dd014",
+    "truefx_independent_signal.py": "58f56408805929c636bf47f329f84f384ac3de485734215097bb541e558c43b9",
+    "tick_execution.py": "9108cee2724594cf23593b002ce659d232ed5627dfef4beceaa006bda6e17104",
+    "failed_break_histdata_replay.py": "bfbd8cb8ba33760f5e26e839b48e4c5eb520e59727b2982cee2c3256a74545e3",
+    "netting_portfolio_replay.py": "5defb3d76523f9ba3185f5ef7f1255598d454386412cfeb67f7c242befcd297b",
+    "netting_account.py": "b5518a639b63d5fa9adba510227885907774296992de48785631411b5cc26598",
+    "netting_book.py": "ffa4e93e6eb3b6344c3a4562d1b9ddec490baf516c5ba986cc956b40e22d20a0",
+    "financing_stress.py": "c39189237442c5c6c5ab41fc9b0b4fb44ccc4099913cd0db05f3a410019adacd"
+  },
+  "input_ticks": 672293,
+  "sessions": 23,
+  "signal_matches": 21,
+  "signal_mismatches": 1,
+  "insufficient_sessions": 1,
+  "matching_trade_windows": 9,
+  "tick_blocked": 0,
+  "tick_mismatches": 0,
+  "net_pips_matched_windows": "-22.0",
+  "stress_totals_pips": {
+    "baseline": "-22.0",
+    "extra_1_pip_spread": "-31.0",
+    "double_slippage": "-36.4",
+    "combined": "-45.4"
+  },
+  "account_windows_blocked": 0,
+  "account_windows_with_breaches": 0,
+  "records": [
+    {
+      "entry_utc": "2025-12-01T08:00:00+00:00",
+      "ev_signal": "short",
+      "truefx_signal": "short",
+      "signal_decision": "SIGNAL_MATCH",
+      "tick_decision": "REPLAY_MATCH",
+      "tick_fill": {
+        "entry_utc": "2025-12-01T08:00:00.794000+00:00",
+        "exit_utc": "2025-12-01T09:00:00.955000+00:00",
+        "side": "short",
+        "entry": "0.65496",
+        "exit": "0.65501",
+        "exit_reason": "time",
+        "net_pips": "-1.7",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent_tick_fill": {
+        "entry_utc": "2025-12-01T08:00:00.794000+00:00",
+        "exit_utc": "2025-12-01T09:00:00.955000+00:00",
+        "side": "short",
+        "entry": "0.65496",
+        "exit": "0.65501",
+        "exit_reason": "time",
+        "net_pips": "-1.7"
+      },
+      "stress_net_pips": {
+        "baseline": "-1.7",
+        "extra_1_pip_spread": "-2.7",
+        "double_slippage": "-3.3",
+        "combined": "-4.3"
+      },
+      "shared_account_probe": {
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "risk_checks": 4241,
+        "breaches": [],
+        "final_cash_usd": "4999.66000"
+      }
+    },
+    {
+      "entry_utc": "2025-12-02T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-03T08:00:00+00:00",
+      "ev_signal": "long",
+      "truefx_signal": "long",
+      "signal_decision": "SIGNAL_MATCH",
+      "tick_decision": "REPLAY_MATCH",
+      "tick_fill": {
+        "entry_utc": "2025-12-03T08:00:02.885000+00:00",
+        "exit_utc": "2025-12-03T09:00:00.162000+00:00",
+        "side": "long",
+        "entry": "0.65781",
+        "exit": "0.65811",
+        "exit_reason": "time",
+        "net_pips": "1.8",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent_tick_fill": {
+        "entry_utc": "2025-12-03T08:00:02.885000+00:00",
+        "exit_utc": "2025-12-03T09:00:00.162000+00:00",
+        "side": "long",
+        "entry": "0.65781",
+        "exit": "0.65811",
+        "exit_reason": "time",
+        "net_pips": "1.8"
+      },
+      "stress_net_pips": {
+        "baseline": "1.8",
+        "extra_1_pip_spread": "0.8",
+        "double_slippage": "0.2",
+        "combined": "-0.8"
+      },
+      "shared_account_probe": {
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "risk_checks": 2921,
+        "breaches": [],
+        "final_cash_usd": "5000.36000"
+      }
+    },
+    {
+      "entry_utc": "2025-12-04T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-05T08:00:00+00:00",
+      "ev_signal": "long",
+      "truefx_signal": "long",
+      "signal_decision": "SIGNAL_MATCH",
+      "tick_decision": "REPLAY_MATCH",
+      "tick_fill": {
+        "entry_utc": "2025-12-05T08:00:00.427000+00:00",
+        "exit_utc": "2025-12-05T09:00:00.378000+00:00",
+        "side": "long",
+        "entry": "0.66257",
+        "exit": "0.66254",
+        "exit_reason": "time",
+        "net_pips": "-1.5",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent_tick_fill": {
+        "entry_utc": "2025-12-05T08:00:00.427000+00:00",
+        "exit_utc": "2025-12-05T09:00:00.378000+00:00",
+        "side": "long",
+        "entry": "0.66257",
+        "exit": "0.66254",
+        "exit_reason": "time",
+        "net_pips": "-1.5"
+      },
+      "stress_net_pips": {
+        "baseline": "-1.5",
+        "extra_1_pip_spread": "-2.5",
+        "double_slippage": "-3.1",
+        "combined": "-4.1"
+      },
+      "shared_account_probe": {
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "risk_checks": 3381,
+        "breaches": [],
+        "final_cash_usd": "4999.70000"
+      }
+    },
+    {
+      "entry_utc": "2025-12-08T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-09T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-10T08:00:00+00:00",
+      "ev_signal": "long",
+      "truefx_signal": "long",
+      "signal_decision": "SIGNAL_MATCH",
+      "tick_decision": "REPLAY_MATCH",
+      "tick_fill": {
+        "entry_utc": "2025-12-10T08:00:01.915000+00:00",
+        "exit_utc": "2025-12-10T09:00:01.951000+00:00",
+        "side": "long",
+        "entry": "0.66477",
+        "exit": "0.66512",
+        "exit_reason": "time",
+        "net_pips": "2.3",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent_tick_fill": {
+        "entry_utc": "2025-12-10T08:00:01.915000+00:00",
+        "exit_utc": "2025-12-10T09:00:01.951000+00:00",
+        "side": "long",
+        "entry": "0.66477",
+        "exit": "0.66512",
+        "exit_reason": "time",
+        "net_pips": "2.3"
+      },
+      "stress_net_pips": {
+        "baseline": "2.3",
+        "extra_1_pip_spread": "1.3",
+        "double_slippage": "0.7",
+        "combined": "-0.3"
+      },
+      "shared_account_probe": {
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "risk_checks": 3331,
+        "breaches": [],
+        "final_cash_usd": "5000.46000"
+      }
+    },
+    {
+      "entry_utc": "2025-12-11T08:00:00+00:00",
+      "ev_signal": "short",
+      "truefx_signal": "short",
+      "signal_decision": "SIGNAL_MATCH",
+      "tick_decision": "REPLAY_MATCH",
+      "tick_fill": {
+        "entry_utc": "2025-12-11T08:00:00.826000+00:00",
+        "exit_utc": "2025-12-11T09:00:00.825000+00:00",
+        "side": "short",
+        "entry": "0.66422",
+        "exit": "0.66458",
+        "exit_reason": "time",
+        "net_pips": "-4.8",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent_tick_fill": {
+        "entry_utc": "2025-12-11T08:00:00.826000+00:00",
+        "exit_utc": "2025-12-11T09:00:00.825000+00:00",
+        "side": "short",
+        "entry": "0.66422",
+        "exit": "0.66458",
+        "exit_reason": "time",
+        "net_pips": "-4.8"
+      },
+      "stress_net_pips": {
+        "baseline": "-4.8",
+        "extra_1_pip_spread": "-5.8",
+        "double_slippage": "-6.4",
+        "combined": "-7.4"
+      },
+      "shared_account_probe": {
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "risk_checks": 4003,
+        "breaches": [],
+        "final_cash_usd": "4999.04000"
+      }
+    },
+    {
+      "entry_utc": "2025-12-12T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-15T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-16T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-17T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-18T08:00:00+00:00",
+      "ev_signal": "short",
+      "truefx_signal": "short",
+      "signal_decision": "SIGNAL_MATCH",
+      "tick_decision": "REPLAY_MATCH",
+      "tick_fill": {
+        "entry_utc": "2025-12-18T08:00:00.815000+00:00",
+        "exit_utc": "2025-12-18T09:00:00.456000+00:00",
+        "side": "short",
+        "entry": "0.66074",
+        "exit": "0.66074",
+        "exit_reason": "time",
+        "net_pips": "-1.2",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent_tick_fill": {
+        "entry_utc": "2025-12-18T08:00:00.815000+00:00",
+        "exit_utc": "2025-12-18T09:00:00.456000+00:00",
+        "side": "short",
+        "entry": "0.66074",
+        "exit": "0.66074",
+        "exit_reason": "time",
+        "net_pips": "-1.2"
+      },
+      "stress_net_pips": {
+        "baseline": "-1.2",
+        "extra_1_pip_spread": "-2.2",
+        "double_slippage": "-2.8",
+        "combined": "-3.8"
+      },
+      "shared_account_probe": {
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "risk_checks": 3005,
+        "breaches": [],
+        "final_cash_usd": "4999.76000"
+      }
+    },
+    {
+      "entry_utc": "2025-12-19T08:00:00+00:00",
+      "ev_signal": "long",
+      "truefx_signal": "long",
+      "signal_decision": "SIGNAL_MATCH",
+      "tick_decision": "REPLAY_MATCH",
+      "tick_fill": {
+        "entry_utc": "2025-12-19T08:00:00.354000+00:00",
+        "exit_utc": "2025-12-19T09:00:00.570000+00:00",
+        "side": "long",
+        "entry": "0.66039",
+        "exit": "0.66051",
+        "exit_reason": "time",
+        "net_pips": "0.0",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent_tick_fill": {
+        "entry_utc": "2025-12-19T08:00:00.354000+00:00",
+        "exit_utc": "2025-12-19T09:00:00.570000+00:00",
+        "side": "long",
+        "entry": "0.66039",
+        "exit": "0.66051",
+        "exit_reason": "time",
+        "net_pips": "0.0"
+      },
+      "stress_net_pips": {
+        "baseline": "0.0",
+        "extra_1_pip_spread": "-1.0",
+        "double_slippage": "-1.6",
+        "combined": "-2.6"
+      },
+      "shared_account_probe": {
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "risk_checks": 2757,
+        "breaches": [],
+        "final_cash_usd": "5000.00000"
+      }
+    },
+    {
+      "entry_utc": "2025-12-22T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-23T08:00:00+00:00",
+      "ev_signal": "short",
+      "truefx_signal": "short",
+      "signal_decision": "SIGNAL_MATCH",
+      "tick_decision": "REPLAY_MATCH",
+      "tick_fill": {
+        "entry_utc": "2025-12-23T08:00:00.407000+00:00",
+        "exit_utc": "2025-12-23T09:00:01.592000+00:00",
+        "side": "short",
+        "entry": "0.66741",
+        "exit": "0.66886",
+        "exit_reason": "time",
+        "net_pips": "-15.7",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent_tick_fill": {
+        "entry_utc": "2025-12-23T08:00:00.407000+00:00",
+        "exit_utc": "2025-12-23T09:00:01.592000+00:00",
+        "side": "short",
+        "entry": "0.66741",
+        "exit": "0.66886",
+        "exit_reason": "time",
+        "net_pips": "-15.7"
+      },
+      "stress_net_pips": {
+        "baseline": "-15.7",
+        "extra_1_pip_spread": "-16.7",
+        "double_slippage": "-17.3",
+        "combined": "-18.3"
+      },
+      "shared_account_probe": {
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "risk_checks": 2383,
+        "breaches": [],
+        "final_cash_usd": "4996.86000"
+      }
+    },
+    {
+      "entry_utc": "2025-12-24T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "long",
+      "signal_decision": "SIGNAL_MISMATCH"
+    },
+    {
+      "entry_utc": "2025-12-25T08:00:00+00:00",
+      "ev_signal": "MISSING_BARS",
+      "truefx_signal": "MISSING_BARS",
+      "signal_decision": "INSUFFICIENT_DATA"
+    },
+    {
+      "entry_utc": "2025-12-26T08:00:00+00:00",
+      "ev_signal": "long",
+      "truefx_signal": "long",
+      "signal_decision": "SIGNAL_MATCH",
+      "tick_decision": "REPLAY_MATCH",
+      "tick_fill": {
+        "entry_utc": "2025-12-26T08:00:00.560000+00:00",
+        "exit_utc": "2025-12-26T09:00:00.553000+00:00",
+        "side": "long",
+        "entry": "0.67030",
+        "exit": "0.67030",
+        "exit_reason": "time",
+        "net_pips": "-1.2",
+        "decision": "RESEARCH_ONLY"
+      },
+      "independent_tick_fill": {
+        "entry_utc": "2025-12-26T08:00:00.560000+00:00",
+        "exit_utc": "2025-12-26T09:00:00.553000+00:00",
+        "side": "long",
+        "entry": "0.67030",
+        "exit": "0.67030",
+        "exit_reason": "time",
+        "net_pips": "-1.2"
+      },
+      "stress_net_pips": {
+        "baseline": "-1.2",
+        "extra_1_pip_spread": "-2.2",
+        "double_slippage": "-2.8",
+        "combined": "-3.8"
+      },
+      "shared_account_probe": {
+        "decision": "RESEARCH_ONLY_NOT_FUNDED_RULE_VALIDATION",
+        "risk_checks": 2061,
+        "breaches": [],
+        "final_cash_usd": "4999.76000"
+      }
+    },
+    {
+      "entry_utc": "2025-12-29T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-30T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    },
+    {
+      "entry_utc": "2025-12-31T08:00:00+00:00",
+      "ev_signal": "none",
+      "truefx_signal": "none",
+      "signal_decision": "SIGNAL_MATCH"
+    }
+  ],
+  "limitations": [
+    "The local TrueFX file is user-supplied; source authenticity, full tick coverage and independence of liquidity lineage are not established.",
+    "TrueFX prices are indicative, not broker fills.",
+    "Matched-window P&L excludes disagreements, missing sessions and blocked windows; it is not the full strategy outcome.",
+    "Signal implementations are separate, but TrueFX bar aggregation is performed once, not independently reproduced.",
+    "Signals and fills are one month of development data, selected because it overlaps; no untouched validation.",
+    "Costs are hypothetical; no protective stop.",
+    "Account probe uses two identical copies per isolated window, synthetic limits and reset; it is not a full shared portfolio or funded-rule test."
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "candidate_id": "TRZ-EUR-MA-CROSS-DEV-001",
+  "decision": "RESEARCH_ONLY_NO_GO",
+  "ledger_sha256": "53852b82e044b287834538df2b7f04513acfc24413aeffff78c83da6caac934b",
+  "engine_sha256": "48ffa0f8e3957242c4ff194085b22ceafe5699732c3707242c08578ed8c24c33",
+  "trades": 13,
+  "scenarios": [
+    {
+      "name": "baseline",
+      "additional_pips_per_trade": "0",
+      "net_pips": "-35.9"
+    },
+    {
+      "name": "extra_1_pip_roundtrip_spread",
+      "additional_pips_per_trade": "1",
+      "net_pips": "-48.9"
+    },
+    {
+      "name": "double_slippage",
+      "additional_pips_per_trade": "1.6",
+      "net_pips": "-56.7"
+    },
+    {
+      "name": "combined",
+      "additional_pips_per_trade": "2.6",
+      "net_pips": "-69.7"
+    }
+  ],
+  "limitations": [
+    "Hypothetical additive costs; actual account spread, slippage and commission remain unverified.",
+    "Fixed ledger; no intrabar or funded-account execution model."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "decision": "REPLAY_MATCH",
+  "trade_match": true,
+  "controls_match": true,
+  "trades": 16,
+  "controls": 100,
+  "spec_sha256": "7eabbf44b3418eb1859d7162350fd030ea69964b0ff2cbd841131e3770033488",
+  "data_sha256": "e594ea32c7d02f71f7dc1fca3b35f8488e6d0cb1caf3a84ab8c9a53e977b02c6",
+  "ledger_sha256": "3c80977318f4e1f9e5a7602d9865157ed8d18da3b57bcef5de59e78630e6a949",
+  "report_sha256": "879304d40b4e2645986b1cb4151ac71af4ab808479396adc424e982d8b8c4547",
+  "replay_engine_sha256": "dcbdb59501fa9e4d45fa18e2dc4ffdc9f716be7fea9c0a2398cb410458f92aa3",
+  "independent_engine_sha256": "1d278345f0ebb95493184f5aa601c23a89f746d4ce0976b6e8e4e5143617cd0d",
+  "limitations": [
+    "Separate implementation but same source and pseudorandom generator.",
+    "Year selected after earlier result; exploratory only."
+  ]
+}

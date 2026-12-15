@@ -1,0 +1,35 @@
+{
+  "timestamp": "2026-11-25T23:53:23.717740+00:00",
+  "candidate_id": "TRZ-ONEBAR-REV-001",
+  "decision": "RESEARCH_ONLY_NOT_VALIDATED",
+  "spec_sha256": "6df3d41b53453da165acd89b38d8b6e06b6cc28e616cd5d44188dfa1f756d296",
+  "data_sha256": {
+    "is": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+    "oos": "272e0800bba1916565b402838e544a9e600c1c7eb590f124ae6678fc325adf45"
+  },
+  "results": {
+    "is": {
+      "trades": 259,
+      "net_pips": -888.6,
+      "expectancy_pips": -3.4309,
+      "max_drawdown_pips": 888.6,
+      "ledger_sha256": "cc91a4740594f1b5eaafdbd10ee467275f472bf1f764ff5344d52c9af6999dee",
+      "same_engine_replay": "MATCH"
+    },
+    "oos": {
+      "trades": 257,
+      "net_pips": -988.0,
+      "expectancy_pips": -3.8444,
+      "max_drawdown_pips": 1001.8,
+      "ledger_sha256": "99cacbb716fac1e7a4516e97ab99bf7b21c585094bf657b2a3d98dd3ed72989e",
+      "same_engine_replay": "MATCH"
+    }
+  },
+  "limitations": [
+    "Specification timestamp and preregistration require independent verification.",
+    "News exposure, data completeness, broker costs, position sizing and account rules unverified.",
+    "Same-engine replay is not independent reproduction.",
+    "Pips are not account P&L or evidence of future returns."
+  ],
+  "live_trading": false
+}

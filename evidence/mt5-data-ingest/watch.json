@@ -1,7 +1,18 @@
 {
-  "timestamp": "2026-11-25T19:54:09.996258+00:00",
+  "timestamp": "2026-12-15T09:14:33.751938+00:00",
   "mode": "read_only_local_watch",
-  "processed": [],
+  "sources": [
+    "C:\\Users\\joshp\\Documents\\Codex\\2026-11-25\\new-chat\\outputs\\trillzz-autonomy-kit\\data\\mt5-export\\raw",
+    "C:\\Users\\joshp\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files"
+  ],
+  "processed": [
+    {
+      "file": "TRILLZZ_TICKS_USDCHF_20261125.csv",
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": "refusing overwrite of canonical MT5 data\n"
+    }
+  ],
   "skipped": [],
   "live_trading": false,
   "demo_orders": false,

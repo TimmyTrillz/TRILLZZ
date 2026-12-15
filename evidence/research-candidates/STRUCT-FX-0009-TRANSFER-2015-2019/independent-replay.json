@@ -1,0 +1,50 @@
+{
+  "decision": "REPLAY_MATCH",
+  "report_sha256": "d19d918133a3ea1e7f8e4cd9f37250b4407ae6736656c9cb355110b4490c9c14",
+  "spec_sha256": "c5019d9c95ddd9e1c1f1dc3d802588bc2597c4773326c6c30b29d4b3efb9e80e",
+  "parent_spec_sha256": "4cf4bda536e6bb61c1674427f0d77ee3486af59a5f676d696bb472e414323ed1",
+  "data_sha256": {
+    "2015": "d788ffe765f306f030760c6c901fc4beb0b92c3280af6e9be7b0c4b5ac490e69",
+    "2016": "cc8b80fc155220b72106dbd49ac5a476761890f0402d04be2fcd76dc70aa140a",
+    "2017": "12ee1eddf67c314efbd6b8b7af9146687fa2ef7baf10e0ec416a16b5bde3fa83",
+    "2018": "33e74294e6276749a1ab420f33d0e25d1596d57ed7fa093fea7661b56480ef13",
+    "2019": "a6ba579dafb2da20bc8c5ae52fed9a72506984cf8be5c8ab05ee2a1d0774c3ac"
+  },
+  "ledger_sha256": "efde216babd3301d7224b7d8cffecc09459a6cd7f6ef04cb7cf26ba47e358ec4",
+  "replay_engine_sha256": "146102616c0e7386b03099d856bf8bb542f9a25b1f49fc4236cc2b8c15591457",
+  "years": {
+    "2015": {
+      "match": true,
+      "primary_trades": 29,
+      "independent_trades": 29,
+      "independent_eligible_sessions": 260
+    },
+    "2016": {
+      "match": true,
+      "primary_trades": 34,
+      "independent_trades": 34,
+      "independent_eligible_sessions": 260
+    },
+    "2017": {
+      "match": true,
+      "primary_trades": 25,
+      "independent_trades": 25,
+      "independent_eligible_sessions": 260
+    },
+    "2018": {
+      "match": true,
+      "primary_trades": 30,
+      "independent_trades": 30,
+      "independent_eligible_sessions": 260
+    },
+    "2019": {
+      "match": true,
+      "primary_trades": 19,
+      "independent_trades": 19,
+      "independent_eligible_sessions": 260
+    }
+  },
+  "limitations": [
+    "Separate signal and trade implementation on the same bar data, not independent market data."
+  ]
+}

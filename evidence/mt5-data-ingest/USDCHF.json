@@ -1,0 +1,17 @@
+{
+  "timestamp": "2026-11-26T00:01:03.133025+00:00",
+  "decision": "CANONICALIZED_FOR_PROVENANCE_REVIEW",
+  "symbol": "USDCHF",
+  "raw_sha256": "fb6e75a97191d7c70d7b60faa13cf8bb5933e7a37a998f2088ff01cb29492a56",
+  "canonical_sha256": "05fb0a41f95984e8a5a28cf2de22a4fa05f070261439f0a4ac1b6464e367adc4",
+  "server_utc_offset_minutes": 0,
+  "bars": 2,
+  "output": "data\\mt5-export\\canonical\\USDCHF_TRILLZZ_TICKS_USDCHF_20261125_M15.csv",
+  "limitations": [
+    "MT5 export is not broker-parity certification",
+    "A provenance package and full coverage audit remain required"
+  ],
+  "live_trading": false,
+  "demo_orders": false,
+  "broker_access": false
+}

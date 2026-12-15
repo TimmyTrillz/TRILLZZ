@@ -1,0 +1,24 @@
+{
+  "task_id": "HYP-FX-0003",
+  "project": "Trading Strategy Discovery",
+  "worker": "claude_code",
+  "objective": "Return ONLY one JSON object with exactly these string fields: name, family, market_rationale, entry_rules, exit_rules, holding_period, risk_rules, failure_conditions, data_requirements. Propose a genuinely different AUDUSD M15 trading hypothesis; specify unambiguous completed-bar entry, time, exit, position sizing, costs and invalidation. No code, no promises, no broker orders. Explain market rationale and data needs. Previous hypothesis families: [{\"candidate_id\": \"HYP-FX-0001\", \"family\": \"mean_reversion_volatility\", \"state\": \"BLOCKED_RULE_FORMALIZATION_AND_ADAPTER\"}, {\"candidate_id\": \"HYP-FX-0002\", \"family\": \"volatility_compression_breakout\", \"state\": \"BLOCKED_RULE_FORMALIZATION_AND_ADAPTER\"}]. Exploratory development-year diagnostics only: [{\"adapter\": \"inside_bar_break_v1\", \"direction\": \"continuation\", \"hour_utc\": 6, \"max_hold_bars\": 8, \"runs\": 1, \"trades\": 22, \"win_rate\": 0.182, \"net_pips\": -233.2, \"net_pips_per_trade\": -10.6, \"assumed_commission_pips\": 26.4, \"net_plus_assumed_commission_pips\": -206.8}, {\"adapter\": \"range_contraction_v1\", \"direction\": \"continuation\", \"hour_utc\": 9, \"max_hold_bars\": 4, \"runs\": 1, \"trades\": 22, \"win_rate\": 0.318, \"net_pips\": -144.5, \"net_pips_per_trade\": -6.568, \"assumed_commission_pips\": 26.4, \"net_plus_assumed_commission_pips\": -118.1}, {\"adapter\": \"engulfing_close_v1\", \"direction\": \"continuation\", \"hour_utc\": 8, \"max_hold_bars\": 4, \"runs\": 1, \"trades\": 41, \"win_rate\": 0.293, \"net_pips\": -241.1, \"net_pips_per_trade\": -5.88, \"assumed_commission_pips\": 49.2, \"net_plus_assumed_commission_pips\": -191.9}, {\"adapter\": \"four_bar_trend_v1\", \"direction\": \"reversal\", \"hour_utc\": 18, \"max_hold_bars\": 8, \"runs\": 1, \"trades\": 24, \"win_rate\": 0.333, \"net_pips\": -37.0, \"net_pips_per_trade\": -1.542, \"assumed_commission_pips\": 28.8, \"net_plus_assumed_commission_pips\": -8.2}, {\"adapter\": \"wick_rejection_v1\", \"direction\": \"continuation\", \"hour_utc\": 15, \"max_hold_bars\": 4, \"runs\": 1, \"trades\": 48, \"win_rate\": 0.5, \"net_pips\": 3.0, \"net_pips_per_trade\": 0.062, \"assumed_commission_pips\": 57.6, \"net_plus_assumed_commission_pips\": 60.6}, {\"adapter\": \"two_bar_acceleration_v1\", \"direction\": \"continuation\", \"hour_utc\": 13, \"max_hold_bars\": 8, \"runs\": 1, \"trades\": 69, \"win_rate\": 0.42, \"net_pips\": 26.5, \"net_pips_per_trade\": 0.384, \"assumed_commission_pips\": 82.8, \"net_plus_assumed_commission_pips\": 109.3}]. Do not use or optimize against 2021 results. The proposal is not executable until independently formalized and audited.",
+  "response_contract": "json",
+  "required_fields": [
+    "name",
+    "family",
+    "market_rationale",
+    "entry_rules",
+    "exit_rules",
+    "holding_period",
+    "risk_rules",
+    "failure_conditions",
+    "data_requirements"
+  ],
+  "max_output_tokens": 1000,
+  "status": "submitted_for_review",
+  "autorun": true,
+  "requires_spend": false,
+  "requires_live_action": false,
+  "structured_count_at_enqueue": 56
+}

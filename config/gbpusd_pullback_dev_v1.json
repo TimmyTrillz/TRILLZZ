@@ -1,0 +1,18 @@
+{
+  "candidate_id": "TRZ-GBP-PULLBACK-DEV-001",
+  "family": "three_bar_trend_pullback_v1",
+  "symbol": "GBPUSD",
+  "development_year": 2018,
+  "entry_hour_utc": 8,
+  "trend_bars": 3,
+  "holding_bars": 4,
+  "pip_size": 0.0001,
+  "slippage_pips_each_fill": 0.8,
+  "commission_pips_round_trip": 1.2,
+  "random_seed": 61739,
+  "random_controls": 100,
+  "rationale": "Explore continuation after a one-bar pullback following three same-direction completed M15 bars. This market mechanism and any edge are unverified.",
+  "rules": "At 08:00 UTC inspect the four previous completed bid bars. Long when the first three each close strictly above their own open, the last closes strictly below its open, and its close remains strictly above the first bar's open; short for the exact inverse. Enter at the next bid/ask open; exit four M15 bars later at the bid/ask open. Require contiguous lookback and holding bars; at most one trade per day.",
+  "risk_rules": "Research only; time exit without protective stop and no verified funded-account sizing. Costs and execution are assumptions.",
+  "failure_conditions": "Nonpositive after-cost expectancy, insufficient trades, missing source or replay evidence, or failure of later untouched independent validation."
+}

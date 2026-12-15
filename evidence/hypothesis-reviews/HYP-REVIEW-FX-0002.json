@@ -1,0 +1,13 @@
+{
+  "candidate_id": "HYP-REVIEW-FX-0002",
+  "parent": "HYP-FX-0001",
+  "decision": "NO_GO",
+  "state": "REJECTED_INCONSISTENT_CORRECTION",
+  "decisive_reasons": [
+    "The requested width below 40 pips became a minimum of 40 pips, changing the signal.",
+    "It allows one position per direction instead of one shared position and changes the cooldown to same-direction entries.",
+    "The mean-cross rule and trigger-to-fill timing are ambiguous, and no explicit completed-bar calculation is given for the mean.",
+    "The loss halt uses strictly below minus 150 rather than at or below minus 150, and costs remain unspecified."
+  ],
+  "corrective_instruction": "Use the separately frozen machine-readable research specification as the proposed interpretation; do not claim this AI correction was accepted. Further hypotheses require unambiguous, independently auditable rules."
+}

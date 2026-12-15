@@ -1,0 +1,22 @@
+{
+  "timestamp": "2026-12-15T09:08:47.178927+00:00",
+  "decision": "REPLAY_MATCH",
+  "spec_sha256": "5ba58f0836af83b682621f3d4e41cc3bf2f4edff6c1cfbde1e5ff1d2e969900f",
+  "replay_engine_sha256": "1be9a290b182ee82f5127631df4ee1ade16b56b0c448f99394c156f823ac4486",
+  "results": {
+    "is": {
+      "decision": "MATCH",
+      "trades": 46,
+      "mismatches": []
+    },
+    "oos": {
+      "decision": "MATCH",
+      "trades": 35,
+      "mismatches": []
+    }
+  },
+  "limitations": [
+    "Separate implementation but same data and development environment; not a third-party audit.",
+    "A matching replay is not evidence of profitability."
+  ]
+}

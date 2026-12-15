@@ -20,7 +20,10 @@ def coverage(route, pairs, minimum_years):
  folder=ROOT/route['path']
  if not folder.exists(): return {'ready':False,'reason':'folder missing','pairs':{}}
  if not pairs:
-  return {'ready':any(p.is_file() for p in folder.rglob('*')),'reason':'calendar package missing','pairs':{}}
+  # Raw downloads are not evidence.  A calendar becomes available only after a
+  # collector has normalized it into a declared JSON/CSV package outside raw/.
+  packages=[p for p in folder.rglob('*') if p.is_file() and 'raw' not in p.relative_to(folder).parts and p.suffix.lower() in {'.json','.csv'}]
+  return {'ready':False,'research_available':bool(packages),'reason':'Calendar files exist but candidate-specific point-in-time coverage has not been independently verified.' if packages else 'calendar package missing','pairs':{}}
  ranges={}
  for path in folder.rglob('*.csv'):
   symbol=path.name.upper()[:6]

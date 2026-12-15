@@ -1,0 +1,14 @@
+{
+  "decision": "RESEARCH_CANONICALIZED",
+  "symbol": "GBPUSD",
+  "year": 2014,
+  "rows": 24902,
+  "source_sha256": "d62364f27f2b482e7dcadeb8704d2141540159624ba7fc2be66ac66537a6facc",
+  "canonical_sha256": "118acae6d9223f68dd796a7eb5caf5c9fddb8ebf31185a5403d348556c157606",
+  "first_utc": "2014-01-01T22:00:00+00:00",
+  "last_utc": "2014-12-31T21:45:00+00:00",
+  "limitations": [
+    "Bar data cannot establish intrabar execution order; missing-session completeness and broker parity remain unverified."
+  ],
+  "file": "data\\evtradelabs\\canonical\\GBPUSD_2014_M15.csv"
+}

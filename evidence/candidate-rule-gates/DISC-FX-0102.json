@@ -1,0 +1,10 @@
+{
+  "candidate_id": "NYPB-M15-001",
+  "source_sha256": "3eef51fd8d45e923a10851fc55cfcaeaa9efdb5cf42a2a01bdd7e62f3a1064f8",
+  "timestamp": "2026-12-15T09:14:35.241373+00:00",
+  "decision": "BLOCKED",
+  "findings": [
+    "No machine-readable frozen parameters and execution rules; prose cannot safely drive deterministic execution."
+  ],
+  "live_trading": false
+}

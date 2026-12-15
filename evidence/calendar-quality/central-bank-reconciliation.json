@@ -1,0 +1,976 @@
+{
+  "decision": "RECONCILED_POLICY_COMPARISONS_NEWS_GATE_BLOCKED",
+  "crosscheck_sha256": "3dda003a3b632a1e46cb101accf8afdac5416bfb95a26642f3f18dade3a9f952",
+  "snapshot_sha256": "ea8bb4981c79eed6d957eb5c606d0dcb7f7e22a0c1321d2749363e4ba8254607",
+  "created_utc": "2026-12-15T09:09:26.981303+00:00",
+  "counts": {
+    "MATCHED_STILL_NOT_POINT_IN_TIME": 29,
+    "QUARANTINED_CONFLICT_OR_MISSING": 35
+  },
+  "events": [
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-02-04T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-01.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-02-04T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-02-04T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-01.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-02-03T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-03-03T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-06.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-03-03T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-03-03T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-06.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-03-02T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-03-19T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-08.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-03-19T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-03-19T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-08.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-03-18T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-04-07T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-11.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-04-07T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-04-07T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-11.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-04-06T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-05-05T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-13.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-05-05T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-05-05T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-13.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-05-04T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-06-02T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-15.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-06-02T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-06-02T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-15.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-06-01T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-07-07T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-17.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-07-07T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-07-07T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-17.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-07-06T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-08-04T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-18.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-08-04T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-08-04T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-18.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-08-03T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-09-01T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-20.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-09-01T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-09-01T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-20.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-08-31T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-10-06T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-24.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-10-06T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-10-06T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-24.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-10-05T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-11-03T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-28.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-11-03T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-11-03T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-28.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-11-02T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2020-12-01T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-32.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-11-30T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2020-12-01T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2020/index.html",
+      "official_source_sha256": "0c37445ff6dab1a963f7487e2a10daad6b8b6a4b0f8d50be485d30f742760e59",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2020/mr-20-32.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2020-12-01T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-02-02T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-01.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-02-01T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-02-02T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-01.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-02-02T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-03-02T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-03.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-03-01T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-03-02T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-03.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-03-02T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-04-06T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-04.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-04-05T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-04-06T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-04.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-04-06T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-05-04T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-06.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-05-03T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-05-04T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-06.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-05-04T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-06-01T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-09.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-05-31T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-06-01T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-09.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-06-01T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-07-06T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-13.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-07-05T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-07-06T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-13.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-07-06T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-08-03T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-14.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-08-02T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-08-03T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-14.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-08-03T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-09-07T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-19.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-09-06T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-09-07T04:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-19.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-09-07T04:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-10-05T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-22.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-10-04T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-10-05T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-22.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-10-05T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-11-02T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-24.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-11-02T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-11-02T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-24.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-11-01T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "Cash Rate",
+      "official_expected_utc": "2021-12-07T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-29.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-12-07T03:30:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "AUD",
+      "event": "RBA Rate Statement",
+      "official_expected_utc": "2021-12-07T03:30:00Z",
+      "official_source": "https://www.rba.gov.au/monetary-policy/int-rate-decisions/2021/index.html",
+      "official_source_sha256": "4f76d4610b11fe57246cf2984215b42f917264b82a6efe52352fc07aa939efcd",
+      "individual_release_page": "https://www.rba.gov.au/media-releases/2021/mr-21-29.html",
+      "release_page_cached_or_verified": false,
+      "community_times_utc": [
+        "2021-12-06T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "RBA index scheduled-time convention; individual release verification pending"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2020-12-16T19:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20201216a.htm",
+      "official_source_sha256": "7653ae57412c4154b4975576d501d90ed008fc64156f1478014c6c0f38aeba24",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20201216a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2020-12-15T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2020-11-05T19:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20201105a.htm",
+      "official_source_sha256": "a5ad5c444526f02c161e512ae49fcc31ad1c518a81f26b746c21e04fbe5b8fcd",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20201105a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2020-11-05T19:00:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2020-09-16T18:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200916a.htm",
+      "official_source_sha256": "13ab7ef3c8535f82b118f57d4bc7f24dc5c3162f609ebf0613b6efde28c103a8",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200916a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2020-09-15T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2020-07-29T18:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200729a.htm",
+      "official_source_sha256": "7e7fb2069bb992926b5d87328c23b7c67d80169ff732ecfc19979722113d3677",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200729a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2020-07-29T18:00:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2020-06-10T18:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200610a.htm",
+      "official_source_sha256": "4ef5b378da147ec35a54be6681a92422f63d041069c66c8e50dac81623447b79",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200610a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2020-06-09T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2020-04-29T18:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200429a.htm",
+      "official_source_sha256": "d981fc1abf55691ca416651d6505b6af6fd70fb8a77e5294f04f5b432c76a27f",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200429a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2020-04-29T18:00:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2020-03-23T12:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm",
+      "official_source_sha256": "b52b7651249a1ba7291e5137c1c0c4d041104e45e3f14c550acc31387b588af7",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200323a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [],
+      "crosscheck": "MISSING",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2020-03-15T21:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
+      "official_source_sha256": "53a12c87df69c41dd4b046250ea210d8ab08e37a4d412bb31bdefa18120c0146",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2020-03-15T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2020-03-03T15:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm",
+      "official_source_sha256": "b5d72b259261d7900b3df7d9f31b88bbc5b73fb8d0f0e76b6032200b84bda16c",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200303a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2020-03-02T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2020-01-29T19:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200129a.htm",
+      "official_source_sha256": "8b8f0e9def4182014d734bb035cb0240a3736eb1c172d74f30b88417168e8e38",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200129a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2020-01-28T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2021-12-15T19:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211215a.htm",
+      "official_source_sha256": "990af5554125135471a1c6004e513ebfea495a1ec7eb538bb5cb0f7afba86bf2",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211215a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2021-12-14T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2021-11-03T18:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211103a.htm",
+      "official_source_sha256": "33b53615b47549bafb9c89dbac7e115301dda7be96c7c0c2b2ce3c6d2b6c12b6",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20211103a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2021-11-02T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2021-09-22T18:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210922a.htm",
+      "official_source_sha256": "21366037d27b66fb388084ecffbc4fc79cedf80e8f5bbdf247b252d93fd6de25",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210922a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2021-09-21T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2021-07-28T18:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210728a.htm",
+      "official_source_sha256": "065041f9cc70cc9399f2cabc7cc3699570063a5ff3c00e7e65f5d84c0353b3a8",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210728a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2021-07-28T18:00:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2021-06-16T18:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210616a.htm",
+      "official_source_sha256": "601ae5f4af2dd37ba7aab589a4c6f13c4b2bdac7979143ff65d47ab88298f0db",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210616a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2021-06-15T19:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2021-04-28T18:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210428a.htm",
+      "official_source_sha256": "9c2e7571ae9bf526e21e461b71fbd7007755e86f8f0420d0a726f3472522d4a3",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210428a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2021-04-28T18:00:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2021-03-17T18:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210317a.htm",
+      "official_source_sha256": "614ce5798bec79a240cc67a90d37b3db438efb0845e8010bc91df9ae1f9f6315",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210317a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2021-03-16T20:30:00Z"
+      ],
+      "crosscheck": "MISMATCH",
+      "disposition": "QUARANTINED_CONFLICT_OR_MISSING",
+      "time_basis": "Individual Fed release notice"
+    },
+    {
+      "currency": "USD",
+      "event": "FOMC Statement",
+      "official_expected_utc": "2021-01-27T19:00:00Z",
+      "official_source": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210127a.htm",
+      "official_source_sha256": "4bb595c257ce4a56cb1d4b9051c4bbf78c8ade64e9e6007471207016df6450a1",
+      "individual_release_page": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20210127a.htm",
+      "release_page_cached_or_verified": true,
+      "community_times_utc": [
+        "2021-01-27T19:00:00Z"
+      ],
+      "crosscheck": "MATCH",
+      "disposition": "MATCHED_STILL_NOT_POINT_IN_TIME",
+      "time_basis": "Individual Fed release notice"
+    }
+  ],
+  "limitations": [
+    "Conflicting community timestamps are quarantined, not silently corrected or deleted.",
+    "RBA dates and published convention do not prove individual actual release times.",
+    "This is only policy-event reconciliation: other events and point-in-time availability are incomplete.",
+    "No live, funded or news-filter validation is authorized."
+  ]
+}

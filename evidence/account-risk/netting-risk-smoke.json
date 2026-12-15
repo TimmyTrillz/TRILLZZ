@@ -1,0 +1,77 @@
+{
+  "decision": "SYNTHETIC_SMOKE_ONLY",
+  "scenario": "netting, explicit triple financing, and risk checks",
+  "engine_sha256": {
+    "netting_portfolio_replay.py": "5defb3d76523f9ba3185f5ef7f1255598d454386412cfeb67f7c242befcd297b",
+    "netting_account.py": "b5518a639b63d5fa9adba510227885907774296992de48785631411b5cc26598",
+    "netting_book.py": "ffa4e93e6eb3b6344c3a4562d1b9ddec490baf516c5ba986cc956b40e22d20a0",
+    "financing_stress.py": "c39189237442c5c6c5ab41fc9b0b4fb44ccc4099913cd0db05f3a410019adacd"
+  },
+  "result": {
+    "decision": "RISK_BREACH",
+    "risk_checks": 8,
+    "rollovers": [
+      {
+        "rollover_utc": "2025-12-03T22:00:00+00:00",
+        "total_usd": "-120.000",
+        "items": [
+          {
+            "symbol": "AUDUSD",
+            "side": "long",
+            "quote_amount": "-120.000",
+            "currency": "USD",
+            "usd_amount": "-120.000",
+            "multiplier": 3,
+            "source": "synthetic"
+          }
+        ],
+        "decision": "RESEARCH_ONLY_NOT_BROKER_VERIFIED"
+      }
+    ],
+    "breaches": [
+      {
+        "timestamp_utc": "2025-12-03T22:00:00+00:00",
+        "phase": "after_rollover",
+        "rules": [
+          "daily_loss"
+        ],
+        "equity_usd": "4878.0000"
+      },
+      {
+        "timestamp_utc": "2025-12-03T22:01:00+00:00",
+        "phase": "before_quotes",
+        "rules": [
+          "daily_loss"
+        ],
+        "equity_usd": "4878.0000"
+      },
+      {
+        "timestamp_utc": "2025-12-03T22:01:00+00:00",
+        "phase": "after_quotes",
+        "rules": [
+          "daily_loss"
+        ],
+        "equity_usd": "4878.0000"
+      },
+      {
+        "timestamp_utc": "2025-12-03T22:01:00+00:00",
+        "phase": "after_order",
+        "rules": [
+          "daily_loss"
+        ],
+        "equity_usd": "4878.0000"
+      }
+    ],
+    "final_cash_usd": "4878.0000",
+    "limitations": [
+      "Reset boundaries must be complete and separately verified against the selected account and historical server timezone; default UTC midnight is synthetic.",
+      "Rollover calendar, rates, commissions, execution and leverage are assumptions; FundedNext terms are not verified for this account.",
+      "Only direct or inverse USD conversion and average-cost netting are modelled.",
+      "Missing ticks, financing, conversion or open terminal positions fail closed."
+    ]
+  },
+  "limitations": [
+    "Artificial ticks, rates, rules and orders; not a strategy or broker validation.",
+    "No real account is accessed."
+  ]
+}

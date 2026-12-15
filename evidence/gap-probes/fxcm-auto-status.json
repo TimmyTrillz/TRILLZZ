@@ -1,0 +1,13 @@
+{
+  "attempt_date_utc": "2026-12-15",
+  "timestamp_utc": "2026-12-15T01:04:42.268451+00:00",
+  "source": "https://tickdata.fxcorporate.com/AUDUSD/2020/52.csv.gz",
+  "decision": "BLOCKED",
+  "reason": "response is not gzip tick data; access or sign-in response rejected",
+  "response_sha256": "6c2b681d40ce67e59915cde0559bb701489f582bf0f72f40be1f5998619b200e",
+  "limitations": [
+    "FXCM access can require sign-in; retries do not bypass it.",
+    "No quote has been merged into the EV source.",
+    "This probe only checks the first minute of the 15-minute interval."
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "decision": "REPLAY_MATCH",
+  "source_probe_sha256": "872754402b71f15d4a63b78a6eee3c7ebddee104f049dd4101ca6987d8dc9c2b",
+  "independent_engine_sha256": "5abecfc257a181a5ddf22261f71518f33780c5a49da9e3cc842e129bf5cc702b",
+  "windows": [
+    {
+      "signal_entry_utc": "2020-12-03T08:00:00+00:00",
+      "decision": "MATCH",
+      "actual": {
+        "entry_utc": "2020-12-03T08:00:00.077000+00:00",
+        "exit_utc": "2020-12-03T09:00:00.110000+00:00",
+        "side": "long",
+        "entry": "0.743400",
+        "exit": "0.742770",
+        "exit_reason": "time",
+        "net_pips": "-7.50"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-10T08:00:00+00:00",
+      "decision": "MATCH",
+      "actual": {
+        "entry_utc": "2020-12-10T08:00:00.103000+00:00",
+        "exit_utc": "2020-12-10T09:00:00.047000+00:00",
+        "side": "long",
+        "entry": "0.747190",
+        "exit": "0.747780",
+        "exit_reason": "time",
+        "net_pips": "4.70"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-11T08:00:00+00:00",
+      "decision": "MATCH",
+      "actual": {
+        "entry_utc": "2020-12-11T08:00:00.566000+00:00",
+        "exit_utc": "2020-12-11T08:38:06.777000+00:00",
+        "side": "short",
+        "entry": "0.755470",
+        "exit": "0.753150",
+        "exit_reason": "target",
+        "net_pips": "22.00"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-21T08:00:00+00:00",
+      "decision": "MATCH",
+      "actual": {
+        "entry_utc": "2020-12-21T08:00:00.085000+00:00",
+        "exit_utc": "2020-12-21T08:19:27.901000+00:00",
+        "side": "short",
+        "entry": "0.752600",
+        "exit": "0.753890",
+        "exit_reason": "stop",
+        "net_pips": "-14.10"
+      }
+    },
+    {
+      "signal_entry_utc": "2020-12-23T08:00:00+00:00",
+      "decision": "MATCH",
+      "actual": {
+        "entry_utc": "2020-12-23T08:00:00.204000+00:00",
+        "exit_utc": "2020-12-23T08:17:38.307000+00:00",
+        "side": "long",
+        "entry": "0.757520",
+        "exit": "0.756240",
+        "exit_reason": "stop",
+        "net_pips": "-14.00"
+      }
+    }
+  ],
+  "limitations": [
+    "Separate code but same machine, strategy signals and tick archive; not a third-party audit.",
+    "Five windows and hypothetical fills cannot validate profitability, news, account rules or multi-year data."
+  ]
+}

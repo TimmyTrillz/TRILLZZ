@@ -1,0 +1,54 @@
+{
+  "receipt_id": "4dad30b2c46972f4386e53b71d27d1a2bc36b42bf8406dfc0037df5ad65fa1e5",
+  "job": {
+    "mechanism_id": "LOCAL-GBP-ASYMMETRIC-BANK-HOLIDAY-LIQUIDITY",
+    "rationale": "Reduced dealer participation when one home banking centre is closed may leave temporary sterling-dollar inventory imbalances. On dates with exactly one UK or US bank holiday, fade the move between 08:00 and 11:45 London midquotes, enter at 12:00 and exit at 16:00 London. Skip midpoint ties. Use the local 2015\u20132017 development years only. Require 90% complete holiday windows each year and ordinary-day controls for every executable signal. Use up to two closest ordinary weekdays within 42 days, same weekday and fade direction, with earlier dates first on ties. Require positive stressed paired uplift and positive stressed P&L versus both fixed directions on the same dates in each year. This conditions on bank closure, distinct from generic weekday seasonality, macro surprises and positioning.",
+    "signal_archive": "C:/Users/joshp/Documents/Codex/2026-11-25/new-chat/outputs/trillzz-autonomy-kit/data/calendar/forex_factory_historical_2007_2025.json",
+    "development_years": [
+      2015,
+      2016,
+      2017
+    ],
+    "min_trades_per_year": 8,
+    "max_drawdown_pips": 300,
+    "stress_extra_slippage_each_fill": 1.0,
+    "spec": {
+      "candidate_id": "OFFLINE-GBP-HOLIDAY-001",
+      "adapter": "gbp_bank_holiday_reversal_v1",
+      "pair": "GBPUSD",
+      "direction": "reversal",
+      "entry_hour_utc": 12,
+      "max_hold_bars": 16,
+      "pip_size": 0.0001,
+      "commission_pips_round_trip": 1.4,
+      "slippage_pips_each_fill": 0.8
+    }
+  },
+  "job_sha256": "01d40848309de382dd71b2856a4db6001fb9459bcecfeceb1dca7d391046ead1",
+  "input_sha256": {
+    "2015": [
+      "123196862cd9a274488a5d1339cff686db578c49597f5ec583c716cc6fa3fb84",
+      "803f6127035589c435d2ddc36ecee22072c02c050bafb80f7224e2f0557ffefc"
+    ],
+    "2016": [
+      "a1910a8f757893857e83819e77e57b896f6285e86fdf55887b9f5150ec7d3d0d",
+      "8b5e546eaba11a81630b2841f6f29bf943dce28374703131149f0f16e7a2e204"
+    ],
+    "2017": [
+      "cb8f1aee05c9ac1d91023392c0e789870570695ded1b92ed7a1682788850c5d7",
+      "2878b5fb6b5902e88331480733085a9faa6e6ead14510d5f404b407c72a70316"
+    ],
+    "signal_archive": "ea8bb4981c79eed6d957eb5c606d0dcb7f7e22a0c1321d2749363e4ba8254607"
+  },
+  "engine_sha256": "9108cee2724594cf23593b002ce659d232ed5627dfef4beceaa006bda6e17104",
+  "runner_sha256": "aefa7b50219a05ab4c175665a1f22dd136d04b39c06bcf0423b38e9f8fa4e7e5",
+  "first_failure": "DATA_COVERAGE",
+  "next_action": "Repair canonical coverage or cache an independently sourced replacement and update its provenance. Keep the rules and dates fixed.",
+  "result": {
+    "data_error": "'stress'"
+  },
+  "promotion": "NO_GO",
+  "scope": "Reused development M15 bars and modeled costs. Drawdown is marked at bar opens. Closure dates come from a retrospective bank holiday calendar.",
+  "signal_adapter_sha256": "2faf2c116751f326eed196fa95810730ef792217317131b11b4c29cb393a3ec6",
+  "scheduled_replay_sha256": "fe81e0ed7a7beab55d53f50a63d0bcbc0c6ae62000c57713fbce7f06b7d5bf46"
+}

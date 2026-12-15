@@ -1,0 +1,14 @@
+{
+  "task_id": "DECISION-DISC-AUTO-FX-0013",
+  "project": "Trading Audit Summary",
+  "worker": "windows_local",
+  "local_action": "decision_ledger",
+  "review_source": "evidence\\controller\\review\\DISC-AUTO-FX-0013-review.json",
+  "candidate_source": "evidence\\discovery\\DISC-AUTO-FX-0013-result-v1.json",
+  "objective": "Persist the reviewer outcome with hashes; no strategy promotion.",
+  "status": "submitted_for_review",
+  "autorun": true,
+  "lifecycle": true,
+  "requires_spend": false,
+  "requires_live_action": false
+}

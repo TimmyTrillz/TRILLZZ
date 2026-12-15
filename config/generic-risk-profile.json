@@ -1,7 +1,38 @@
 {
   "profile": "generic_pre_funded_research",
-  "status": "active_without_firm_specific_claims",
+  "status": "offline_scenario_only",
   "prohibitions": ["live orders", "funded-account purchase", "broker login", "unverified strategy promotion"],
   "promotion_requirements": ["frozen rules", "source-hashed bid/ask data", "after-cost ledger", "out-of-sample result", "independent replay", "demo-forward-test approval"],
-  "fundednext_profile": "deferred_until_exact_rules_are_supplied"
+  "fundednext_profile": {
+    "product": "Stellar Lite CFD",
+    "mode": "offline_only",
+    "live_trading": false,
+    "broker_access": false,
+    "initial_balance_usd": 5000,
+    "firm_daily_loss_usd": 200,
+    "firm_total_loss_usd": 400,
+    "firm_funded_aggregate_risk_usd": 150,
+    "firm_reclassified_aggregate_risk_usd": 50,
+    "server_clock_proxy": "Europe/Athens",
+    "internal_daily_loss_usd": 100,
+    "internal_total_loss_usd": 300,
+    "internal_aggregate_risk_usd": 100,
+    "internal_reclassified_aggregate_risk_usd": 40,
+    "max_trade_risk_usd": 50,
+    "max_open_and_pending_positions": 3,
+    "max_gross_notional_usd": 5000,
+    "gross_notional_entry_buffer_usd": 100,
+    "drawdown_brake_usd": 200,
+    "finish_line_distance_usd": 50,
+    "braked_trade_risk_usd": 25,
+    "phase_targets_usd": {"phase1": 400, "phase2": 200},
+    "qualifying_days_assumption": 2,
+    "qualifying_days_before_2026_10_12": 5,
+    "sources": [
+      "https://help.fundednext.com/en/articles/17253939-stellar-lite-account",
+      "https://help.fundednext.com/en/articles/8019811-how-can-i-calculate-the-daily-loss-limit",
+      "https://help.fundednext.com/en/articles/14702245-what-are-the-risk-limits-on-a-fundednext-account",
+      "https://help.fundednext.com/en/articles/8019803-what-are-the-minimum-trading-days-in-fundednext-challenges"
+    ]
+  }
 }

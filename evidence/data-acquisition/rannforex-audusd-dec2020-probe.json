@@ -1,0 +1,25 @@
+{
+  "timestamp": "2026-11-26T01:09:00.958337+00:00",
+  "source": "RannForex",
+  "pair": "AUDUSD",
+  "target_utc": "2020-12-24T22:30:00Z",
+  "references": [
+    "https://eareview.net/tick-data-suite/data-sources/rannforex",
+    "https://www.mql5.com/ru/forum/452334/page2"
+  ],
+  "probes": [
+    {
+      "url": "https://rannforex.com/en/trading/ticks/",
+      "result": "HTTP 404"
+    },
+    {
+      "url": "https://rannforex.com/rannforex/api/ticks/",
+      "result": "HTTP 404"
+    }
+  ],
+  "decision": "PUBLIC_ROUTES_NOT_AVAILABLE_NO_ARCHIVE_RETRIEVED",
+  "limitations": [
+    "Historical third-party source inventory is not proof a downloadable archive or target interval remains accessible.",
+    "No prices have been substituted."
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "decision": "REPLAY_MATCH",
+  "trades": 61,
+  "expected_trades": 61,
+  "spec_sha256": "08b92c48266343b2bd63d61ce179319072efaf96fb76e0d46cbb5512b9d6c951",
+  "data_sha256": "939687a3f2fef254609fe5ddf1e1dacda6c85ef7a3ac76c5d7bd4534de3a6a19",
+  "ledger_sha256": "ed03c26e35293a6c86b9ac7f71ff6d17579bf627742f930f80e2f7b5a93684e2",
+  "replay_engine_sha256": "bd2d642217b826107811d538f0d17f5760729fa50ebbe0822401a7bfbb2a08ae",
+  "limitations": [
+    "Independent implementation on the same 2020 data and machine; not a profitability claim.",
+    "Random controls are not independently replayed by this check."
+  ]
+}

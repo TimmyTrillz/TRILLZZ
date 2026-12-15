@@ -1,0 +1,99 @@
+{
+  "candidate_id": "STRUCT-FX-0045",
+  "timestamp": "2026-12-15T09:08:45.240619+00:00",
+  "decision": "NO_GO",
+  "checks": [
+    {
+      "gate": "specification_integrity",
+      "status": "PASS",
+      "detail": "Current specification must match both recorded hashes."
+    },
+    {
+      "gate": "code_provenance",
+      "status": "PASS",
+      "detail": "Engine and replay hashes must be recorded and match the current code; older or stale reports require a fresh versioned run."
+    },
+    {
+      "gate": "preregistration",
+      "status": "BLOCKED",
+      "detail": "Independent timestamp before strategy selection and examination of evaluation data is not established."
+    },
+    {
+      "gate": "is_source_hash",
+      "status": "PASS",
+      "detail": "Year 2020; 24999 bars; 1 same-day gaps longer than 15 minutes."
+    },
+    {
+      "gate": "is_coverage",
+      "status": "BLOCKED",
+      "detail": "1 same-day gaps require source-session and holiday reconciliation; start/end alone cannot prove completeness."
+    },
+    {
+      "gate": "oos_source_hash",
+      "status": "PASS",
+      "detail": "Year 2021; 24959 bars; 1 same-day gaps longer than 15 minutes."
+    },
+    {
+      "gate": "oos_coverage",
+      "status": "BLOCKED",
+      "detail": "1 same-day gaps require source-session and holiday reconciliation; start/end alone cannot prove completeness."
+    },
+    {
+      "gate": "replay",
+      "status": "PASS",
+      "detail": "Separate implementation on same machine and data; not an external audit."
+    },
+    {
+      "gate": "tick_execution",
+      "status": "BLOCKED",
+      "detail": "A partial cross-source tick probe is not a complete candidate-specific independent tick replay with broker-calibrated execution and coverage."
+    },
+    {
+      "gate": "shared_account_stress",
+      "status": "BLOCKED",
+      "detail": "Research stress tooling exists, but no complete, broker-calibrated concurrent candidate portfolio with verified account rules has passed."
+    },
+    {
+      "gate": "is_expectancy",
+      "status": "FAIL",
+      "detail": "48 trades, -2.5313 net pips per trade under assumed costs."
+    },
+    {
+      "gate": "is_sample_size",
+      "status": "BLOCKED",
+      "detail": "No pre-registered statistically justified minimum sample size has been supplied."
+    },
+    {
+      "gate": "oos_expectancy",
+      "status": "FAIL",
+      "detail": "55 trades, -4.2527 net pips per trade under assumed costs."
+    },
+    {
+      "gate": "oos_sample_size",
+      "status": "BLOCKED",
+      "detail": "No pre-registered statistically justified minimum sample size has been supplied."
+    },
+    {
+      "gate": "calendar",
+      "status": "BLOCKED",
+      "detail": "Historical event completeness and point-in-time availability are unverified; candidate has no validated news policy."
+    },
+    {
+      "gate": "broker_costs_and_sizing",
+      "status": "BLOCKED",
+      "detail": "Spread, slippage, commission, financing and broker sizing have not been independently calibrated for the intended account."
+    },
+    {
+      "gate": "funded_rules_and_shared_account",
+      "status": "BLOCKED",
+      "detail": "Exact purchased account rules, account-level drawdown and concurrent strategy behaviour are not verified."
+    },
+    {
+      "gate": "out_of_sample_robustness",
+      "status": "BLOCKED",
+      "detail": "One repeatedly reused OOS year is exploratory; untouched holdout and multiple-testing adjustment are required."
+    }
+  ],
+  "live_trading": false,
+  "reason": "At least one gate is failed or unverified; research results are not deployment evidence."
+}

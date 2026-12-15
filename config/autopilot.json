@@ -1,9 +1,13 @@
 {
-  "enabled": true,
+  "enabled": false,
   "poll_seconds": 300,
-  "max_model_calls_per_day": 10,
+  "max_model_calls_per_day": 20,
   "max_consecutive_failures": 2,
-  "allowed_workers": ["claude_code", "windows_local", "reviewer"],
+  "allowed_workers": [
+    "claude_code",
+    "windows_local",
+    "reviewer"
+  ],
   "requires_autorun_flag": true,
   "live_trading": false,
   "broker_access": false,
